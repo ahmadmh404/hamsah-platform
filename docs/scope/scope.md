@@ -12,11 +12,11 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 | #   | Feature                            | Phase      | Status      |
 | --- | ---------------------------------- | ---------- | ----------- |
-| 1   | Stack & architecture               | Foundation | in-progress |
-| 2   | Coding standards & tooling         | Foundation | planned     |
-| 3   | Data model                         | Foundation | planned     |
+| 1   | Stack & architecture               | Foundation | done        |
+| 2   | Coding standards & tooling         | Foundation | in-progress |
+| 3   | Data model                         | Foundation | in-progress |
 | 4   | Design system & UI foundation      | Foundation | planned     |
-| 5   | Walking skeleton                   | Skeleton   | planned     |
+| 5   | Walking skeleton                   | Skeleton   | in-progress |
 | 6   | Children & home                    | Slice 1    | planned     |
 | 7   | Guided intake                      | Slice 1    | planned     |
 | 8   | Safety screening                   | Slice 1    | planned     |
@@ -27,28 +27,31 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## Foundations
 
-### 1. Stack & architecture · in-progress
+### 1. Stack & architecture · done
 
 Decide and record the stack, then scaffold a runnable project so every later slice builds on real structure. CLAUDE.md already names React Native + Expo + Hono + Neon + Drizzle + Mux + Clerk as PROPOSED; this is the place to confirm them.
 **Done when:** the stack decision is recorded in a spec and the empty scaffold boots locally and passes build.
 
 - [x] Decide the stack (spec): `/architect stack & architecture`
   - Spec: [0001](../specs/0001-stack-architecture.md)
+- [x] Scaffold boot + verification
+  - Completion record: [phase-01-completion](../phases/phase-01-completion.md); PR #1 (`phases/01-stack-architecture`)
 
-### 2. Coding standards & tooling
+### 2. Coding standards & tooling · in-progress
 
 Capture conventions into root `AGENTS.md`, then install lint, format, pre-commit hooks and CI from the real scaffolded project. `/audit` decides and records; `/develop` installs.
 **Done when:** root `AGENTS.md` reflects the real stack and lint/format/pre-commit run clean.
 
-- [ ] Capture conventions + tooling choices: `/audit`
-- [ ] Install the tooling: `/develop tooling`
+- [x] Capture conventions: root `AGENTS.md` written by /audit and kept in sync
+- [ ] Install the remaining tooling: `/develop tooling` — pre-commit hooks + CI (lint, typecheck, test, contracts drift check)
 
-### 3. Data model · needs a decision
+### 3. Data model · in-progress
 
 Core entities and relationships every feature builds on: parents, children, situations, content entries, guidance snapshots, gate challenges, check-ins. A wrong data model is the most expensive thing to redo, so this stays explicit and is never folded into another feature.
 **Done when:** entities and relationships support later slices (reminders, history, export/delete) without a breaking migration.
 
 - [ ] Design it (spec): `/architect data model`
+  - Schema already drafted in `apps/api/src/db/schema` (tables, enums, relations, checks); migrations output under `apps/api/drizzle` still missing — this spec ratifies it and produces the first migration
 
 ### 4. Design system & UI foundation · needs a decision
 
@@ -57,12 +60,14 @@ Visual language, RTL layout primitives, and base components so the flows feel co
 
 - [ ] Design it (spec): `/architect design system & UI foundation`
 
-### 5. Walking skeleton · Skeleton · needs a decision
+### 5. Walking skeleton · Skeleton · in-progress
 
 A thin vertical slice wired end to end: sign in, create a child, home aggregate returns first-run state, unauthenticated gets the error contract. Proves the stack is connected before feature work.
 **Done when:** sign in works; GET home returns first-run for a new user; unauthenticated requests hit the error contract.
 
 - [ ] Design it (spec): `/architect walking skeleton`
+  - Behavior plan exists: [docs/backend/phases/01-walking-skeleton.md](../backend/phases/01-walking-skeleton.md); needs a real spec before building
+- [ ] Implement: `/develop walking skeleton` — next up
 
 ## Slice 1: Guided loop
 
@@ -132,6 +137,5 @@ Heads up: ISS-005 (support resources per region) is open — you will supply an 
 
 ## /scope plan · Hamsah v1 MVP
 
-**12 features planned (0 already on the scope, 4 deferred), build approach Skateboard, workflow Beta.**
-Next: /clear, then `/architect stack & architecture`.
-Scope written to `docs/scope/scope.md`.
+**12 features planned (1 done — Stack & architecture, PR #1; 2 in-progress — tooling and walking skeleton, 4 deferred), build approach Skateboard, workflow Beta.**
+Next: `/architect walking skeleton`, then `/develop walking skeleton`.
