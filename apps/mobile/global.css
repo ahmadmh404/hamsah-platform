@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 14 165 233;
+    --color-primary-foreground: 255 255 255;
+    --color-background: 250 250 250;
+    --color-foreground: 23 23 23;
+    --color-card: 255 255 255;
+    --color-card-foreground: 23 23 23;
+    --color-border: 229 229 229;
+    --color-ring: 14 165 233;
+    --radius: 0.75rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
