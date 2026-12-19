@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import {
+  AgeOutOfScopeError,
+  ConflictError,
+  GateCooldownError,
+  GateRequiredError,
+  InternalServerError,
+  NotFoundError,
+  RateLimitedError,
+  UnauthenticatedError,
+  ValidationError,
+} from "../errors";
+
+describe("API error classes", () => {
+  it("creates a validation error with field details", () => {
+    const error = new ValidationError({ firstName: "مطلوب" });
+
+    expect(error).toBeInstanceOf(Error);
+    expect(error.code).toBe("validation");
+    expect(error.status).toBe(400);
+    expect(error.messageAr).toBe("بيانات غير صحيحة");
+    expect(error.fields).toEqual({ firstName: "مطلوب" });
+  });
+
+  it("creates entity and conflict errors", () => {
+    expect(new NotFoundError().status).toBe(404);
+    expect(new ConflictError().code).toBe("conflict");
+  });
+
+  it("maps all documented error codes to status codes", () => {
+    const cases = [
+      [new UnauthenticatedError(), "unauthenticated", 401],
+      [new AgeOutOfScopeError(), "age_out_of_scope", 400],
+      [new GateRequiredError(), "gate_required", 403],
+      [new GateCooldownError(), "gate_cooldown", 429],
+      [new RateLimitedError(), "rate_limited", 429],
+      [new InternalServerError(), "internal", 500],
+    ] as const;
+
+    for (const [error, code, status] of cases) {
+      expect(error.code).toBe(code);
+      expect(error.status).toBe(status);
+    }
+  });
+});

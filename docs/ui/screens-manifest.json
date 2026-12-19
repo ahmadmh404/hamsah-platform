@@ -1,0 +1,2076 @@
+{
+  "product": "همسة (Hamsah)",
+  "manifestVersion": "3.0.0",
+  "scope": "v1 shipped; v2 Proposed (items marked releaseTier v2 / v2.1)",
+  "locale": "ar-MSA-simplified",
+  "direction": "rtl",
+  "notes": [
+    "Conversation (UI term: «موقف» / situation) is the workflow unit. Screens are views of its state.",
+    "Guidance is resolved synchronously from the reviewed content library at submit and snapshotted; story assembly is async and never blocks guidance.",
+    "No language model runs at runtime in v1. Library entries are authored and human-reviewed offline; an entry that is not released cannot be served.",
+    "Navigation scope is the child, but the library is a situation shelf, not a video catalog.",
+    "Enum ids are the contract. Arabic labels here are seed labels; the i18n module is the source of truth.",
+    "v1 story slot may hold a placeholder asset (storyStatus stays truthful: 'ready' only when a real or placeholder asset is attached).",
+    "v2 (Proposed, 2026-12-16): chat intake maps parent words to the SAME enums; composed stories use only the kit and released sentences; the AI may understand, select and assemble, never advise. See project-doc 'v2'.",
+    "global_anti_fields: 'freeTextPromptToModel' removed in 3.0.0 because chat intake sends a short message to an extraction call; replaced by storedChatTranscript, rawMessageEcho, generationPrompt and related fields that protect the same intent."
+  ],
+  "enums": {
+    "childGender": [
+      "boy",
+      "girl"
+    ],
+    "ageBand": [
+      3,
+      4,
+      5
+    ],
+    "triggerContext": {
+      "play": "اللعب",
+      "food": "الطعام",
+      "sleep": "النوم",
+      "transition": "الانتقال والتوقف"
+    },
+    "behaviorByContext": {
+      "play": {
+        "refuse_share": "رفض المشاركة",
+        "hit": "ضرب",
+        "throw_toys": "رمي الألعاب",
+        "scream": "صراخ"
+      },
+      "food": {
+        "refuse_food": "رفض الطعام",
+        "cry_at_table": "بكاء على المائدة",
+        "throw_or_play_with_food": "رمي الطعام أو اللعب به"
+      },
+      "sleep": {
+        "stall_bedtime": "المماطلة قبل النوم",
+        "cry_bedtime": "بكاء عند النوم",
+        "leave_bed": "الخروج من السرير"
+      },
+      "transition": {
+        "refuse_to_stop": "رفض إنهاء النشاط",
+        "scream_on_leaving": "صراخ عند المغادرة",
+        "refuse_instruction": "رفض التعليمات"
+      }
+    },
+    "parentReaction": {
+      "priorityOrder": [
+        "hit",
+        "threatened",
+        "yelled",
+        "blamed",
+        "ignored",
+        "gave_in",
+        "nothing_yet"
+      ],
+      "labels": {
+        "hit": "ضربت",
+        "threatened": "هددت",
+        "yelled": "رفعت صوتي",
+        "blamed": "وجّهت اللوم",
+        "ignored": "تجاهلت",
+        "gave_in": "استسلمت للطلب",
+        "nothing_yet": "لم أفعل شيئًا بعد"
+      },
+      "labelRule": "Labels must be parent-gender-neutral and child-gender-neutral.",
+      "rules": [
+        "'hit' selected as the parent's own reaction does not redirect: guidance is shown with SupportNote (supportSuggestion=true), never blame.",
+        "'nothing_yet' is exclusive."
+      ]
+    },
+    "safetySignal": {
+      "someone_was_hurt": "أصيب أحد",
+      "child_hurt_self": "أذى الطفل نفسه",
+      "happens_very_often": "يتكرر بشكل شديد وكثير",
+      "worried_about_safety": "أشعر بالقلق على السلامة",
+      "developmental_regression": "فقد مهارات كان يتقنها",
+      "none": "لا شيء من هذا"
+    },
+    "conversationState": [
+      "intake_in_progress",
+      "safety_screening",
+      "redirected",
+      "fallback_no_template",
+      "guidance_ready",
+      "story_rendering",
+      "story_ready",
+      "story_failed",
+      "story_watched",
+      "checkin_due",
+      "closed"
+    ],
+    "safetySignal_rules": [
+      "'none' is exclusive.",
+      "someone_was_hurt, child_hurt_self, happens_very_often, developmental_regression => redirected (professional_support_suggested or safety_concern), no guidance stored.",
+      "worried_about_safety => redirected (safety_concern)."
+    ],
+    "intakeMode": [
+      "guided",
+      "chat"
+    ],
+    "storyKind": [
+      "library",
+      "composed"
+    ],
+    "storyStage": [
+      "scenario",
+      "scenes",
+      "voice",
+      "video",
+      "upload",
+      "review"
+    ],
+    "playbackMode": [
+      "video",
+      "audio_only"
+    ],
+    "characterId": {
+      "_note": "seed list; the kit is the source of truth",
+      "ids": [
+        "bear",
+        "rabbit",
+        "fox",
+        "owl"
+      ]
+    },
+    "chatSlot": [
+      "triggerContext",
+      "behaviorType",
+      "parentReactions",
+      "safetySignals"
+    ],
+    "chatLimits": {
+      "maxTurns": 6,
+      "maxMessageLength": 280
+    }
+  },
+  "conversation_entity": {
+    "fields": [
+      {
+        "name": "conversationId",
+        "type": "string"
+      },
+      {
+        "name": "childId",
+        "type": "string"
+      },
+      {
+        "name": "state",
+        "type": "ConversationState"
+      },
+      {
+        "name": "triggerContext",
+        "type": "TriggerContext"
+      },
+      {
+        "name": "behaviorType",
+        "type": "BehaviorType"
+      },
+      {
+        "name": "parentReactions",
+        "type": "ParentReaction[]"
+      },
+      {
+        "name": "safetySignals",
+        "type": "SafetySignal[]"
+      },
+      {
+        "name": "ageAtSituation",
+        "type": "3 | 4 | 5"
+      },
+      {
+        "name": "genderSnapshot",
+        "type": "'boy' | 'girl'"
+      },
+      {
+        "name": "templateKey",
+        "type": "string | null (content library entry id)"
+      },
+      {
+        "name": "templateVersion",
+        "type": "number | null (released library version)"
+      },
+      {
+        "name": "guidanceSnapshot",
+        "type": "GuidanceCardSnapshot | null"
+      },
+      {
+        "name": "supportSuggestion",
+        "type": "boolean"
+      },
+      {
+        "name": "safetyOutcome",
+        "type": "'passed' | 'redirected' | null"
+      },
+      {
+        "name": "storyStatus",
+        "type": "'queued' | 'rendering' | 'ready' | 'failed'"
+      },
+      {
+        "name": "muxPlaybackId",
+        "type": "string | null"
+      },
+      {
+        "name": "watchedAt",
+        "type": "ISODateString | null"
+      },
+      {
+        "name": "checkInDueAt",
+        "type": "ISODateString | null (watchedAt + 7d, else createdAt + 7d)"
+      },
+      {
+        "name": "createdAt",
+        "type": "ISODateString"
+      },
+      {
+        "name": "intakeMode",
+        "type": "'guided' | 'chat'"
+      },
+      {
+        "name": "storyKind",
+        "type": "'library' | 'composed'"
+      },
+      {
+        "name": "storyStage",
+        "type": "StoryStage | null (only while story_rendering)"
+      },
+      {
+        "name": "characterId",
+        "type": "CharacterId | null"
+      },
+      {
+        "name": "composeAttempts",
+        "type": "0 | 1 | 2 (cap 2)"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "intake_in_progress",
+        "to": "safety_screening",
+        "trigger": "submitIntake"
+      },
+      {
+        "from": "safety_screening",
+        "to": "redirected",
+        "trigger": "screenFlagged"
+      },
+      {
+        "from": "safety_screening",
+        "to": "fallback_no_template",
+        "trigger": "resolver:no_template"
+      },
+      {
+        "from": "safety_screening",
+        "to": "guidance_ready",
+        "trigger": "screenPassed + resolver:resolved (sync)"
+      },
+      {
+        "from": "guidance_ready",
+        "to": "story_rendering",
+        "trigger": "enqueueStory (auto)"
+      },
+      {
+        "from": "story_rendering",
+        "to": "story_ready",
+        "trigger": "renderComplete + qaPassed (composed: scenarioLintPassed + only kit assets and released sentences)"
+      },
+      {
+        "from": "story_rendering",
+        "to": "story_failed",
+        "trigger": "renderFailed"
+      },
+      {
+        "from": "story_failed",
+        "to": "story_rendering",
+        "trigger": "retry"
+      },
+      {
+        "from": "story_ready",
+        "to": "story_watched",
+        "trigger": "playbackEnded"
+      },
+      {
+        "from": "checkin_due",
+        "to": "closed",
+        "trigger": "submitCheckIn | dismiss"
+      },
+      {
+        "from": "story_watched",
+        "to": "checkin_due",
+        "trigger": "clock: watchedAt + 7d"
+      },
+      {
+        "from": "story_ready",
+        "to": "checkin_due",
+        "trigger": "clock: createdAt + 7d (never watched)"
+      },
+      {
+        "from": "story_failed",
+        "to": "checkin_due",
+        "trigger": "clock: createdAt + 7d (never watched)"
+      },
+      {
+        "from": "story_rendering",
+        "to": "checkin_due",
+        "trigger": "clock: createdAt + 7d (never watched)"
+      },
+      {
+        "from": "guidance_ready",
+        "to": "checkin_due",
+        "trigger": "clock: createdAt + 7d (never watched)"
+      },
+      {
+        "from": "story_failed",
+        "to": "story_ready",
+        "trigger": "fallbackToLibraryStory (after 2 failed composed attempts)"
+      }
+    ],
+    "invariants": [
+      "Guidance is readable in every state from guidance_ready onward, including story_failed.",
+      "guidanceSnapshot is written once at creation and never re-resolved.",
+      "No state transition is triggered by a child's action except playbackEnded.",
+      "checkin_due is reachable even if the story was never watched.",
+      "A library entry is served only if its status is 'released' (reviewed). If none exists for context+behavior+age, state becomes fallback_no_template.",
+      "Redirected conversations store no guidanceSnapshot and no story.",
+      "A composed-story failure degrades to the library or placeholder story, never to no story.",
+      "The raw chat message is never stored, logged or echoed; it reaches only the extraction call, whose output is fixed option ids.",
+      "Composed stories use only kit assets and released sentences; no runtime image generation; no child name or likeness.",
+      "At most 2 composed attempts per situation; one story is visible at a time."
+    ]
+  },
+  "global_anti_fields": [
+    "viewCount",
+    "likeCount",
+    "commentCount",
+    "shareCount",
+    "upNextQueue",
+    "recommendedVideos",
+    "autoplayNext",
+    "streakCount",
+    "behaviorQualityScore",
+    "improvementPercentage",
+    "milestoneProgress",
+    "childLoginCredentials",
+    "childAvatarPhoto",
+    "clinicalDiagnosis",
+    "scientificProofClaim",
+    "parentGender",
+    "peerComparison",
+    "adSlot",
+    "languageModelOutputShownToParent",
+    "storedChatTranscript",
+    "rawMessageEcho",
+    "modelConfidenceScore",
+    "modelName",
+    "generationPrompt",
+    "generatedAdviceText",
+    "childNameInStory",
+    "childLikeness",
+    "voiceCloneOfParent",
+    "regenerateUnlimited",
+    "storyFeed"
+  ],
+  "screens": [
+    {
+      "id": "01-home",
+      "name": "Home",
+      "titleAr": "الرئيسية",
+      "category": "supporting",
+      "audience": "parent",
+      "path": "/(parent)",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "sign-in",
+        "sign-up",
+        "02-child-library",
+        "04-situation-view",
+        "06-one-week-checkin",
+        "07-safety-and-fallback"
+      ],
+      "leadsTo": [
+        "03-guided-intake",
+        "04-situation-view",
+        "06-one-week-checkin",
+        "02-child-library",
+        "overlay:child-editor",
+        "overlay:settings-privacy",
+        "03c-chat-intake"
+      ],
+      "conversation_states": [
+        "any (read-only summary)"
+      ],
+      "user_goal": "Land calmly, pick which child this is about, and either start a new situation, resume an active one, or answer a due check-in. First-run parents add their first child here.",
+      "layout_structure": "Single centered column (max ~480px mobile, ~640px desktop), dir=rtl. Top: greeting + one illustration. Child switcher as horizontal chips (first name + age) at the start edge. Main: ONE primary card — the most recent active situation, or the start card if none, or the first-run 'add your first child' card. Below: check-in reminder card only when due; then a short 'previous situations' preview (max 3 text rows, link to library). Utility icons (settings, help) at the end edge. No sidebar, no grid, no thumbnails.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "ChildSwitcher",
+            "fields": [
+              {
+                "name": "children",
+                "type": "Array<{ childId: string; firstName: string; ageBand: 3 | 4 | 5 }>"
+              },
+              {
+                "name": "selectedChildId",
+                "type": "string"
+              }
+            ],
+            "actions": [
+              "selectChild",
+              "addChild"
+            ]
+          },
+          {
+            "name": "ActiveSituationCard",
+            "fields": [
+              {
+                "name": "conversationId",
+                "type": "string"
+              },
+              {
+                "name": "childFirstName",
+                "type": "string"
+              },
+              {
+                "name": "triggerContext",
+                "type": "TriggerContext"
+              },
+              {
+                "name": "behaviorType",
+                "type": "BehaviorType"
+              },
+              {
+                "name": "state",
+                "type": "ConversationState"
+              },
+              {
+                "name": "storyStatus",
+                "type": "'queued' | 'rendering' | 'ready' | 'failed'"
+              },
+              {
+                "name": "createdAt",
+                "type": "ISODateString"
+              }
+            ],
+            "actions": [
+              "openSituation"
+            ]
+          },
+          {
+            "name": "CheckInReminderCard",
+            "fields": [
+              {
+                "name": "conversationId",
+                "type": "string"
+              },
+              {
+                "name": "childFirstName",
+                "type": "string"
+              },
+              {
+                "name": "dueAt",
+                "type": "ISODateString"
+              }
+            ],
+            "actions": [
+              "openCheckIn",
+              "snoozeOneDay"
+            ]
+          },
+          {
+            "name": "StartCard",
+            "fields": [
+              {
+                "name": "selectedChildFirstName",
+                "type": "string"
+              },
+              {
+                "name": "supportedContexts",
+                "type": "TriggerContext[]"
+              }
+            ],
+            "actions": [
+              "beginIntake"
+            ]
+          },
+          {
+            "name": "FirstRunCard",
+            "fields": [
+              {
+                "name": "scopeNotice",
+                "type": "string"
+              },
+              {
+                "name": "hasChildren",
+                "type": "boolean"
+              }
+            ],
+            "actions": [
+              "addFirstChild"
+            ]
+          },
+          {
+            "name": "RecentSituationRow",
+            "fields": [
+              {
+                "name": "conversationId",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "type": "string"
+              },
+              {
+                "name": "createdAt",
+                "type": "ISODateString"
+              }
+            ],
+            "actions": [
+              "openSituation",
+              "openLibrary"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "storyThumbnail",
+          "continueWatchingRail",
+          "recommendedSituations",
+          "trendingTopics",
+          "totalSituationsCount",
+          "watchTimeTotal",
+          "streakCount",
+          "behaviorQualityScore",
+          "childAvatarPhoto",
+          "searchQuery",
+          "specialistList"
+        ]
+      },
+      "key_components": [
+        "Card",
+        "Badge",
+        "Button",
+        "ToggleGroup (child chips)",
+        "RtlSheet",
+        "SpecialistSlot[home.consult-entry] (flagged off)"
+      ],
+      "ai_touchpoint": "none",
+      "states": [
+        "default",
+        "loading",
+        "first_run",
+        "no_active_situation",
+        "checkin_due",
+        "error"
+      ]
+    },
+    {
+      "id": "02-child-library",
+      "name": "Child Situation Library",
+      "titleAr": "مواقف {childName}",
+      "category": "supporting",
+      "audience": "parent",
+      "path": "/(parent)/children/[childId]",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "01-home"
+      ],
+      "leadsTo": [
+        "04-situation-view",
+        "03-guided-intake",
+        "overlay:child-editor",
+        "03c-chat-intake"
+      ],
+      "conversation_states": [
+        "all (list of past and active situations for this child)"
+      ],
+      "user_goal": "Revisit guidance and the story from any past situation for this child, or start a new one.",
+      "layout_structure": "Single column, text-first shelf. Header with child's first name + age and an edit icon. A vertical list of situation rows (context + behavior label, date, one status badge), newest first, paginated 10 at a time with a plain 'عرض المزيد' button. Persistent 'موقف جديد' primary button at the bottom end edge. No grid, no thumbnails, no sorting by popularity.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "ChildHeader",
+            "fields": [
+              {
+                "name": "childId",
+                "type": "string"
+              },
+              {
+                "name": "firstName",
+                "type": "string"
+              },
+              {
+                "name": "ageBand",
+                "type": "3 | 4 | 5"
+              }
+            ],
+            "actions": [
+              "editChild"
+            ]
+          },
+          {
+            "name": "SituationRow",
+            "fields": [
+              {
+                "name": "conversationId",
+                "type": "string"
+              },
+              {
+                "name": "triggerContext",
+                "type": "TriggerContext"
+              },
+              {
+                "name": "behaviorType",
+                "type": "BehaviorType"
+              },
+              {
+                "name": "createdAt",
+                "type": "ISODateString"
+              },
+              {
+                "name": "state",
+                "type": "ConversationState"
+              },
+              {
+                "name": "needsCheckIn",
+                "type": "boolean"
+              }
+            ],
+            "actions": [
+              "openSituation"
+            ]
+          },
+          {
+            "name": "Pagination",
+            "fields": [
+              {
+                "name": "nextCursor",
+                "type": "string | null"
+              }
+            ],
+            "actions": [
+              "loadMore"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "storyThumbnail",
+          "viewCount",
+          "lastWatchedAt",
+          "watchProgress",
+          "recommendedNext",
+          "sortByPopularity",
+          "searchQuery",
+          "videoDuration",
+          "likeCount",
+          "behaviorQualityScore",
+          "outcomeTrendChart",
+          "totalSituationsCount"
+        ]
+      },
+      "key_components": [
+        "Card",
+        "Badge",
+        "Button",
+        "Collapsible (older items)"
+      ],
+      "ai_touchpoint": "none",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "loading_more"
+      ]
+    },
+    {
+      "id": "03-guided-intake",
+      "name": "Guided Intake",
+      "titleAr": "موقف جديد",
+      "category": "core_loop",
+      "audience": "parent",
+      "path": "/(parent)/children/[childId]/new",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "01-home",
+        "02-child-library",
+        "06-one-week-checkin",
+        "07-safety-and-fallback",
+        "03c-chat-intake"
+      ],
+      "leadsTo": [
+        "04-situation-view",
+        "07-safety-and-fallback"
+      ],
+      "conversation_states": [
+        "intake_in_progress",
+        "safety_screening"
+      ],
+      "user_goal": "Describe one situation in five short, bounded steps so it can be safety-screened and matched to a reviewed template.",
+      "layout_structure": "Full-screen single-column wizard (IntakeStepShell). Step dots at the top start edge; one question per step in a large Card with RadioGroup/ToggleGroup option cards (min 64px); sticky bottom bar with 'التالي' at the end edge and 'رجوع' at the start edge. Steps: (1) context + confirm child's age inline, (2) behavior (list filtered by context), (3) what you did (multi-select reactions), (4) safety check (multi-select signals), (5) optional note (collapsed) + review summary + submit. On submit, a calm 'preparing' interstitial (<2s) then route to the situation view or the safety screen.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "IntakeStepState",
+            "fields": [
+              {
+                "name": "stepIndex",
+                "type": "1 | 2 | 3 | 4 | 5"
+              },
+              {
+                "name": "totalSteps",
+                "type": "5"
+              },
+              {
+                "name": "canGoBack",
+                "type": "boolean"
+              },
+              {
+                "name": "validationError",
+                "type": "string | null"
+              }
+            ],
+            "actions": [
+              "next",
+              "back",
+              "saveDraft"
+            ]
+          },
+          {
+            "name": "IntakeDraft",
+            "fields": [
+              {
+                "name": "childId",
+                "type": "string"
+              },
+              {
+                "name": "ageAtSituation",
+                "type": "3 | 4 | 5"
+              },
+              {
+                "name": "triggerContext",
+                "type": "TriggerContext"
+              },
+              {
+                "name": "behaviorType",
+                "type": "BehaviorType (must belong to triggerContext)"
+              },
+              {
+                "name": "parentReactions",
+                "type": "ParentReaction[] (min 1; 'nothing_yet' is exclusive)"
+              },
+              {
+                "name": "safetySignals",
+                "type": "SafetySignal[] (min 1; 'none' is exclusive)"
+              },
+              {
+                "name": "optionalNote",
+                "type": "string (max 140) | null"
+              }
+            ],
+            "actions": [
+              "selectContext",
+              "selectBehavior",
+              "toggleReaction",
+              "toggleSafetySignal",
+              "expandNote",
+              "submitIntake"
+            ]
+          },
+          {
+            "name": "AgeConfirmChip",
+            "fields": [
+              {
+                "name": "ageYears",
+                "type": "3 | 4 | 5"
+              },
+              {
+                "name": "outOfScope",
+                "type": "boolean"
+              }
+            ],
+            "actions": [
+              "confirmAge",
+              "editChild"
+            ]
+          },
+          {
+            "name": "ReviewSummary",
+            "fields": [
+              {
+                "name": "lines",
+                "type": "Array<{ label: string; value: string }>"
+              },
+              {
+                "name": "scopeNotice",
+                "type": "string"
+              }
+            ],
+            "actions": [
+              "editStep",
+              "submitIntake"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "freeTextPrompt",
+          "childDateOfBirth",
+          "childPhoto",
+          "childSurname",
+          "diagnosisHistory",
+          "medicationList",
+          "healthConditionSelect",
+          "familyIncome",
+          "parentGender",
+          "parentGoalScore",
+          "uploadedFiles",
+          "behavioralFunction",
+          "severityScore"
+        ]
+      },
+      "key_components": [
+        "IntakeStepShell",
+        "Card",
+        "Progress (step-based)",
+        "RadioGroup",
+        "ToggleGroup",
+        "Textarea",
+        "Collapsible",
+        "Button"
+      ],
+      "ai_touchpoint": "Deterministic and server-side. (1) Safety screen over safetySignals, parentReactions and optionalNote (rule-based; a classifier is PROPOSED, not required for v1) before anything is stored as guidance; a flag sets state=redirected. (2) Synchronous resolver over enums only against released library entries (resolved | no_template). The note is screened but NEVER passed to the resolver, a specialist slot, or any prompt.",
+      "states": [
+        "default",
+        "validation_error",
+        "submitting",
+        "error"
+      ]
+    },
+    {
+      "id": "03c-chat-intake",
+      "name": "Chat Intake",
+      "titleAr": "موقف جديد",
+      "category": "core_loop",
+      "audience": "parent",
+      "path": "/(parent)/children/[childId]/new/chat",
+      "releaseTier": "v2",
+      "requiredForMvp": false,
+      "entryFrom": [
+        "01-home",
+        "02-child-library",
+        "06-one-week-checkin",
+        "07-safety-and-fallback"
+      ],
+      "leadsTo": [
+        "03-guided-intake",
+        "04-situation-view",
+        "07-safety-and-fallback"
+      ],
+      "conversation_states": [
+        "intake_in_progress",
+        "safety_screening"
+      ],
+      "user_goal": "Describe the situation in a few plain sentences and confirm what the app understood, instead of answering five option screens.",
+      "layout_structure": "Full-screen single column. Top: back chevron, title, a small 'استخدم الخطوات' text button, turn dots (max 6). Middle: message list, assistant bubbles at the start edge, parent bubbles at the end edge, quick-reply option cards under the current question. Bottom: composer (multi-line, 280 cap, counter, send) and the line «لا نحفظ نص المحادثة». The final assistant turn is a confirm card (plain lines, 'نعم، هذا صحيح', 'تعديل'). No avatar, no typing animation, no attachments.",
+      "states": [
+        "default",
+        "sending",
+        "confirm",
+        "unsure_fallback",
+        "provider_unavailable",
+        "error"
+      ],
+      "view_dto": {
+        "entities": [
+          {
+            "name": "ChatMessage",
+            "fields": [
+              {
+                "name": "messageId",
+                "type": "string"
+              },
+              {
+                "name": "role",
+                "type": "'assistant' | 'parent'"
+              },
+              {
+                "name": "text",
+                "type": "string"
+              },
+              {
+                "name": "questionId",
+                "type": "ChatSlot | null"
+              }
+            ],
+            "actions": []
+          },
+          {
+            "name": "ChatProgress",
+            "fields": [
+              {
+                "name": "turn",
+                "type": "number"
+              },
+              {
+                "name": "maxTurns",
+                "type": "6"
+              }
+            ],
+            "actions": []
+          },
+          {
+            "name": "ChatComposer",
+            "fields": [
+              {
+                "name": "maxLength",
+                "type": "280"
+              },
+              {
+                "name": "isSending",
+                "type": "boolean"
+              },
+              {
+                "name": "canSend",
+                "type": "boolean"
+              }
+            ],
+            "actions": [
+              "sendMessage"
+            ]
+          },
+          {
+            "name": "QuickReplyOption",
+            "fields": [
+              {
+                "name": "id",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "type": "string"
+              }
+            ],
+            "actions": [
+              "pickQuickReply"
+            ]
+          },
+          {
+            "name": "ChatConfirmCard",
+            "fields": [
+              {
+                "name": "lines",
+                "type": "Array<{ label: string; value: string }>"
+              },
+              {
+                "name": "scopeNotice",
+                "type": "string"
+              }
+            ],
+            "actions": [
+              "confirmAndSubmit",
+              "editInSteps",
+              "switchToSteps"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "storedChatTranscript",
+          "rawMessageEcho",
+          "modelConfidenceScore",
+          "modelName",
+          "aiAvatarPhoto",
+          "typingIndicatorAnimation",
+          "openEndedAdviceReply",
+          "voiceRecordingUpload",
+          "attachmentUpload",
+          "suggestedFollowUpTopics",
+          "generatedAdviceText"
+        ]
+      },
+      "key_components": [
+        "Card",
+        "RadioGroup",
+        "Textarea",
+        "Button",
+        "Progress (turn dots)",
+        "Alert (neutral)"
+      ],
+      "ai_touchpoint": "Bounded and server-side. (1) Deterministic safety screen on the raw message first (a flag redirects and makes no model call). (2) One extraction call with structured output limited to the fixed option ids for the open slots; the model writes no text a parent sees. (3) The next assistant question is fixed copy chosen by the server from the unfilled slots. (4) The parent confirms the proposed options before OP-05. Provider must not train on content. The message is discarded after the call. If unsure, provider down, or 6 turns reached: fall back to 03-guided-intake."
+    },
+    {
+      "id": "04-situation-view",
+      "name": "Situation (Parent View)",
+      "titleAr": "الموقف",
+      "category": "core_loop",
+      "audience": "parent",
+      "path": "/(parent)/children/[childId]/situations/[conversationId]",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "01-home",
+        "02-child-library",
+        "03-guided-intake",
+        "05-kid-mode-player",
+        "06-one-week-checkin",
+        "03c-chat-intake"
+      ],
+      "leadsTo": [
+        "05-kid-mode-player",
+        "06-one-week-checkin",
+        "01-home",
+        "overlay:story-options"
+      ],
+      "conversation_states": [
+        "guidance_ready",
+        "story_rendering",
+        "story_ready",
+        "story_failed",
+        "story_watched",
+        "checkin_due",
+        "closed"
+      ],
+      "user_goal": "Read what to say, do and avoid right now; know the story's status; hand the phone to the child when ready; later talk about the story together.",
+      "layout_structure": "Single column. Fixed visual and DOM order: (1) GuidanceCard (empathy header, then قل هذا / افعل هذا / تجنّب هذا), (2) optional SupportNote when supportSuggestion=true, (3) collapsed 'لماذا؟' rationale, (4) StoryPrepStatus card (states: preparing / ready / failed-with-retry), (5) primary CTA 'سلّم الهاتف لطفلك' enabled only when story ready, opening a bottom Drawer confirmation, (6) after story: 'بعد الحكاية' conversation prompt card and check-in status line. The story CTA never precedes the card. v2: the story card shows plain stage text while composing and an optional collapsed 'تغيير الشخصية' row; the hand-over drawer offers 'فيديو' and 'صوت فقط'.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "GuidanceCard",
+            "fields": [
+              {
+                "name": "templateKey",
+                "type": "string"
+              },
+              {
+                "name": "templateVersion",
+                "type": "number"
+              },
+              {
+                "name": "empathyHeader",
+                "type": "string"
+              },
+              {
+                "name": "whyAtThisAge",
+                "type": "string (why this behavior happens at this age; shown in the collapsed 'لماذا؟')"
+              },
+              {
+                "name": "sayThis",
+                "type": "string[] (exactly 3 alternative sentences, child-gender-agreed)"
+              },
+              {
+                "name": "doThis",
+                "type": "{ before: string; after: string; reinforce: string } (parent-gender-neutral)"
+              },
+              {
+                "name": "avoidThis",
+                "type": "string"
+              },
+              {
+                "name": "pivot",
+                "type": "string"
+              },
+              {
+                "name": "whenToSeekSupport",
+                "type": "string (signs that call for a specialist)"
+              },
+              {
+                "name": "framingDisclaimer",
+                "type": "string"
+              },
+              {
+                "name": "afterStoryPrompt",
+                "type": "string (shown after the story is watched; also feeds AfterStoryPrompt)"
+              },
+              {
+                "name": "endCardPrompt",
+                "type": "string (shown on the Kid Mode end card; feeds EndCardPrompt)"
+              }
+            ],
+            "actions": [
+              "expandWhy",
+              "copyToClipboard"
+            ]
+          },
+          {
+            "name": "SupportNote",
+            "fields": [
+              {
+                "name": "visible",
+                "type": "boolean (= supportSuggestion)"
+              },
+              {
+                "name": "message",
+                "type": "string (template, non-shaming)"
+              },
+              {
+                "name": "resources",
+                "type": "Array<{ label: string; contactType: 'phone' | 'web'; value: string; regionCode: string }>"
+              }
+            ],
+            "actions": [
+              "openResource",
+              "dismissNote"
+            ]
+          },
+          {
+            "name": "StoryPrepStatus",
+            "fields": [
+              {
+                "name": "storyStatus",
+                "type": "'queued' | 'rendering' | 'ready' | 'failed'"
+              },
+              {
+                "name": "durationSeconds",
+                "type": "number | null (120–240)"
+              },
+              {
+                "name": "muxPlaybackId",
+                "type": "string | null"
+              },
+              {
+                "name": "kind",
+                "type": "'library' | 'composed' (optional, v2)"
+              },
+              {
+                "name": "stage",
+                "type": "StoryStage | null (optional, v2; plain-text stages, never a percentage)"
+              }
+            ],
+            "actions": [
+              "retryStory",
+              "startKidMode"
+            ]
+          },
+          {
+            "name": "KidModeConfirmDrawer",
+            "fields": [
+              {
+                "name": "childFirstName",
+                "type": "string"
+              },
+              {
+                "name": "reminderText",
+                "type": "string"
+              },
+              {
+                "name": "availableModes",
+                "type": "PlaybackMode[] (optional, v2; 'audio_only' only if an audio file exists)"
+              }
+            ],
+            "actions": [
+              "confirmStart",
+              "cancel"
+            ]
+          },
+          {
+            "name": "AfterStoryPrompt",
+            "fields": [
+              {
+                "name": "visible",
+                "type": "boolean (= state in story_watched | checkin_due | closed)"
+              },
+              {
+                "name": "promptText",
+                "type": "string (template, MSA)"
+              }
+            ],
+            "actions": []
+          },
+          {
+            "name": "CheckInStatusLine",
+            "fields": [
+              {
+                "name": "dueAt",
+                "type": "ISODateString"
+              },
+              {
+                "name": "isDue",
+                "type": "boolean"
+              },
+              {
+                "name": "completedAt",
+                "type": "ISODateString | null"
+              }
+            ],
+            "actions": [
+              "openCheckIn"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "relatedSituations",
+          "upNextQueue",
+          "videoThumbnail",
+          "viewCount",
+          "watchCount",
+          "likeCount",
+          "effectivenessPercentage",
+          "expertRatingScore",
+          "clinicalDiagnosis",
+          "scientificProofClaim",
+          "behavioralFunction",
+          "reResolvedGuidance",
+          "punishmentOrThreatSuggestion",
+          "regenerateButton",
+          "storyFeed",
+          "characterGalleryOfVideos"
+        ]
+      },
+      "key_components": [
+        "GuidanceCard",
+        "Card",
+        "Collapsible",
+        "Alert (neutral)",
+        "StoryPrepStatus",
+        "Progress (indeterminate)",
+        "Badge",
+        "Drawer",
+        "Button",
+        "SpecialistSlot[guidance.escalation] (flagged off)"
+      ],
+      "ai_touchpoint": "Guidance renders from guidanceSnapshot (no AI, no re-resolve). Story: fixed characters + approved MSA script from the reviewed library, TTS voiceover, asset assembly only; automated lint (banned terms) before Mux upload. No language model at runtime. Nothing generative is shown to the parent.",
+      "states": [
+        "guidance_ready",
+        "story_rendering",
+        "story_ready",
+        "story_failed",
+        "story_watched",
+        "checkin_due",
+        "closed",
+        "loading",
+        "offline_cached"
+      ]
+    },
+    {
+      "id": "05-kid-mode-player",
+      "name": "Kid Mode Player",
+      "titleAr": "وقت الحكاية",
+      "category": "core_loop",
+      "audience": "child",
+      "path": "/(kid)/watch/[conversationId]",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "04-situation-view"
+      ],
+      "leadsTo": [
+        "04-situation-view"
+      ],
+      "conversation_states": [
+        "story_ready",
+        "story_watched"
+      ],
+      "user_goal": "Child watches the one prepared story in a locked, distraction-free player; story ends on a parent–child prompt; only a parent can exit.",
+      "layout_structure": "Full-screen locked canvas, always warm-dark theme. Centered 16:9 MuxSanctuaryPlayer with play/pause and a thin progress bar filling from the right. Captions on. A small low-contrast 'للوالدين' lock at the bottom end corner opens the ParentGateDialog. On end: calm end-card with the parent–child prompt and one button 'انتهت الحكاية' that opens the Parent Gate. No chrome, links, menus, text inputs, suggestions or autoplay. v2 audio-only: one calm illustration, large captions, single play/pause; the screen may dim and audio continues locked; ends on the same parent-child prompt; exit through the Parent Gate.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "MuxSanctuaryPlayerState",
+            "fields": [
+              {
+                "name": "playbackId",
+                "type": "string"
+              },
+              {
+                "name": "captionsTrackUrl",
+                "type": "string"
+              },
+              {
+                "name": "isPlaying",
+                "type": "boolean"
+              },
+              {
+                "name": "positionSeconds",
+                "type": "number"
+              },
+              {
+                "name": "durationSeconds",
+                "type": "number"
+              },
+              {
+                "name": "ended",
+                "type": "boolean"
+              },
+              {
+                "name": "mode",
+                "type": "'video' | 'audio_only' (optional, v2)"
+              },
+              {
+                "name": "audioUrl",
+                "type": "string | null (optional, v2)"
+              }
+            ],
+            "actions": [
+              "play",
+              "pause",
+              "replaySameStory",
+              "openParentGate"
+            ]
+          },
+          {
+            "name": "EndCardPrompt",
+            "fields": [
+              {
+                "name": "promptText",
+                "type": "string (MSA, parent-addressed, neutral)"
+              },
+              {
+                "name": "triggerContext",
+                "type": "TriggerContext"
+              }
+            ],
+            "actions": [
+              "openParentGate"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "upNextQueue",
+          "autoplayNext",
+          "relatedVideos",
+          "endScreenSuggestions",
+          "viewCount",
+          "likeButton",
+          "commentThread",
+          "shareButton",
+          "externalLinks",
+          "adSlot",
+          "childLoginCredentials",
+          "childAvatarPhoto",
+          "searchInput",
+          "playbackSpeedMenu",
+          "pictureInPictureToggle",
+          "downloadButton",
+          "childName"
+        ]
+      },
+      "key_components": [
+        "MuxSanctuaryPlayer",
+        "overlay:parent-gate",
+        "AlertDialog (early exit)"
+      ],
+      "ai_touchpoint": "none",
+      "states": [
+        "ready",
+        "playing",
+        "paused",
+        "ended",
+        "load_failed"
+      ]
+    },
+    {
+      "id": "06-one-week-checkin",
+      "name": "One-Week Check-In",
+      "titleAr": "متابعة بعد أسبوع",
+      "category": "core_loop",
+      "audience": "parent",
+      "path": "/(parent)/children/[childId]/situations/[conversationId]/check-in",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "01-home",
+        "04-situation-view",
+        "notification:checkin-due"
+      ],
+      "leadsTo": [
+        "03-guided-intake",
+        "04-situation-view",
+        "01-home",
+        "07-safety-and-fallback",
+        "03c-chat-intake"
+      ],
+      "conversation_states": [
+        "checkin_due",
+        "closed"
+      ],
+      "user_goal": "Answer three quick questions about how the situation went; receive a calm, non-graded next step.",
+      "layout_structure": "Single-column 3-step card, each step a RadioGroup with 3–4 large options that auto-advance on tap. Three dots for progress. Result view: one supportive message from a template and at most one optional next-step button. No chart, no score, no comparison.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "CheckInStep",
+            "fields": [
+              {
+                "name": "stepIndex",
+                "type": "1 | 2 | 3"
+              },
+              {
+                "name": "question",
+                "type": "string"
+              },
+              {
+                "name": "options",
+                "type": "Array<{ id: string; label: string }>"
+              }
+            ],
+            "actions": [
+              "selectOption",
+              "back"
+            ]
+          },
+          {
+            "name": "CheckInAnswers",
+            "fields": [
+              {
+                "name": "conversationId",
+                "type": "string"
+              },
+              {
+                "name": "howItWent",
+                "type": "'easier' | 'about_the_same' | 'harder' | 'did_not_try'"
+              },
+              {
+                "name": "whatYouUsed",
+                "type": "'say_this' | 'do_this' | 'story_conversation' | 'something_else'"
+              },
+              {
+                "name": "nextStep",
+                "type": "'same_guidance' | 'new_situation' | 'pause'"
+              }
+            ],
+            "actions": [
+              "submitCheckIn",
+              "dismissWithoutAnswering"
+            ]
+          },
+          {
+            "name": "CheckInResult",
+            "fields": [
+              {
+                "name": "supportiveMessage",
+                "type": "string (template keyed by howItWent × triggerContext)"
+              },
+              {
+                "name": "suggestedAction",
+                "type": "'reopen_guidance' | 'start_new_intake' | 'none'"
+              },
+              {
+                "name": "supportSuggestion",
+                "type": "boolean (true when howItWent = harder, non-blocking)"
+              }
+            ],
+            "actions": [
+              "reopenGuidance",
+              "startNewIntake",
+              "close"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "behaviorQualityScore",
+          "improvementPercentage",
+          "streakCount",
+          "milestoneBadge",
+          "progressChart",
+          "peerComparison",
+          "freeTextReflection",
+          "clinicalDiagnosis",
+          "upNextQueue",
+          "videoRecommendation"
+        ]
+      },
+      "key_components": [
+        "Card",
+        "RadioGroup",
+        "Progress (3-step)",
+        "Button",
+        "Alert (neutral)",
+        "SpecialistSlot[checkin.followup] (flagged off)"
+      ],
+      "ai_touchpoint": "none. Result message and next step are a deterministic lookup (howItWent × triggerContext).",
+      "states": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "result",
+        "error"
+      ]
+    },
+    {
+      "id": "07-safety-and-fallback",
+      "name": "Safety Redirect & Fallback",
+      "titleAr": "نحتاج أن نتوقف هنا",
+      "category": "supporting",
+      "audience": "parent",
+      "path": "/(parent)/children/[childId]/situations/[conversationId]/support",
+      "releaseTier": "mvp",
+      "requiredForMvp": true,
+      "entryFrom": [
+        "03-guided-intake",
+        "06-one-week-checkin",
+        "03c-chat-intake"
+      ],
+      "leadsTo": [
+        "03-guided-intake",
+        "01-home",
+        "03c-chat-intake"
+      ],
+      "conversation_states": [
+        "redirected",
+        "fallback_no_template"
+      ],
+      "user_goal": "When a situation is outside what this tool should address, or no reviewed template exists, the parent is told kindly what to do next, without blame or alarm.",
+      "layout_structure": "Single column, neutral calm tone (no red). Kind opening sentence, one plain sentence on what the tool is and is not, then a Card with region-aware support resources (for safety/professional support) or 'we do not have guidance for this yet' with a way to adjust answers (for fallback). Secondary actions: 'عدّل إجاباتي' and 'العودة للرئيسية'. No guidance content is shown or stored for redirected cases.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "SupportCard",
+            "fields": [
+              {
+                "name": "reasonCategory",
+                "type": "'safety_concern' | 'professional_support_suggested' | 'age_out_of_scope' | 'template_unavailable'"
+              },
+              {
+                "name": "messageTemplateId",
+                "type": "string"
+              },
+              {
+                "name": "resources",
+                "type": "Array<{ label: string; contactType: 'phone' | 'web'; value: string; regionCode: string }> (empty for template_unavailable and age_out_of_scope)"
+              },
+              {
+                "name": "canEditAnswers",
+                "type": "boolean"
+              },
+              {
+                "name": "conversationId",
+                "type": "string | null (null when the redirect came from chat before any situation existed)"
+              }
+            ],
+            "actions": [
+              "editAnswers",
+              "backToHome",
+              "openResource"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "riskScore",
+          "flaggedKeywordsList",
+          "screeningModelConfidence",
+          "accusatoryLanguage",
+          "generatedAdviceForFlaggedCase",
+          "guidanceSnapshot",
+          "storyStatus",
+          "childFirstName",
+          "clinicalDiagnosis",
+          "upNextQueue",
+          "viewCount"
+        ]
+      },
+      "key_components": [
+        "Card",
+        "Alert (neutral variant)",
+        "Button",
+        "SpecialistSlot[safety.handoff] (flagged off)"
+      ],
+      "ai_touchpoint": "Screening only: deterministic rules (optional moderation classifier PROPOSED) run server-side and output a reasonCategory enum; the UI shows a pre-written human-authored template. No model writes this screen's copy and raw classifier output never reaches the client. template_unavailable comes from the resolver.",
+      "states": [
+        "safety_concern",
+        "professional_support_suggested",
+        "age_out_of_scope",
+        "template_unavailable"
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "id": "overlay:child-editor",
+      "name": "Child Editor",
+      "titleAr": "بيانات الطفل",
+      "type": "Sheet (side=end via RtlSheet)",
+      "audience": "parent",
+      "releaseTier": "mvp",
+      "opensFrom": [
+        "01-home",
+        "02-child-library",
+        "overlay:settings-privacy"
+      ],
+      "user_goal": "Add or edit a child's minimal details so guidance can agree in age and gender.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "ChildForm",
+            "fields": [
+              {
+                "name": "childId",
+                "type": "string | null"
+              },
+              {
+                "name": "firstName",
+                "type": "string (max 20)"
+              },
+              {
+                "name": "ageYears",
+                "type": "3 | 4 | 5"
+              },
+              {
+                "name": "gender",
+                "type": "'boy' | 'girl'"
+              }
+            ],
+            "actions": [
+              "saveChild",
+              "deleteChild (requires parent gate)"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "surname",
+          "dateOfBirth",
+          "photo",
+          "diagnosis",
+          "school",
+          "healthNotes",
+          "childPin",
+          "childPassword"
+        ]
+      },
+      "key_components": [
+        "Sheet",
+        "Input",
+        "RadioGroup",
+        "AlertDialog",
+        "overlay:parent-gate"
+      ],
+      "ai_touchpoint": "none"
+    },
+    {
+      "id": "overlay:settings-privacy",
+      "name": "Settings & Privacy",
+      "titleAr": "الإعدادات والخصوصية",
+      "type": "Sheet (side=end via RtlSheet)",
+      "audience": "parent",
+      "releaseTier": "mvp",
+      "opensFrom": [
+        "01-home"
+      ],
+      "user_goal": "Manage reminders, theme, children, and data (export/delete).",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "AccountSummary",
+            "fields": [
+              {
+                "name": "email",
+                "type": "string | null"
+              },
+              {
+                "name": "preferredTheme",
+                "type": "'light' | 'dark' | 'system'"
+              }
+            ],
+            "actions": [
+              "updateTheme",
+              "signOut",
+              "manageAccountViaClerk"
+            ]
+          },
+          {
+            "name": "ReminderSettings",
+            "fields": [
+              {
+                "name": "checkInReminderEnabled",
+                "type": "boolean"
+              },
+              {
+                "name": "channel",
+                "type": "'push' | 'email' | 'none'"
+              },
+              {
+                "name": "quietHours",
+                "type": "{ start: 'HH:mm'; end: 'HH:mm' }"
+              }
+            ],
+            "actions": [
+              "toggleReminder",
+              "setChannel",
+              "setQuietHours"
+            ]
+          },
+          {
+            "name": "ChildrenList",
+            "fields": [
+              {
+                "name": "children",
+                "type": "Array<{ childId: string; firstName: string; ageBand: 3 | 4 | 5 }>"
+              }
+            ],
+            "actions": [
+              "openChildEditor",
+              "addChild"
+            ]
+          },
+          {
+            "name": "DataControls",
+            "fields": [
+              {
+                "name": "lastExportAt",
+                "type": "ISODateString | null"
+              }
+            ],
+            "actions": [
+              "exportMyData",
+              "deleteSituation",
+              "deleteChildAndData",
+              "deleteAllData"
+            ]
+          },
+          {
+            "name": "HelpAndLegal",
+            "fields": [
+              {
+                "name": "educationalDisclaimerText",
+                "type": "string"
+              },
+              {
+                "name": "privacyPolicyUrl",
+                "type": "string"
+              },
+              {
+                "name": "contactEmail",
+                "type": "string"
+              }
+            ],
+            "actions": [
+              "openHelp",
+              "contactSupport"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "watchHistory",
+          "viewCount",
+          "behaviorQualityScore",
+          "streakCount",
+          "subscriptionUpsellBanner",
+          "adPersonalizationToggle",
+          "parentGender"
+        ]
+      },
+      "key_components": [
+        "Sheet",
+        "Switch",
+        "RadioGroup",
+        "Button",
+        "AlertDialog",
+        "overlay:parent-gate",
+        "SpecialistSlot[settings.care-team] (flagged off)"
+      ],
+      "ai_touchpoint": "none"
+    },
+    {
+      "id": "overlay:parent-gate",
+      "name": "Parent Gate",
+      "titleAr": "للوالدين فقط",
+      "type": "Dialog (focus-trapped, no outside-click dismiss)",
+      "audience": "parent",
+      "releaseTier": "mvp",
+      "opensFrom": [
+        "05-kid-mode-player",
+        "overlay:child-editor",
+        "overlay:settings-privacy"
+      ],
+      "user_goal": "Confirm an adult is present before exiting Kid Mode or performing destructive actions.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "ParentGateChallenge",
+            "fields": [
+              {
+                "name": "challengeId",
+                "type": "string (server-issued; the answer is verified server-side, never sent to the client)"
+              },
+              {
+                "name": "challengeType",
+                "type": "'arabic_number_word' | 'press_and_hold_3s'"
+              },
+              {
+                "name": "choices",
+                "type": "string[] (6)"
+              },
+              {
+                "name": "attemptsRemaining",
+                "type": "number"
+              },
+              {
+                "name": "cooldownSecondsRemaining",
+                "type": "number (60s after 3 failures)"
+              }
+            ],
+            "actions": [
+              "submitAnswer",
+              "completeHold",
+              "cancel"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "pinCode",
+          "biometricData",
+          "childLoginCredentials",
+          "answerHint"
+        ]
+      },
+      "key_components": [
+        "ParentGateDialog",
+        "Dialog",
+        "Button"
+      ],
+      "ai_touchpoint": "none"
+    },
+    {
+      "id": "overlay:story-options",
+      "name": "Story Options",
+      "titleAr": "شخصية الحكاية",
+      "type": "Bottom sheet",
+      "audience": "parent",
+      "releaseTier": "v2",
+      "opensFrom": [
+        "04-situation-view"
+      ],
+      "user_goal": "Optionally change the story's character before it is composed; a default is already chosen.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "StoryOptions",
+            "fields": [
+              {
+                "name": "characterId",
+                "type": "CharacterId"
+              },
+              {
+                "name": "characters",
+                "type": "Array<{ id: CharacterId; label: string }> (max 4, static portraits)"
+              }
+            ],
+            "actions": [
+              "chooseCharacter",
+              "startComposition"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "childNameInStory",
+          "childLikeness",
+          "uploadedPhoto",
+          "freeTextCharacterName",
+          "voiceCloneOfParent",
+          "regenerateUnlimited"
+        ]
+      },
+      "key_components": [
+        "Sheet (bottom)",
+        "RadioGroup",
+        "Button"
+      ],
+      "ai_touchpoint": "none"
+    },
+    {
+      "id": "overlay:co-parent",
+      "name": "Share with the other parent",
+      "titleAr": "مشاركة مع الوالد الآخر",
+      "type": "Sheet (side=end via RtlSheet)",
+      "audience": "parent",
+      "releaseTier": "v2.1",
+      "opensFrom": [
+        "overlay:settings-privacy"
+      ],
+      "user_goal": "Invite the other parent to see the same situations for a shared child.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "CoParentInvite",
+            "fields": [
+              {
+                "name": "inviteId",
+                "type": "string"
+              },
+              {
+                "name": "expiresAt",
+                "type": "ISODateString"
+              },
+              {
+                "name": "status",
+                "type": "'pending' | 'accepted' | 'revoked'"
+              }
+            ],
+            "actions": [
+              "createInvite",
+              "revokeInvite"
+            ]
+          },
+          {
+            "name": "HouseholdMember",
+            "fields": [
+              {
+                "name": "memberId",
+                "type": "string"
+              },
+              {
+                "name": "isYou",
+                "type": "boolean"
+              },
+              {
+                "name": "joinedAt",
+                "type": "ISODateString"
+              }
+            ],
+            "actions": [
+              "removeMember (requires parent gate)"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "parentGender",
+          "memberNames",
+          "activityFeed",
+          "chatBetweenParents",
+          "lastSeenAt"
+        ]
+      },
+      "key_components": [
+        "Sheet",
+        "Button",
+        "AlertDialog",
+        "overlay:parent-gate"
+      ],
+      "ai_touchpoint": "none"
+    },
+    {
+      "id": "overlay:share-card",
+      "name": "Guidance Card to Share",
+      "titleAr": "بطاقة الإرشاد",
+      "type": "Bottom sheet",
+      "audience": "parent",
+      "releaseTier": "v2.1",
+      "opensFrom": [
+        "04-situation-view"
+      ],
+      "user_goal": "Print or send a one-page copy of the guidance card.",
+      "view_dto": {
+        "entities": [
+          {
+            "name": "ShareCardPayload",
+            "fields": [
+              {
+                "name": "conversationId",
+                "type": "string"
+              },
+              {
+                "name": "includeChildName",
+                "type": "boolean (default false)"
+              }
+            ],
+            "actions": [
+              "shareCard"
+            ]
+          }
+        ],
+        "anti_fields": [
+          "watermarkClaim",
+          "effectivenessPercentage",
+          "scientificProofClaim"
+        ]
+      },
+      "key_components": [
+        "Sheet (bottom)",
+        "Switch",
+        "Button"
+      ],
+      "ai_touchpoint": "none"
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "sign-in",
+      "name": "Sign In",
+      "titleAr": "تسجيل الدخول",
+      "audience": "parent",
+      "path": "/(auth)/sign-in",
+      "provider": "Clerk",
+      "entryFrom": [],
+      "leadsTo": [
+        "01-home"
+      ],
+      "countsAgainstScreenCap": false
+    },
+    {
+      "id": "sign-up",
+      "name": "Sign Up",
+      "titleAr": "إنشاء حساب",
+      "audience": "parent",
+      "path": "/(auth)/sign-up",
+      "provider": "Clerk",
+      "entryFrom": [],
+      "leadsTo": [
+        "01-home"
+      ],
+      "countsAgainstScreenCap": false,
+      "notes": "No separate onboarding screen; first-run guidance lives in Home's FirstRunCard."
+    }
+  ],
+  "roadmap_slots": [
+    {
+      "id": "specialist-consultations",
+      "releaseTier": "future",
+      "mountsVia": [
+        "home.consult-entry",
+        "guidance.escalation",
+        "checkin.followup",
+        "safety.handoff",
+        "settings.care-team"
+      ]
+    },
+    {
+      "id": "additional-situations-beyond-v1-contexts",
+      "releaseTier": "next"
+    },
+    {
+      "id": "dialect-voiceover",
+      "releaseTier": "future"
+    },
+    {
+      "id": "ai-chat-intake",
+      "releaseTier": "v2"
+    },
+    {
+      "id": "composed-story-pipeline",
+      "releaseTier": "v2"
+    },
+    {
+      "id": "audio-only-mode",
+      "releaseTier": "v2"
+    },
+    {
+      "id": "operator-console",
+      "releaseTier": "v2",
+      "note": "backend-only; not an app screen"
+    },
+    {
+      "id": "co-parent-sharing",
+      "releaseTier": "v2.1"
+    },
+    {
+      "id": "share-card",
+      "releaseTier": "v2.1"
+    }
+  ],
+  "open_questions": [
+    "BLOCKER: Who authors and who reviews the Arabic content library (13 behaviors x 3 ages x 2 genders), and by when? This is the critical path to 2026-12-20.",
+    "BLOCKER: Support resources (helpline phone/web) per region for SupportNote and SupportCard. Not invented; the owner must supply real, verified ones and the launch regions.",
+    "Kid Mode web-only in v1, or also a native shell (affects OS-level lock options)? Default: web-only, fullscreen API, no OS lock.",
+    "Check-in reminder channels for v1: push, email, or both? Default: email only (no push infra).",
+    "Maximum number of children per account? Default: 5.",
+    "Child leaving the 3-5 band: archive shelf and block new intake (default), per ageOutOfScope in 07.",
+    "TTS provider and Arabic voice for story narration (story is stubbed on 2026-12-20).",
+    "Database, ORM and hosting: PROPOSED Neon Postgres, Drizzle, Vercel. Needs a yes.",
+    "Is the Mux account/plan already available, and is a placeholder video acceptable for 2026-12-20?",
+    "v2: story tier at launch (template-only, model rephrase with validators, or hold-for-review pilot)?",
+    "v2: which model provider with a no-training guarantee, and for which Arabic dialects is extraction accurate enough?",
+    "v2: licensed Arabic narration voice (MSA, and a dialect option)?",
+    "v2: who reviews the sentence bank, the kit art and the voiced clips?",
+    "v2: does a chat-origin redirect create a situation row (current proposal: no, support is shown in place)?"
+  ]
+}

@@ -1,8 +1,46 @@
+# Dependencies
+node_modules
+.pnpm-store
 
-node_modules/
-.env.*
-.agents/
-.kilo/
-.turbo/
-dist/
-docs/
+# Build
+dist
+build
+.expo
+
+# Turbo
+.turbo
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+coverage
+
+# Drizzle
+apps/api/drizzle
+
+# Patch packages
+patches
+
+# Agentic Coding
+.kilo
+.agents/*
+apps/mobile/.agents/*
+apps/api/.agents/*
+apps/packages/.agents/*

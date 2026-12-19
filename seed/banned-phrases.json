@@ -1,0 +1,5 @@
+{
+  "source": "design-system.md section 6",
+  "banned": ["مثبت علميًا", "علاج", "تشخيص", "اضطراب", "يضمن", "في أيام قليلة"],
+  "maxWordsPerSentence": 14
+}

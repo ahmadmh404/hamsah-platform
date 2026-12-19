@@ -19,16 +19,16 @@ A pnpm monorepo with apps/mobile, apps/api, and packages/contracts. The mobile a
 
 **Pros**:
 
-- Matches CLAUDE.md, which the team already decided on 2026-12-15 (basis: CLAUDE.md stack section)
-- Proven auth service, never build from scratch (basis: never build auth from scratch)
-- Relational database fits the data with clear relationships (basis: relational database as default)
-- Separate mobile and API concerns match no web build in v1
+Matches CLAUDE.md, which the team already decided on 2026-12-15 (basis: CLAUDE.md stack section)
+Proven auth service, never build from scratch (basis: never build auth from scratch)
+Relational database fits the data with clear relationships (basis: relational database as default)
+Separate mobile and API concerns match no web build in v1
 
 **Cons**:
 
-- Two codebases to maintain instead of one
-- Shared contracts package needs discipline to keep in sync
-- NativeWind v5 was in release candidate in September 2026; the build pins NativeWind v4.2.7 instead, so v5 migration is out of v1 scope (decision recorded, not a carried risk)
+Two codebases to maintain instead of one
+Shared contracts package needs discipline to keep in sync
+NativeWind v5 was in release candidate in September 2026; the build pins NativeWind v4.2.7 instead, so v5 migration is out of v1 scope (decision recorded, not a carried risk)
 
 ### Option 2: Single Next.js app with route handlers and server actions
 
@@ -36,13 +36,13 @@ One Next.js app handling both mobile and web concerns with route handlers and se
 
 **Pros**:
 
-- Fewer parts to operate (one deployable unit)
-- Considered in the older backend docs draft (basis: docs/backend/04-backend-architecture.md)
+Fewer parts to operate (one deployable unit)
+Considered in the older backend docs draft (basis: docs/backend/04-backend-architecture.md)
 
 **Cons**:
 
-- CLAUDE.md considered and rejected this for v1 because it is less proven for this auth, database, and rate-limit workload (basis: CLAUDE.md stack section)
-- No web build in v1, so a Next.js-first design conflicts with the product constraint
+CLAUDE.md considered and rejected this for v1 because it is less proven for this auth, database, and rate-limit workload (basis: CLAUDE.md stack section)
+No web build in v1, so a Next.js-first design conflicts with the product constraint
 
 ### Option 3: React Native mobile plus Expo API routes on EAS Hosting
 
@@ -50,12 +50,12 @@ React Native mobile with the API on Expo API routes through EAS Hosting.
 
 **Pros**:
 
-- Fewer parts than a separate API service
+Fewer parts than a separate API service
 
 **Cons**:
 
-- Fewer parts but less proven for this auth, database, and rate-limit workload (basis: CLAUDE.md stack section)
-- Less control over the API layer than a separate Hono service
+Fewer parts but less proven for this auth, database, and rate-limit workload (basis: CLAUDE.md stack section)
+Less control over the API layer than a separate Hono service
 
 ## Decision
 
@@ -70,7 +70,7 @@ The chosen stack follows the forces in Context. Children's data and safety criti
 ## Proposed stack
 
 | Layer                | Choice                                                                                            | Reason                                                                                                                                                                                                                                                             |
-| -------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| -------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Language             | TypeScript strict                                                                                 | Already Accepted in the technical baseline; typed boundaries with Zod (basis: docs/backend/03b-technical-baseline.md BL-002, BL-007)                                                                                                                               |
 | Framework            | Expo SDK 58 plus React Native plus Expo Router (mobile), Hono on Node via @hono/node-server (API) | Expo stable since 2026-10-15, EAS builds, never Expo Go; Hono verifies the Clerk session on every request; the API exports the Hono app from `src/index.ts` and starts a Node listener from `src/server.ts` (basis: CLAUDE.md stack section)                       |
 | Primary DB           | Neon Postgres (serverless) plus Drizzle ORM                                                       | Relational data with cascade deletes and partial unique indexes; free tier fits a pilot (basis: docs/backend/03b-technical-baseline.md BL-004, BL-005)                                                                                                             |
