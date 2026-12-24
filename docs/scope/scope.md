@@ -10,20 +10,20 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| #   | Feature                            | Phase      | Status      |
-| --- | ---------------------------------- | ---------- | ----------- |
-| 1   | Stack & architecture               | Foundation | done        |
-| 2   | Coding standards & tooling         | Foundation | in-progress |
-| 3   | Data model                         | Foundation | in-progress |
-| 4   | Design system & UI foundation      | Foundation | planned     |
-| 5   | Walking skeleton                   | Skeleton   | in-progress |
-| 6   | Children & home                    | Slice 1    | planned     |
-| 7   | Guided intake                      | Slice 1    | planned     |
-| 8   | Safety screening                   | Slice 1    | planned     |
-| 9   | Guidance card                      | Slice 1    | planned     |
-| 10  | Story stub, Kid Mode & Parent Gate | Slice 2    | planned     |
-| 11  | Weekly check-in                    | Slice 2    | planned     |
-| 12  | Settings & data export/delete      | Slice 2    | planned     |
+| #   | Feature                            | Phase      | Status       |
+| --- | ---------------------------------- | ---------- | ------------ |
+| 1   | Stack & architecture               | Foundation | done         |
+| 2   | Coding standards & tooling         | Foundation | done         |
+| 3   | Data model                         | Foundation | in-progress  |
+| 4   | Design system & UI foundation      | Foundation | implemented* |
+| 5   | Walking skeleton                   | Skeleton   | in-progress  |
+| 6   | Children & home                    | Slice 1    | planned      |
+| 7   | Guided intake                      | Slice 1    | planned      |
+| 8   | Safety screening                   | Slice 1    | planned      |
+| 9   | Guidance card                      | Slice 1    | planned      |
+| 10  | Story stub, Kid Mode & Parent Gate | Slice 2    | planned      |
+| 11  | Weekly check-in                    | Slice 2    | planned      |
+| 12  | Settings & data export/delete      | Slice 2    | planned      |
 
 ## Foundations
 
@@ -35,39 +35,55 @@ Decide and record the stack, then scaffold a runnable project so every later sli
 - [x] Decide the stack (spec): `/architect stack & architecture`
   - Spec: [0001](../specs/0001-stack-architecture.md)
 - [x] Scaffold boot + verification
-  - Completion record: [phase-01-completion](../phases/phase-01-completion.md); PR #1 (`phases/01-stack-architecture`)
+  - Completion record: [phase-01-completion](../phases/phase-01-completion.md); PR #1 (`phases/001-stack-architecture`)
 
-### 2. Coding standards & tooling · in-progress
+### 2. Coding standards & tooling · done
 
-Capture conventions into root `AGENTS.md`, then install lint, format, pre-commit hooks and CI from the real scaffolded project. `/audit` decides and records; `/develop` installs.
-**Done when:** root `AGENTS.md` reflects the real stack and lint/format/pre-commit run clean.
-
-- [x] Capture conventions: root `AGENTS.md` written by /audit and kept in sync
-- [ ] Install the remaining tooling: `/develop tooling` — pre-commit hooks + CI (lint, typecheck, test, contracts drift check)
+- [x] Capture conventions in root `AGENTS.md`.
+- [x] Install Husky and lint-staged for staged formatting, plus GitHub Actions for lint, typecheck, tests, and contract drift checks.
+- `pnpm check` passes locally after phase 4; lint reports warnings but no errors, and typecheck, tests, and contract drift check pass. Re-run on 2026-12-20: all checks pass (28 tests total; lint warnings remain). CI checks tooling-file formatting; whole-repo formatting cleanup is not part of this milestone. The hosted workflow has not run in this session.
 
 ### 3. Data model · in-progress
 
-Core entities and relationships every feature builds on: parents, children, situations, content entries, guidance snapshots, gate challenges, check-ins. A wrong data model is the most expensive thing to redo, so this stays explicit and is never folded into another feature.
-**Done when:** entities and relationships support later slices (reminders, history, export/delete) without a breaking migration.
+Core v1 persistence shape and invariants are recorded; the baseline passes on disposable PostgreSQL. The user reports Neon is now reset to the v1 design and all prior data dropped. This is user-confirmed, not independently introspected from this environment because the old DB credentials were quarantined and no replacement URL/target identity was provided. Keep phase open until a fresh rotated connection is configured, target identity is confirmed, and read-only schema/migration-history verification passes.
+**Done when:** relationships support later slices; generated SQL matches the Drizzle schema; disposable-Postgres migration verification passes; the confirmed target is reset to the v1 schema and verified.
 
-- [ ] Design it (spec): `/architect data model`
-  - Schema already drafted in `apps/api/src/db/schema` (tables, enums, relations, checks); migrations output under `apps/api/drizzle` still missing — this spec ratifies it and produces the first migration
+- [x] Architect the model and document scaffold gaps: [0002](../specs/0002-data-model.md)
+- [x] Fix schema gaps and add invariant/contract tests.
+- [x] Generate tracked Drizzle baseline: [migration SQL](../../apps/api/migrations/20261219150402_model_v1_baseline/migration.sql); a fresh `generate` confirms no schema diff remains
+- [x] Verify generated baseline on disposable PostgreSQL-compatible PGlite (empty-database apply, key constraints/cascade); integration tests: `apps/api/src/db/schema/data-model.integration.test.ts`
+- [x] Read-only inspect Neon public schema: 14 legacy tables and 10 enums; no `__drizzle_migrations` journal. Several names overlap the v1 baseline but shapes are incompatible. Introspection only; no writes were made.
+- [x] User reports the legacy schema/data have been replaced/dropped and the database now uses the v1 design. No further reset was run by this agent.
+- [ ] Independently verify the live database is v1: rotate exposed Neon/Clerk/Mux credentials, configure fresh ignored env files, confirm Neon project/branch, then inspect the 11 tables, 17 enums, constraints, indexes and migration history read-only. Reconcile Drizzle migration history before any `drizzle-kit migrate` use. Previous `db:push` dry-run was not applied. A guarded reset helper exists as fallback only if read-only inspection disproves the user report; it does not initialize or reconcile migration history and must not be run if the v1 schema is already present.
 
-### 4. Design system & UI foundation · needs a decision
+### 4. Design system & UI foundation · implemented; native proof remaining
 
-Visual language, RTL layout primitives, and base components so the flows feel cohesive and accessible. The NativeWind v4 RTL spike (ISS-019) lands here, with a StyleSheet fallback if logical classes fail.
-**Done when:** `design.md` covers type, color, spacing, components, and base components handle focus and keyboard with logical RTL props.
+Native design decisions are recorded in [spec 0003](../specs/0003-design-system-ui-foundation.md); [the prior UI design guide](../ui/design-system.md) remains historical web guidance where it conflicts. The implemented foundation provides typed light/warm-dark tokens, Arabic font loading and RTL root configuration, logical safe-area screen layout, semantic typography, accessible base controls, and an internal component preview. Parent Home now uses those shared primitives and Arabic MSA placeholder content so the actual post-sign-in route exercises the Arabic fonts and design tokens. Primitives use token-backed `StyleSheet`; NativeWind logical classes are not adopted until Android RTL behavior is proven.
+**Done when:** the native spec covers type, color, spacing and components; primitives expose focus/pressed states and keyboard-aware screen use with logical RTL props; mobile tests, lint, typecheck and web export pass. Android development-build RTL geometry, keyboard, TalkBack focus, and safe-area behavior remains an explicit release verification gate.
 
-- [ ] Design it (spec): `/architect design system & UI foundation`
+- [x] Design it (spec): [0003](../specs/0003-design-system-ui-foundation.md)
+- [x] Implement tokens, root fonts/RTL/theme, primitives (including visible keyboard focus and invalid-field accessibility state), and preview with Arabic and mixed Latin/numeral sample copy.
+- [x] Verify mobile tests (7 pass, including Home Arabic typography/direction/right-alignment), typecheck, lint (warnings only), and Expo web export.
+- [x] Reproduce and fix the browser crash at `localhost:8083`: CSS interop attempted a manual color-scheme set under `darkMode: media`; set Tailwind's NativeWind `darkMode` to `class`. Restarted Expo with cleared cache; browser confirmed HTTP 200 and the sign-in screen, with no console errors. Two aborted blob requests occurred during initial font loading.
+- [x] Add representative Arabic MSA and mixed Latin/numeral text to the internal preview so the loaded fonts and RTL flow can be evaluated.
+- [x] Browser preview at `localhost:8081/(preview)/design-system` visibly renders Arabic sample text, controls and typed input; fresh browser QA on 2026-12-20 returned HTTP 200, Arabic content, zero console errors and zero failed requests (screenshot: `apps/mobile/design-system-preview-qa.png`). This confirms web font/layout rendering only.
+- [x] Replaced the English/scaffold parent Home copy and ad-hoc styles with Arabic MSA sample content and shared RTL typography, token palette and `Screen`/`Card`/`Button` primitives. Fixed the reported left-aligned Arabic web layout: root document explicitly sets `lang="ar"`/`dir="rtl"`, and logical text `start` maps to physical right alignment in React Native Web (the previous browser rendering appeared LTR). Development-only `/(preview)/home` reuses the authenticated Home content; browser QA now verifies RTL document direction and right-aligned Arabic text with HTTP 200/no console or failed-request errors (screenshot: `apps/mobile/home-arabic-qa.png`). The Home test asserts Arabic copy, font family, RTL writing direction and right alignment. Direct authenticated `/home` browser testing is gated by Clerk; user confirms successful sign-in and landing there. Child, situation and reminder content is still placeholder data.
+- [x] User supplied a screenshot from the app. It shows Arabic text rendered right-to-left, aligned at the right edge, with the cream/green intent replaced by a warm dark theme in this capture; Arabic fonts appear loaded and legible. The screenshot confirms a visual sample, not soft-keyboard handling, safe-area behavior on-device, or TalkBack focus.
+- [ ] Verify RTL geometry, safe area, actual soft keyboard and TalkBack focus on the wireless Android development device. `adb devices -l` from this environment returned no devices. This remains a release verification gate; it does not block walking-skeleton architecture.
 
-### 5. Walking skeleton · Skeleton · in-progress
+### 5. Walking skeleton · Skeleton · implemented; live integration pending
 
-A thin vertical slice wired end to end: sign in, create a child, home aggregate returns first-run state, unauthenticated gets the error contract. Proves the stack is connected before feature work.
-**Done when:** sign in works; GET home returns first-run for a new user; unauthenticated requests hit the error contract.
+A thin vertical slice wires the existing sign-in flow, authenticated Home request, parent creation, first-run response, and shared unauthenticated error contract. Child creation remains in Children & Home (feature 6), per [spec 0004](../specs/0004-walking-skeleton.md).
+**Done when:** sign in works; GET Home returns first-run for a new parent; unauthenticated requests hit the error contract. Implementation is covered by local automated tests; live Clerk/Neon acceptance remains pending safe environment setup.
 
-- [ ] Design it (spec): `/architect walking skeleton`
-  - Behavior plan exists: [docs/backend/phases/01-walking-skeleton.md](../backend/phases/01-walking-skeleton.md); needs a real spec before building
-- [ ] Implement: `/develop walking skeleton` — next up
+- [x] Design it (spec): [0004](../specs/0004-walking-skeleton.md)
+- [x] Implement shared Home response contract and strict mobile response validation.
+- [x] Implement authenticated `GET /api/home`, idempotent parent creation, and parent-scoped child-existence check.
+- [x] Wire Home to Clerk token forwarding with one uncached-token retry after 401; add Arabic loading, first-run, placeholder, and retryable error states.
+- [x] Add route, service, repository/PGlite, contract, API client, and mobile state tests. `pnpm run test`, `pnpm run lint`, `pnpm run typecheck`, and `pnpm run check` pass (lint has existing warnings).
+- [ ] Manually verify signed-in Home against a confirmed disposable/dev database and live Clerk session. Do not run a live Neon migration until credential rotation, target confirmation, and read-only schema/history inspection are complete.
+- [x] Repair the existing email-code sign-in flow against the installed Clerk SDK: send/verify through `signIn.emailCode`, then call `signIn.finalize`; mobile typecheck passes.
+- [x] Scope gate clarified: child creation remains with feature 6; native Android RTL/keyboard/safe-area/TalkBack verification remains a release gate and does not block this backend skeleton.
 
 ## Slice 1: Guided loop
 
@@ -137,5 +153,4 @@ Heads up: ISS-005 (support resources per region) is open — you will supply an 
 
 ## /scope plan · Hamsah v1 MVP
 
-**12 features planned (1 done — Stack & architecture, PR #1; 2 in-progress — tooling and walking skeleton, 4 deferred), build approach Skateboard, workflow Beta.**
-Next: `/architect walking skeleton`, then `/develop walking skeleton`.
+**12 features — 2 done, 2 in progress, 1 implemented with native proof remaining, and 7 planned; build approach Skateboard, workflow Beta.** Phase 3's v1 baseline/PGlite tests pass. User reports the live Neon schema/data replacement is complete; this agent has not independently verified it and performed no live DB mutation. Critical security note: a database connection credential and Clerk/Mux secrets were exposed in earlier tool output. The old ignored root/API `.env.local` files are quarantined as `*.credential-rotation-required` and locally excluded from Git; rotate all exposed credentials and recreate fresh env files before any app/DB tooling. Then independently confirm Neon project/branch and read-only inspect schema/history. Phase 4's Arabic Home preview verifies RTL document direction and right-aligned Arabic text; its component test covers the Arabic typography/alignment (mobile suite: 7 tests). The user confirms Clerk login lands on Home. Home uses placeholder data pending API integration. Android RTL/keyboard/safe-area/TalkBack QA remains a release gate because ADB sees no device. **Before `/architect walking skeleton`:** (1) rotate exposed credentials, recreate fresh env files, and confirm the exact Neon target; (2) read-only verify the user-reported v1 schema and Drizzle history (only perform a reset if inspection proves the report inaccurate and the confirmed target/backup/safety gates are satisfied); (3) decide the disposable development DB for API integration tests and refine the Home first-run API contract (see behavior plan) within the architecture spec. These checks are important before trusting live integration, but they do not block writing the walking-skeleton spec from the existing behavior plan; the user-provided screenshot resolves the Arabic Home visual check. The native Android proof is not a blocker to backend architecture. The guarded one-time reset helper is prepared but unexecuted and should be used only if read-only inspection proves the reported reset did not happen; it does not write a Drizzle migration journal. User screenshot confirms Home Arabic rendering visually; native keyboard/safe-area/TalkBack remain separate release QA. No walking-skeleton architecture has started.

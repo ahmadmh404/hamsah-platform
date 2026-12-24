@@ -7,6 +7,9 @@ dist
 build
 .expo
 
+# Husky local hooks
+.husky/_
+
 # Turbo
 .turbo
 
@@ -32,8 +35,8 @@ Thumbs.db
 # Testing
 coverage
 
-# Drizzle
-apps/api/drizzle
+# Drizzle local scratch data only
+apps/api/.drizzle
 
 # Patch packages
 patches

@@ -1,23 +1,24 @@
-import { ContentfulStatusCode } from "hono/utils/http-status";
+import type { ErrorCode } from "@hamsa/contracts";
+import type { ContentfulStatusCode } from "hono/utils/http-status";
 
 export class AppError extends Error {
-  code: string;
-  messageAr: string;
-  fields?: Record<string, string>;
-  status: ContentfulStatusCode;
+  readonly code: ErrorCode;
+  readonly messageAr: string;
+  readonly fields: Record<string, string> | undefined;
+  readonly status: ContentfulStatusCode;
 
   constructor(
-    code: string,
+    code: ErrorCode,
     messageAr: string,
     status: ContentfulStatusCode,
     fields?: Record<string, string>,
   ) {
     super(messageAr);
+    this.name = new.target.name;
     this.code = code;
     this.messageAr = messageAr;
     this.status = status;
     this.fields = fields;
-    this.name = "AppError";
   }
 }
 
@@ -29,10 +30,7 @@ export class UnauthenticatedError extends AppError {
 }
 
 export class ValidationError extends AppError {
-  constructor(
-    fields?: Record<string, string>,
-    messageAr = "بيانات غير صحيحة",
-  ) {
+  constructor(fields?: Record<string, string>, messageAr = "بيانات غير صحيحة") {
     super("validation", messageAr, 400, fields);
     this.name = "ValidationError";
   }

@@ -9,16 +9,25 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "contracts:check": "tsx scripts/check-contracts-drift.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm contracts:check",
+    "prepare": "husky",
     "db:generate": "turbo run db:generate --filter=@hamsa/api",
     "db:push": "turbo run db:push --filter=@hamsa/api",
     "db:studio": "turbo run db:studio --filter=@hamsa/api"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "eas-cli": "^28.4.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "prettier": "^3.8.0",
+    "tsx": "^4.21.0",
     "turbo": "^2.11.15",
     "typescript": "~6.0.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,json,md}": "prettier --write"
   },
   "engines": {
     "node": ">=22.13.0"

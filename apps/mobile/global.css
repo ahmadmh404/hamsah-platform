@@ -4,15 +4,42 @@
 
 @layer base {
   :root {
-    --color-primary: 14 165 233;
+    --color-background: 251 246 238;
+    --color-foreground: 46 42 38;
+    --color-card: 255 253 249;
+    --color-card-foreground: 46 42 38;
+    --color-primary: 63 110 92;
     --color-primary-foreground: 255 255 255;
-    --color-background: 250 250 250;
-    --color-foreground: 23 23 23;
-    --color-card: 255 255 255;
-    --color-card-foreground: 23 23 23;
-    --color-border: 229 229 229;
-    --color-ring: 14 165 233;
-    --radius: 0.75rem;
+    --color-secondary: 241 228 208;
+    --color-secondary-foreground: 74 63 51;
+    --color-accent: 243 217 196;
+    --color-accent-foreground: 90 58 34;
+    --color-muted: 239 231 218;
+    --color-muted-foreground: 107 98 88;
+    --color-destructive: 179 71 47;
+    --color-border: 227 216 198;
+    --color-input: 138 127 107;
+    --color-ring: 63 110 92;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --color-background: 27 26 23;
+    --color-foreground: 241 234 223;
+    --color-card: 37 35 31;
+    --color-card-foreground: 241 234 223;
+    --color-primary: 143 195 172;
+    --color-primary-foreground: 18 35 28;
+    --color-secondary: 51 46 39;
+    --color-secondary-foreground: 234 223 204;
+    --color-accent: 59 47 39;
+    --color-accent-foreground: 244 217 191;
+    --color-muted: 45 42 37;
+    --color-muted-foreground: 181 170 155;
+    --color-destructive: 232 128 106;
+    --color-border: 58 54 47;
+    --color-input: 134 126 109;
+    --color-ring: 143 195 172;
   }
 }
 

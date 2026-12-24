@@ -29,5 +29,5 @@ Thumbs.db
 # Testing
 coverage
 
-# Drizzle
-drizzle
+# Local Drizzle metadata
+.drizzle

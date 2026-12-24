@@ -17,13 +17,30 @@ export async function errorHandler(err: Error, c: Context) {
   }
 
   if (err instanceof HTTPException) {
+    console.error(
+      JSON.stringify({
+        level: "error",
+        requestId: c.get("requestId"),
+        operation: `${c.req.method} ${c.req.path}`,
+        status: err.status,
+        errorName: err.name,
+      }),
+    );
     return c.json(
       { error: { code: "internal", message_ar: "حدث خطأ غير متوقع" } },
       err.status,
     );
   }
 
-  console.error("Unhandled error:", err);
+  console.error(
+    JSON.stringify({
+      level: "error",
+      requestId: c.get("requestId"),
+      operation: `${c.req.method} ${c.req.path}`,
+      status: 500,
+      errorName: err.name,
+    }),
+  );
 
   return c.json(
     { error: { code: "internal", message_ar: "حدث خطأ غير متوقع" } },

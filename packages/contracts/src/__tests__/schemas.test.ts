@@ -1,11 +1,17 @@
-import { ParentSchema, ChildSchema, CreateChildSchema } from "../index";
+﻿import {
+  ErrorResponseSchema,
+  HomeResponseSchema,
+  ParentSchema,
+} from "../index";
+
+const uuid = "123e4567-e89b-12d3-a456-426614174000";
 
 describe("ParentSchema", () => {
   it("validates a valid parent", () => {
     const parent = {
-      id: "123e4567-e89b-12d3-a456-426614174000",
+      id: uuid,
       clerkUserId: "user_123",
-      email: "test@example.com",
+      email: null,
       createdAt: "2024-01-01T00:00:00.000Z",
       updatedAt: "2024-01-01T00:00:00.000Z",
     };
@@ -13,45 +19,53 @@ describe("ParentSchema", () => {
   });
 
   it("rejects invalid email", () => {
-    const parent = {
-      id: "123e4567-e89b-12d3-a456-426614174000",
-      clerkUserId: "user_123",
-      email: "invalid-email",
-      createdAt: "2024-01-01T00:00:00.000Z",
-      updatedAt: "2024-01-01T00:00:00.000Z",
-    };
-    expect(() => ParentSchema.parse(parent)).toThrow();
+    expect(
+      ParentSchema.safeParse({
+        id: uuid,
+        clerkUserId: "user_123",
+        email: "invalid-email",
+        createdAt: "2024-01-01T00:00:00.000Z",
+        updatedAt: "2024-01-01T00:00:00.000Z",
+      }).success,
+    ).toBe(false);
   });
 });
 
-describe("ChildSchema", () => {
-  it("validates a valid child", () => {
-    const child = {
-      id: "123e4567-e89b-12d3-a456-426614174000",
-      parentId: "123e4567-e89b-12d3-a456-426614174000",
-      name: "Layla",
-      birthDate: "2020-01-01T00:00:00.000Z",
-      avatarUrl: null,
-      createdAt: "2024-01-01T00:00:00.000Z",
-      updatedAt: "2024-01-01T00:00:00.000Z",
-    };
-    expect(() => ChildSchema.parse(child)).not.toThrow();
+describe("HomeResponseSchema", () => {
+  it("accepts the explicit first-run response and rejects extra fields", () => {
+    expect(HomeResponseSchema.parse({ isFirstRun: true })).toEqual({
+      isFirstRun: true,
+    });
+    expect(
+      HomeResponseSchema.safeParse({ isFirstRun: false, parentId: "private" })
+        .success,
+    ).toBe(false);
+    expect(HomeResponseSchema.safeParse({ isFirstRun: "yes" }).success).toBe(
+      false,
+    );
   });
 });
 
-describe("CreateChildSchema", () => {
-  it("validates valid create child input", () => {
-    const input = {
-      name: "Layla",
-      birthDate: "2020-01-01T00:00:00.000Z",
-    };
-    expect(() => CreateChildSchema.parse(input)).not.toThrow();
-  });
-
-  it("allows optional name", () => {
-    const input = {
-      birthDate: "2020-01-01T00:00:00.000Z",
-    };
-    expect(() => CreateChildSchema.parse(input)).not.toThrow();
+describe("ErrorResponseSchema", () => {
+  it("accepts documented error codes and rejects unknown codes or fields", () => {
+    expect(
+      ErrorResponseSchema.safeParse({
+        error: { code: "unauthenticated", message_ar: "مطلوب تسجيل الدخول" },
+      }).success,
+    ).toBe(true);
+    expect(
+      ErrorResponseSchema.safeParse({
+        error: { code: "unknown", message_ar: "خطأ" },
+      }).success,
+    ).toBe(false);
+    expect(
+      ErrorResponseSchema.safeParse({
+        error: {
+          code: "internal",
+          message_ar: "خطأ",
+          unexpected: "private",
+        },
+      }).success,
+    ).toBe(false);
   });
 });
