@@ -1,10 +1,8 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ClerkProvider } from "@clerk/expo";
 import { useState } from "react";
-import { Platform } from "react-native";
 
 interface ProvidersProps {
   children: React.ReactNode;
@@ -32,7 +30,6 @@ export function Providers({ children, colorScheme }: ProvidersProps) {
     <QueryClientProvider client={queryClient}>
       <ClerkProvider publishableKey={clerkPublishableKey}>
         {children}
-        {__DEV__ && Platform.OS !== "web" && <ReactQueryDevtools />}
       </ClerkProvider>
     </QueryClientProvider>
   );
