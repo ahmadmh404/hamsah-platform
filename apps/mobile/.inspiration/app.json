@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "همسة",
+    "slug": "hamsah",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "supportsRtl": true,
+    "extra": { "supportsRTL": true },
+    "ios": { "supportsTablet": false },
+    "android": { "supportsRtl": true }
+  }
+}

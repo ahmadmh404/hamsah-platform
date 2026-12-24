@@ -1,86 +1,266 @@
-﻿const mockGetToken = jest.fn().mockResolvedValue("token");
-const mockAuth = { isSignedIn: true, isLoaded: true, getToken: mockGetToken };
-
-jest.mock("@clerk/expo", () => ({
-  useAuth: () => mockAuth,
-}));
-
-const mockRouter = { replace: jest.fn() };
-jest.mock("expo-router", () => ({
-  useRouter: () => mockRouter,
-}));
-
-import { render, screen, waitFor } from "@testing-library/react-native";
+﻿import type { ChildSummary, HomeResponse } from "@hamsa/contracts";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { HamsahThemeProvider } from "@/design/theme";
-import HomeScreen from "../home";
+import { HomeScreenView } from "@/features/home/components/organisms/HomeScreenView";
+import type { HomeLoadState } from "@/features/home/types";
 
-const firstRun = { isFirstRun: true };
+const layla: ChildSummary = {
+  childId: "123e4567-e89b-42d3-a456-426614174000",
+  firstName: "ليلى",
+  ageYears: 4,
+};
+const adam: ChildSummary = {
+  childId: "123e4567-e89b-42d3-a456-426614174001",
+  firstName: "آدم",
+  ageYears: 3,
+};
+const longName: ChildSummary = {
+  childId: "123e4567-e89b-42d3-a456-426614174002",
+  firstName: "عبد الرحمن محمد",
+  ageYears: 5,
+};
 
-const originalFetch = globalThis.fetch;
-const originalBase = process.env.EXPO_PUBLIC_API_BASE_URL;
+const activeSituation: NonNullable<HomeResponse["activeSituation"]> = {
+  conversationId: "123e4567-e89b-42d3-a456-426614174100",
+  childFirstName: "ليلى",
+  triggerContext: "sleep",
+  behaviorType: "stall_bedtime",
+  state: "story_ready",
+  storyStatus: null,
+  createdAt: "2026-12-20T10:00:00.000Z",
+};
+const checkIn: NonNullable<HomeResponse["checkIn"]> = {
+  conversationId: "123e4567-e89b-42d3-a456-426614174101",
+  childFirstName: "ليلى",
+  triggerContext: "transition",
+  dueAt: "2026-12-20T10:00:00.000Z",
+};
+const recent = [
+  {
+    conversationId: "123e4567-e89b-42d3-a456-426614174201",
+    triggerContext: "play" as const,
+    behaviorType: "hit" as const,
+    createdAt: "2026-12-10T10:00:00.000Z",
+  },
+  {
+    conversationId: "123e4567-e89b-42d3-a456-426614174202",
+    triggerContext: "food" as const,
+    behaviorType: "refuse_food" as const,
+    createdAt: "2026-12-09T10:00:00.000Z",
+  },
+  {
+    conversationId: "123e4567-e89b-42d3-a456-426614174203",
+    triggerContext: "sleep" as const,
+    behaviorType: "leave_bed" as const,
+    createdAt: "2026-12-08T10:00:00.000Z",
+  },
+];
 
-beforeEach(() => {
-  process.env.EXPO_PUBLIC_API_BASE_URL = "https://api.example.test";
+const handlers = () => ({
+  onSelectChild: jest.fn(),
+  onSnoozeCheckIn: jest.fn(),
+  onRetryChildren: jest.fn(),
+  onRetryHome: jest.fn(),
 });
 
-afterEach(() => {
-  globalThis.fetch = originalFetch;
-  process.env.EXPO_PUBLIC_API_BASE_URL = originalBase;
-});
-
-function mount() {
-  return render(
+function renderHome(state: HomeLoadState, h = handlers()) {
+  render(
     <HamsahThemeProvider scheme="light">
-      <HomeScreen />
+      <HomeScreenView state={state} {...h} />
     </HamsahThemeProvider>,
   );
+  return h;
+}
+
+function readyState(
+  overrides: Partial<Extract<HomeLoadState, { type: "ready" }>> = {},
+): Extract<HomeLoadState, { type: "ready" }> {
+  return {
+    type: "ready",
+    children: [layla, adam],
+    selectedChild: layla,
+    home: {
+      isFirstRun: false,
+      selectedChildId: layla.childId,
+      activeSituation,
+      checkIn: null,
+      recent: [],
+    },
+    visibleHome: {
+      activeSituation,
+      checkIn: null,
+      recent: [],
+      isEmpty: false,
+    },
+    ...overrides,
+  };
 }
 
 describe("parent home", () => {
-  it("renders the Arabic first-run state with shared typography", async () => {
-    globalThis.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => firstRun,
-    }) as jest.Mock;
+  it("loading: skeleton without chips", () => {
+    renderHome({ type: "loading" });
+    expect(screen.getByTestId("home-loading")).toBeTruthy();
+    expect(screen.queryByTestId("child-switcher")).toBeNull();
+  });
 
-    mount();
+  it("children error: alert, retry, and no chips", () => {
+    const h = renderHome({ type: "children_error" });
+    expect(screen.getByTestId("home-error")).toBeTruthy();
+    expect(screen.queryByTestId("child-switcher")).toBeNull();
+    fireEvent.press(screen.getByTestId("home-error-action"));
+    expect(h.onRetryChildren).toHaveBeenCalledTimes(1);
+  });
 
-    expect(screen.getByTestId("parent-home")).toBeTruthy();
-    expect(await screen.findByTestId("home-first-run")).toBeTruthy();
+  it("first run: Arabic informative card with shared typography and no switcher", () => {
+    renderHome({ type: "first_run" });
     const greeting = screen.getByRole("header", { name: "أهلاً بك" });
     expect(greeting).toHaveStyle({
       fontFamily: "BalooBhaijaan2_700Bold",
       writingDirection: "rtl",
       textAlign: "right",
     });
+    expect(screen.getByRole("header", { name: "أضف طفلك الأول" })).toBeTruthy();
     expect(
-      screen.getByText("مساحة هادئة لدعمك في خطوات التربية اليومية."),
+      screen.getByText(
+        "أداة تربوية إيجابية لأطفال عمر 3 إلى 5 سنوات — تساعدك في مواقف العناد والرفض اليومية.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByTestId("child-switcher")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("home error keeps children and selection visible and retries Home", () => {
+    const h = renderHome({
+      type: "home_error",
+      children: [layla, adam],
+      selectedChild: adam,
+    });
+    expect(
+      screen.getByTestId(`child-chip-${adam.childId}`).props.accessibilityState,
+    ).toMatchObject({ selected: true });
+    fireEvent.press(screen.getByTestId("home-error-action"));
+    expect(h.onRetryHome).toHaveBeenCalledTimes(1);
+    expect(h.onRetryChildren).not.toHaveBeenCalled();
+  });
+
+  it("loading home keeps the switcher and shows a skeleton", () => {
+    renderHome({
+      type: "loading_home",
+      children: [layla, adam],
+      selectedChild: adam,
+    });
+    expect(screen.getByTestId("child-switcher")).toBeTruthy();
+    expect(screen.getByTestId("home-loading")).toBeTruthy();
+    expect(screen.queryByTestId("active-situation-card")).toBeNull();
+  });
+
+  it("ready: active card, bounded recent list, and child switching", () => {
+    const h = renderHome(
+      readyState({
+        visibleHome: {
+          activeSituation,
+          checkIn: null,
+          recent,
+          isEmpty: false,
+        },
+      }),
+    );
+    expect(screen.getByText("النوم — المماطلة قبل النوم")).toBeTruthy();
+    expect(screen.getByText("جاهزة")).toBeTruthy();
+    expect(screen.getByText("أحدث موقف لليلى")).toBeTruthy();
+    expect(screen.getAllByText("مواقف سابقة")).toHaveLength(1);
+    expect(screen.getByText("10 ديسمبر")).toBeTruthy();
+    expect(screen.queryByTestId("checkin-card")).toBeNull();
+
+    fireEvent.press(screen.getByTestId(`child-chip-${adam.childId}`));
+    expect(h.onSelectChild).toHaveBeenCalledWith(adam.childId);
+    expect(
+      screen.getByTestId(`child-chip-${layla.childId}`).props
+        .accessibilityState,
+    ).toMatchObject({ selected: true });
+  });
+
+  it("check-in shows without an active card and snooze reports the conversation", () => {
+    const h = renderHome(
+      readyState({
+        visibleHome: {
+          activeSituation: null,
+          checkIn,
+          recent: [],
+          isEmpty: false,
+        },
+      }),
+    );
+    expect(screen.queryByTestId("active-situation-card")).toBeNull();
+    expect(screen.getByTestId("checkin-card")).toBeTruthy();
+    expect(
+      screen.getByText("كيف سارت الأمور مع ليلى بعد موقف الانتقال والتوقف؟"),
+    ).toBeTruthy();
+    fireEvent.press(screen.getByTestId("snooze-checkin-button"));
+    expect(h.onSnoozeCheckIn).toHaveBeenCalledWith(checkIn.conversationId);
+  });
+
+  it("calm empty state when nothing is active, due, or recent", () => {
+    renderHome(
+      readyState({
+        visibleHome: {
+          activeSituation: null,
+          checkIn: null,
+          recent: [],
+          isEmpty: true,
+        },
+      }),
+    );
+    expect(screen.getByTestId("home-empty")).toBeTruthy();
+    expect(screen.getByText("لا توجد مواقف بعد")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "عندما تواجه موقفًا صعبًا مع ليلى، ابدأ هنا لنرتب معًا خطوة هادئة.",
+      ),
     ).toBeTruthy();
   });
 
-  it("shows the returning placeholder when the parent has children", async () => {
-    globalThis.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({
-        isFirstRun: false,
+  it("five children with a long name remain selectable and have no add-chip affordance", () => {
+    renderHome(
+      readyState({
+        children: [longName, layla, adam],
+        selectedChild: longName,
+        visibleHome: {
+          activeSituation: null,
+          checkIn: null,
+          recent: [],
+          isEmpty: true,
+        },
       }),
-    }) as jest.Mock;
-
-    mount();
-    expect(await screen.findByTestId("home-placeholder")).toBeTruthy();
-    expect(screen.getByText("لا توجد تحديثات جديدة الآن.")).toBeTruthy();
+    );
+    const chip = screen.getByTestId(`child-chip-${longName.childId}`);
+    expect(chip.props.accessibilityLabel).toBe("عبد الرحمن محمد، 5 سنوات");
+    expect(chip.props.accessibilityState).toMatchObject({ selected: true });
+    expect(screen.queryByTestId("add-child-chip")).toBeNull();
   });
 
-  it("shows a retryable error", async () => {
-    globalThis.fetch = jest
-      .fn()
-      .mockRejectedValueOnce(new Error("network down")) as jest.Mock;
-
-    mount();
-    expect(await screen.findByTestId("home-error")).toBeTruthy();
-    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));
-    expect(screen.getByText("تحقق من اتصالك ثم حاول مرة أخرى.")).toBeTruthy();
+  it("uses a neutral Arabic label when a child has no stored name", () => {
+    renderHome(
+      readyState({
+        children: [{ childId: longName.childId, firstName: null, ageYears: 3 }],
+        selectedChild: {
+          childId: longName.childId,
+          firstName: null,
+          ageYears: 3,
+        },
+        visibleHome: {
+          activeSituation: null,
+          checkIn: null,
+          recent: [],
+          isEmpty: true,
+        },
+      }),
+    );
+    expect(screen.getByText("طفلك · 3")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "عندما تواجه موقفًا صعبًا مع طفلك، ابدأ هنا لنرتب معًا خطوة هادئة.",
+      ),
+    ).toBeTruthy();
   });
 });

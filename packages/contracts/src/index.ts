@@ -168,11 +168,42 @@ export function PaginatedResponseSchema<T extends z.ZodTypeAny>(itemSchema: T) {
 }
 
 export {
+  AgeYearsSchema,
+  ChildGenderSchema,
+  ChildSummarySchema,
+  ChildResponseSchema,
+  CreateChildRequestSchema,
+  UpdateChildRequestSchema,
+  ChildrenListResponseSchema,
+  ChildIdParamsSchema,
+  EmptyQuerySchema,
+  DeleteChildResponseSchema,
+  ParentGateTokenHeaderSchema,
+  type ChildSummary,
+  type ChildResponse,
+  type CreateChildRequest,
+  type UpdateChildRequest,
+  type ChildrenListResponse,
+} from "./children/schemas";
+export {
   HomeQuerySchema,
+  TriggerContextSchema,
+  BehaviorTypeSchema,
+  ConversationStateSchema,
+  StoryStatusSchema,
+  ActiveSituationSchema,
+  CheckInReminderSchema,
+  RecentSituationSchema,
   HomeResponseSchema,
+  type TriggerContext,
+  type BehaviorType,
+  type ConversationState,
+  type StoryStatus,
+  type ActiveSituation,
+  type CheckInReminder,
+  type RecentSituation,
   type HomeResponse,
 } from "./home/schemas";
-
 export type PaginatedResponse<T> = z.infer<
   ReturnType<typeof PaginatedResponseSchema<z.ZodTypeAny>>
 > & { items: T[] };

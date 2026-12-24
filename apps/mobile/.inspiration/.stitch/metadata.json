@@ -1,0 +1,135 @@
+{
+  "title": "همسة (Hamsah) — Arabic parenting app interface",
+  "source": "stitch_arabic_parenting_app_interface.zip (local export, not synced via MCP)",
+  "deviceType": "MOBILE",
+  "Last Sync Time": "2026-12-22T00:00:00Z",
+  "screens": {
+    "01-home": {
+      "label": "الرئيسية",
+      "status": "converted",
+      "base": "01_home_1",
+      "variants": {
+        "default+checkin_due": {
+          "variantOf": "01-home",
+          "variantKey": "v1",
+          "file": "designs/01-home--v1.html"
+        },
+        "loading": {
+          "variantOf": "01-home",
+          "variantKey": "v2",
+          "file": "designs/01-home--v2.html"
+        },
+        "no_active_situation": {
+          "variantOf": "01-home",
+          "variantKey": "v3",
+          "file": "designs/01-home--v3.html"
+        },
+        "error": {
+          "variantOf": "01-home",
+          "variantKey": "v4",
+          "file": "designs/01-home--v4.html"
+        },
+        "first_run": {
+          "variantOf": "01-home",
+          "variantKey": "v5",
+          "file": "designs/01-home--v5.html"
+        }
+      }
+    },
+    "02-child-library": {
+      "label": "مواقف الطفل",
+      "status": "converted",
+      "base": "02_child_library_1",
+      "variants": {
+        "default": {
+          "variantOf": "02-child-library",
+          "variantKey": "v1",
+          "file": "designs/02-child-library--v1.html"
+        },
+        "loading": {
+          "variantOf": "02-child-library",
+          "variantKey": "v2",
+          "file": "designs/02-child-library--v2.html"
+        },
+        "empty": {
+          "variantOf": "02-child-library",
+          "variantKey": "v3",
+          "file": "designs/02-child-library--v3.html"
+        },
+        "error": {
+          "variantOf": "02-child-library",
+          "variantKey": "v4",
+          "file": "designs/02-child-library--v4.html"
+        },
+        "loading_more": {
+          "note": "no Stitch variant; derived from default (busy load-more button)"
+        }
+      }
+    },
+    "03-guided-intake": {
+      "label": "موقف جديد",
+      "status": "converted",
+      "base": "03_guided_intake_1",
+      "variants": {
+        "step1_context": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "1",
+          "file": "designs/03-guided-intake--1.html"
+        },
+        "step2_behavior": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "2_5",
+          "file": "designs/03-guided-intake--2_5.html"
+        },
+        "step3_reactions": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "3_5",
+          "file": "designs/03-guided-intake--3_5.html"
+        },
+        "step4_safety": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "4_5",
+          "file": "designs/03-guided-intake--4_5.html"
+        },
+        "step5_review": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "5_5_1",
+          "file": "designs/03-guided-intake--5_5_1.html"
+        },
+        "preparing_interstitial": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "2",
+          "file": "designs/03-guided-intake--2.html"
+        },
+        "step_loading": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "3",
+          "file": "designs/03-guided-intake--3.html"
+        },
+        "review_loading": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "5_5_2",
+          "file": "designs/03-guided-intake--5_5_2.html"
+        },
+        "save_error": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "4",
+          "file": "designs/03-guided-intake--4.html"
+        },
+        "prepare_error": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "5",
+          "file": "designs/03-guided-intake--5.html"
+        },
+        "submit_error": {
+          "variantOf": "03-guided-intake",
+          "variantKey": "5_5_3",
+          "file": "designs/03-guided-intake--5_5_3.html"
+        },
+        "validation_error": {
+          "note": "no Stitch variant; inline message designed from the manifest state"
+        }
+      }
+    }
+  }
+}

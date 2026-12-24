@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقف جديد — التحقق من السلامة — همسة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#FBF6EE',
+        'light-on-background': '#2E2A26',
+        'light-surface': '#FFFDF9',
+        'light-on-surface': '#2E2A26',
+        'light-primary': '#3F6E5C',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#F1E4D0',
+        'light-on-secondary': '#4A3F33',
+        'light-accent': '#F3D9C4',
+        'light-on-accent': '#5A3A22',
+        'light-muted': '#EFE7DA',
+        'light-on-muted': '#6B6258',
+        'light-destructive': '#B3472F',
+        'light-on-destructive': '#FFFFFF',
+        'light-border': '#E3D8C6',
+        'light-input': '#8A7F6B',
+        'light-ring': '#3F6E5C',
+        'dark-background': '#1B1A17',
+        'dark-on-background': '#F1EADF',
+        'dark-surface': '#25231F',
+        'dark-on-surface': '#F1EADF',
+        'dark-primary': '#8FC3AC',
+        'dark-on-primary': '#12231C',
+        'dark-secondary': '#332E27',
+        'dark-on-secondary': '#EADFCC',
+        'dark-accent': '#3B2F27',
+        'dark-on-accent': '#F4D9BF',
+        'dark-muted': '#2D2A25',
+        'dark-on-muted': '#B5AA9B',
+        'dark-destructive': '#E8806A',
+        'dark-on-destructive': '#2A0F08',
+        'dark-border': '#3A362F',
+        'dark-input': '#867E6D',
+        'dark-ring': '#8FC3AC',
+      },
+      borderRadius: {
+        'control': '12px',
+        'DEFAULT': '16px',
+        'card': '20px',
+        'drawer': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'gutter': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo Bhaijaan 2"', 'sans-serif'],
+        'heading': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'caption': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'button': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '54px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '48px', fontWeight: '700' }],
+        'display-md': ['28px', { lineHeight: '43px', fontWeight: '700' }],
+        'heading': ['22px', { lineHeight: '37px', fontWeight: '600' }],
+        'body-lg': ['19px', { lineHeight: '37px', fontWeight: '400' }],
+        'body': ['17px', { lineHeight: '32px', fontWeight: '400' }],
+        'caption': ['15px', { lineHeight: '27px', fontWeight: '400' }],
+        'button': ['17px', { lineHeight: '26px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '300ms',
+        'surface-enter': '300ms',
+        'surface-exit': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-accent selection:text-light-on-accent">
+
+  <div class="min-h-[884px] flex flex-col w-full max-w-[640px] mx-auto px-gutter" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Step Dots -->
+    <header class="pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center gap-xs">
+        <a href="../03-guided-intake-step-3/GuidedIntakeStep3.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="رجوع" class="w-12 h-12 rounded-full bg-transparent text-light-on-muted inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-muted hover:text-light-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-background">
+          <span class="material-symbols-outlined text-[24px] rtl:-scale-x-100" aria-hidden="true">chevron_left</span>
+        </a>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md text-light-on-background">موقف جديد</h1>
+      </div>
+
+      <!-- Five Step Dots (4 of 5 filled from the right in RTL) -->
+      <div class="flex items-center gap-sm px-xs" role="progressbar" aria-label="الخطوة 4 من 5" aria-valuenow="4" aria-valuemin="1" aria-valuemax="5">
+        <span class="h-2.5 flex-1 rounded-full bg-light-primary transition-colors duration-state-change ease-state-change"></span>
+        <span class="h-2.5 flex-1 rounded-full bg-light-primary transition-colors duration-state-change ease-state-change"></span>
+        <span class="h-2.5 flex-1 rounded-full bg-light-primary transition-colors duration-state-change ease-state-change"></span>
+        <span class="h-2.5 flex-1 rounded-full bg-light-primary transition-colors duration-state-change ease-state-change"></span>
+        <span class="h-2.5 flex-1 rounded-full bg-light-secondary transition-colors duration-state-change ease-state-change"></span>
+      </div>
+    </header>
+
+    <!-- Main Single-Column Step Card -->
+    <main class="flex-1 flex flex-col gap-lg pb-2xl">
+      <section aria-labelledby="step-question">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface text-light-on-surface border border-light-border rounded-card p-lg shadow-[0_4px_24px_rgb(46_42_38/0.08)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h2 id="step-question" data-design-text-token="heading" class="font-heading text-heading text-light-on-surface">هل حدث شيء من هذا؟</h2>
+            <p data-design-text-token="caption" class="font-caption text-caption text-light-on-muted">
+              للتأكد من تقديم ما يناسب سلامة طفلك وراحتك.
+            </p>
+          </header>
+
+          <!-- Multi-select Safety Signals -->
+          <div class="flex flex-col gap-sm" role="group" aria-labelledby="step-question">
+
+            <button type="button" aria-pressed="false" data-safety="someone_was_hurt" class="safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-surface text-light-on-surface border-[1.5px] border-light-input flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change hover:bg-light-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring">
+              <span data-design-text-token="body" class="font-body text-body">أصيب أحد</span>
+              <span class="option-check material-symbols-outlined text-[22px] text-light-primary shrink-0" hidden aria-hidden="true">check_box</span>
+            </button>
+
+            <button type="button" aria-pressed="false" data-safety="child_hurt_self" class="safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-surface text-light-on-surface border-[1.5px] border-light-input flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change hover:bg-light-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring">
+              <span data-design-text-token="body" class="font-body text-body">أذى الطفل نفسه</span>
+              <span class="option-check material-symbols-outlined text-[22px] text-light-primary shrink-0" hidden aria-hidden="true">check_box</span>
+            </button>
+
+            <button type="button" aria-pressed="false" data-safety="happens_very_often" class="safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-surface text-light-on-surface border-[1.5px] border-light-input flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change hover:bg-light-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring">
+              <span data-design-text-token="body" class="font-body text-body">يتكرر بشكل شديد وكثير</span>
+              <span class="option-check material-symbols-outlined text-[22px] text-light-primary shrink-0" hidden aria-hidden="true">check_box</span>
+            </button>
+
+            <button type="button" aria-pressed="false" data-safety="worried_about_safety" class="safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-surface text-light-on-surface border-[1.5px] border-light-input flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change hover:bg-light-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring">
+              <span data-design-text-token="body" class="font-body text-body">أشعر بالقلق على السلامة</span>
+              <span class="option-check material-symbols-outlined text-[22px] text-light-primary shrink-0" hidden aria-hidden="true">check_box</span>
+            </button>
+
+            <button type="button" aria-pressed="false" data-safety="developmental_regression" class="safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-surface text-light-on-surface border-[1.5px] border-light-input flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change hover:bg-light-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring">
+              <span data-design-text-token="body" class="font-body text-body">فقد مهارات كان يتقنها</span>
+              <span class="option-check material-symbols-outlined text-[22px] text-light-primary shrink-0" hidden aria-hidden="true">check_box</span>
+            </button>
+
+            <div class="border-t border-light-border pt-sm mt-xs">
+              <button type="button" aria-pressed="true" data-safety="none" data-exclusive="true" class="safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-secondary text-light-on-secondary border-2 border-light-primary flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring">
+                <span data-design-text-token="body" class="font-body text-body">لا شيء من هذا</span>
+                <span class="option-check material-symbols-outlined text-[22px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </button>
+            </div>
+
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="sticky bottom-0 z-20 w-full pt-sm pb-lg bg-light-background border-t border-light-border flex items-center gap-sm">
+      <a href="../03-guided-intake-step-3/GuidedIntakeStep3.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="min-h-[56px] px-md py-sm rounded-control bg-transparent text-light-on-muted font-button text-button inline-flex items-center justify-center gap-xs shrink-0 transition-colors duration-state-change ease-state-change hover:text-light-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-background">
+        <span class="material-symbols-outlined text-[20px] rtl:-scale-x-100" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="button">رجوع</span>
+      </a>
+
+      <a href="../03-guided-intake-step-5/GuidedIntakeStep5.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 min-h-[56px] px-lg py-sm rounded-control bg-light-primary text-light-on-primary font-button text-button inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-background active:scale-[0.99]">
+        <span data-design-text-token="button">التالي</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll(".safety-btn");
+      var selectedClass = "safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-secondary text-light-on-secondary border-2 border-light-primary flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring";
+      var unselectedClass = "safety-btn w-full min-h-[56px] px-md py-sm rounded-control bg-light-surface text-light-on-surface border-[1.5px] border-light-input flex items-center justify-between gap-md text-start transition-colors duration-state-change ease-state-change hover:bg-light-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring";
+
+      function setBtnState(btn, active) {
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.className = active ? selectedClass : unselectedClass;
+        var check = btn.querySelector(".option-check");
+        check.hidden = !active;
+        if (active) {
+          check.style.fontVariationSettings = "'FILL' 1";
+        }
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var isExclusive = btn.getAttribute("data-exclusive") === "true";
+          var wasActive = btn.getAttribute("aria-pressed") === "true";
+          if (isExclusive) {
+            btns.forEach(function (other) {
+              setBtnState(other, other === btn ? !wasActive : false);
+            });
+          } else {
+            setBtnState(btn, !wasActive);
+            btns.forEach(function (other) {
+              if (other.getAttribute("data-exclusive") === "true") {
+                setBtnState(other, false);
+              }
+            });
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مواقف آدم — همسة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#FBF6EE',
+        'light-on-background': '#2E2A26',
+        'light-surface': '#FFFDF9',
+        'light-on-surface': '#2E2A26',
+        'light-primary': '#3F6E5C',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#F1E4D0',
+        'light-on-secondary': '#4A3F33',
+        'light-accent': '#F3D9C4',
+        'light-on-accent': '#5A3A22',
+        'light-muted': '#EFE7DA',
+        'light-on-muted': '#6B6258',
+        'light-destructive': '#B3472F',
+        'light-on-destructive': '#FFFFFF',
+        'light-border': '#E3D8C6',
+        'light-input': '#8A7F6B',
+        'light-ring': '#3F6E5C',
+        'dark-background': '#1B1A17',
+        'dark-on-background': '#F1EADF',
+        'dark-surface': '#25231F',
+        'dark-on-surface': '#F1EADF',
+        'dark-primary': '#8FC3AC',
+        'dark-on-primary': '#12231C',
+        'dark-secondary': '#332E27',
+        'dark-on-secondary': '#EADFCC',
+        'dark-accent': '#3B2F27',
+        'dark-on-accent': '#F4D9BF',
+        'dark-muted': '#2D2A25',
+        'dark-on-muted': '#B5AA9B',
+        'dark-destructive': '#E8806A',
+        'dark-on-destructive': '#2A0F08',
+        'dark-border': '#3A362F',
+        'dark-input': '#867E6D',
+        'dark-ring': '#8FC3AC',
+      },
+      borderRadius: {
+        'control': '12px',
+        'DEFAULT': '16px',
+        'card': '20px',
+        'drawer': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'gutter': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo Bhaijaan 2"', 'sans-serif'],
+        'heading': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'caption': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'button': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '54px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '48px', fontWeight: '700' }],
+        'display-md': ['28px', { lineHeight: '43px', fontWeight: '700' }],
+        'heading': ['22px', { lineHeight: '37px', fontWeight: '600' }],
+        'body-lg': ['19px', { lineHeight: '37px', fontWeight: '400' }],
+        'body': ['17px', { lineHeight: '32px', fontWeight: '400' }],
+        'caption': ['15px', { lineHeight: '27px', fontWeight: '400' }],
+        'button': ['17px', { lineHeight: '26px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '300ms',
+        'surface-enter': '300ms',
+        'surface-exit': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-accent selection:text-light-on-accent">
+
+  <div class="min-h-[884px] flex flex-col max-w-[640px] mx-auto px-gutter" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="pt-lg pb-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-xs min-w-0">
+        <!-- Back Chevron (mirrored for RTL) -->
+        <a href="../01-home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="رجوع إلى الرئيسية" class="w-12 h-12 rounded-full bg-transparent text-light-on-muted inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-muted hover:text-light-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-background">
+          <span class="material-symbols-outlined text-[24px] rtl:-scale-x-100" aria-hidden="true">chevron_left</span>
+        </a>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md text-light-on-background truncate">مواقف آدم · <bdi>4</bdi> سنوات</h1>
+      </div>
+
+      <!-- Pencil Icon Button (Child Editor) -->
+      <button id="edit-child-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="تعديل بيانات الطفل" class="w-12 h-12 rounded-full bg-transparent text-light-on-muted inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-muted hover:text-light-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-background">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit</span>
+      </button>
+    </header>
+
+    <!-- Main Single-Column Error State -->
+    <main class="flex-1 flex flex-col justify-center pb-2xl">
+      <section aria-label="تعذر التحميل">
+        <article role="alert" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface text-light-on-surface border border-light-border rounded-card p-lg shadow-[0_4px_24px_rgb(46_42_38/0.08)] flex flex-col gap-md">
+          <header class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-[24px] text-light-on-muted shrink-0 pt-xs" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="heading" class="font-heading text-heading text-light-on-surface">تعذر تحميل مواقف آدم</h2>
+              <p data-design-text-token="body" class="font-body text-body text-light-on-muted text-pretty">
+                يمكنك المحاولة مرة أخرى بعد لحظة، أو بدء موقف جديد.
+              </p>
+            </div>
+          </header>
+
+          <footer class="pt-xs">
+            <button id="retry-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[56px] px-lg py-sm rounded-control bg-light-secondary text-light-on-secondary font-button text-button inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+              <span data-design-text-token="button">حاول مرة أخرى</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Persistent Full-Width Bottom Thumb-Reach Area -->
+    <div class="sticky bottom-0 z-20 w-full pt-sm pb-lg bg-light-background border-t border-light-border">
+      <button id="new-situation-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-sm rounded-control bg-light-primary text-light-on-primary font-button text-button inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-background active:scale-[0.99]">
+        <span data-design-text-token="button">موقف جديد</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Child Editor Sheet -->
+  <div id="child-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-background/30 flex items-end justify-center">
+    <div role="dialog" aria-modal="true" aria-labelledby="child-sheet-title" class="w-full max-w-[640px] bg-light-surface text-light-on-surface border-t border-light-border rounded-t-drawer p-lg flex flex-col gap-md">
+      <header class="flex items-center justify-between gap-sm">
+        <h2 id="child-sheet-title" data-design-text-token="heading" class="font-heading text-heading text-light-on-surface">تعديل بيانات الطفل</h2>
+        <button id="close-child-sheet-btn" type="button" aria-label="إغلاق" class="w-12 h-12 rounded-full bg-transparent text-light-on-muted inline-flex items-center justify-center hover:bg-light-muted">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <p data-design-text-token="body" class="font-body text-body text-light-on-muted">
+        آدم · <bdi>4</bdi> سنوات (النطاق المدعوم من <bdi>3</bdi> إلى <bdi>5</bdi> سنوات).
+      </p>
+      <button id="save-child-btn" type="button" class="w-full min-h-[56px] px-lg py-sm rounded-control bg-light-primary text-light-on-primary font-button text-button inline-flex items-center justify-center">
+        <span data-design-text-token="button">حفظ</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var loadMoreBtn = document.getElementById("load-more-btn");
+      var extraRows = document.querySelectorAll("[data-extra-row]");
+      loadMoreBtn.addEventListener("click", function () {
+        extraRows.forEach(function (row) {
+          row.hidden = false;
+        });
+        loadMoreBtn.hidden = true;
+      });
+
+      var childSheetBackdrop = document.getElementById("child-sheet-backdrop");
+      document.getElementById("edit-child-btn").addEventListener("click", function () {
+        childSheetBackdrop.hidden = false;
+      });
+      document.getElementById("close-child-sheet-btn").addEventListener("click", function () {
+        childSheetBackdrop.hidden = true;
+      });
+      document.getElementById("save-child-btn").addEventListener("click", function () {
+        childSheetBackdrop.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
