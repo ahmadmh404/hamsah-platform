@@ -60,7 +60,16 @@ function RoutedApp() {
             <Stack.Screen name="(parent)" options={{ headerShown: false }} />
             <Stack.Screen name="(kid)" options={{ headerShown: false }} />
             {__DEV__ ? (
-              <Stack.Screen name="(preview)" options={{ headerShown: false }} />
+              <>
+                <Stack.Screen
+                  name="(preview)/home"
+                  options={{ headerShown: false }}
+                />
+                <Stack.Screen
+                  name="(preview)/design-system"
+                  options={{ headerShown: false }}
+                />
+              </>
             ) : null}
           </Stack>
         </View>
