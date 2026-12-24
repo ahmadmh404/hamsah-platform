@@ -1,7 +1,11 @@
 ﻿import {
+  ChildResponseSchema,
+  ChildSummarySchema,
+  CreateChildRequestSchema,
   ErrorResponseSchema,
   HomeResponseSchema,
   ParentSchema,
+  UpdateChildRequestSchema,
 } from "../index";
 
 const uuid = "123e4567-e89b-12d3-a456-426614174000";
@@ -31,18 +35,73 @@ describe("ParentSchema", () => {
   });
 });
 
-describe("HomeResponseSchema", () => {
-  it("accepts the explicit first-run response and rejects extra fields", () => {
-    expect(HomeResponseSchema.parse({ isFirstRun: true })).toEqual({
-      isFirstRun: true,
-    });
+describe("child schemas", () => {
+  it("validates a valid child summary and response", () => {
+    const summary = { childId: uuid, firstName: "ليلى", ageYears: 4 };
+    expect(ChildSummarySchema.safeParse(summary).success).toBe(true);
     expect(
-      HomeResponseSchema.safeParse({ isFirstRun: false, parentId: "private" })
+      ChildResponseSchema.safeParse({ ...summary, gender: "girl" }).success,
+    ).toBe(true);
+    expect(
+      ChildSummarySchema.safeParse({ ...summary, ageYears: 6 }).success,
+    ).toBe(false);
+  });
+
+  it("validates create input and rejects ages outside the MVP range", () => {
+    expect(
+      CreateChildRequestSchema.safeParse({
+        firstName: "ليلى",
+        ageYears: 4,
+        gender: "girl",
+      }).success,
+    ).toBe(true);
+    expect(CreateChildRequestSchema.safeParse({ ageYears: 3 }).success).toBe(
+      true,
+    );
+    expect(CreateChildRequestSchema.safeParse({ ageYears: 6 }).success).toBe(
+      false,
+    );
+  });
+
+  it("requires at least one field in updates", () => {
+    expect(UpdateChildRequestSchema.safeParse({}).success).toBe(false);
+    expect(
+      UpdateChildRequestSchema.safeParse({ firstName: null }).success,
+    ).toBe(true);
+  });
+});
+
+describe("HomeResponseSchema", () => {
+  const firstRun = {
+    isFirstRun: true,
+    selectedChildId: null,
+    activeSituation: null,
+    checkIn: null,
+    recent: [],
+  };
+
+  it("accepts the explicit first-run aggregate and rejects extra fields", () => {
+    expect(() => HomeResponseSchema.parse(firstRun)).not.toThrow();
+    expect(
+      HomeResponseSchema.safeParse({ ...firstRun, parentId: "private" })
         .success,
     ).toBe(false);
     expect(HomeResponseSchema.safeParse({ isFirstRun: "yes" }).success).toBe(
       false,
     );
+  });
+
+  it("caps recent situations at three", () => {
+    const recent = Array.from({ length: 4 }, () => ({
+      conversationId: uuid,
+      triggerContext: "sleep",
+      behaviorType: "stall_bedtime",
+      createdAt: "2024-01-01T00:00:00.000Z",
+    }));
+    expect(
+      HomeResponseSchema.safeParse({ ...firstRun, isFirstRun: false, recent })
+        .success,
+    ).toBe(false);
   });
 });
 

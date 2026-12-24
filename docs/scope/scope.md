@@ -17,7 +17,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 3   | Data model                         | Foundation | in-progress  |
 | 4   | Design system & UI foundation      | Foundation | implemented* |
 | 5   | Walking skeleton                   | Skeleton   | in-progress  |
-| 6   | Children & home                    | Slice 1    | planned      |
+| 6   | Children & home                    | Slice 1    | implemented* |
 | 7   | Guided intake                      | Slice 1    | planned      |
 | 8   | Safety screening                   | Slice 1    | planned      |
 | 9   | Guidance card                      | Slice 1    | planned      |
@@ -87,12 +87,19 @@ A thin vertical slice wires the existing sign-in flow, authenticated Home reques
 
 ## Slice 1: Guided loop
 
-### 6. Children & home · Slice 1
+### 6. Children & home · Slice 1 · implemented; native proof remaining
 
 Child CRUD (add up to five children; sixth refused) and the home aggregate showing child chips and the current situation card.
 **Done when:** a parent can add two children, a sixth is refused, and Home shows the chips and reminder card.
 
-- [ ] Design it (spec): `/architect children & home`
+- [x] Design it (spec): [0006](../specs/0006-children-and-home.md)
+- [x] Implement authenticated child CRUD (`GET/POST /api/children`, `GET/PATCH/DELETE /api/children/:childId`): parent-scoped reads/updates, transactional five-child cap (`FOR UPDATE` on the parent row, archived rows counted), fail-closed one-time parent-bound `X-Gate-Token` delete authorization, allow-list DTOs.
+- [x] Extend `GET /api/home` to the selected-child aggregate: deterministic default/first child, `not_found` for foreign/unknown child, active (non-terminal) card, due check-in independent of the active card, up to three recent rows; all queries bounded and child-scoped.
+- [x] /check gap fixes: `ErrorCode` closed enum in contracts; strict Home contract tests repointed at the real schema; children route no longer leaks `gender` via the list summary; delete checks ownership before consuming a gate token; stale/wrong-shape fixtures replaced; dead Home files removed.
+- [x] Mobile Home: split children/selected-child queries, in-memory selection and check-in snooze, sign-out cache clearing, `loading`/`children_error`/`first_run`/`loading_home`/`home_error`/`ready` states, RTL Arabic chips, long names, five-child cap, neutral unnamed-child copy, a11y roles/state.
+- [x] Verification: `pnpm run check` passes (API 46 tests, contracts 11, mobile 34; lint 0 errors; typecheck clean; contract drift check passed).
+- [ ] Manually verify against a confirmed disposable/dev database and live Clerk session (live Neon migration still gated on credential rotation and read-only schema/history inspection).
+- [ ] Native Android RTL geometry, keyboard, and TalkBack QA remains a release verification gate.
 
 ### 7. Guided intake · Slice 1 · needs a decision
 

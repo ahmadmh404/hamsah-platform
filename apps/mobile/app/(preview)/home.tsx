@@ -1,6 +1,9 @@
 ﻿import { StyleSheet, View } from "react-native";
 import { Link } from "expo-router";
-import { Card, Text } from "@/components/ui";
+import { Text } from "@/components/ui";
+import { HomeScreenView } from "@/features/home/components/organisms/HomeScreenView";
+
+const noop = () => undefined;
 
 export default function HomePreviewScreen() {
   return (
@@ -17,20 +20,13 @@ export default function HomePreviewScreen() {
           </Link>
         </View>
       </View>
-      <View style={styles.body}>
-        <Text variant="display" accessibilityRole="header">
-          أهلاً بك
-        </Text>
-        <Text variant="caption">
-          مساحة هادئة لدعمك في خطوات التربية اليومية.
-        </Text>
-        <Card>
-          <Text variant="heading" accessibilityRole="header">
-            لنبدأ معًا
-          </Text>
-          <Text variant="body">أضف طفلك لبدء رحلتكم في همسة.</Text>
-        </Card>
-      </View>
+      <HomeScreenView
+        state={{ type: "first_run" }}
+        onSelectChild={noop}
+        onSnoozeCheckIn={noop}
+        onRetryChildren={noop}
+        onRetryHome={noop}
+      />
     </View>
   );
 }
@@ -40,5 +36,4 @@ const styles = StyleSheet.create({
   notice: { paddingHorizontal: 16, paddingTop: 8, gap: 4 },
   noticeContent: {},
   link: { textDecorationLine: "underline" },
-  body: { paddingHorizontal: 16, gap: 12 },
 });

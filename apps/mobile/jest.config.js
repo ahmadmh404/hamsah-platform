@@ -13,6 +13,7 @@ module.exports = {
     "^@hamsa/contracts$": "<rootDir>/../../packages/contracts/src",
   },
   testMatch: ["**/__tests__/**/*.test.{ts,tsx}", "**/*.test.{ts,tsx}"],
+  testPathIgnorePatterns: ["/node_modules/", "<rootDir>/.inspiration/"],
   collectCoverageFrom: [
     "app/**/*.{ts,tsx}",
     "components/**/*.{ts,tsx}",
