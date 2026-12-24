@@ -1,0 +1,2853 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "50badce2-f932-4369-9a0f-6914ee1022e9",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "behavior"],
+      "writes": [
+        "s|enum|public.behavior",
+        "n|enum|public.behavior",
+        "e|enum|public.behavior",
+        "n|type|public.behavior"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "check_in_how_it_went"],
+      "writes": [
+        "s|enum|public.check_in_how_it_went",
+        "n|enum|public.check_in_how_it_went",
+        "e|enum|public.check_in_how_it_went",
+        "n|type|public.check_in_how_it_went"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "check_in_next_step"],
+      "writes": [
+        "s|enum|public.check_in_next_step",
+        "n|enum|public.check_in_next_step",
+        "e|enum|public.check_in_next_step",
+        "n|type|public.check_in_next_step"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "check_in_what_you_used"],
+      "writes": [
+        "s|enum|public.check_in_what_you_used",
+        "n|enum|public.check_in_what_you_used",
+        "e|enum|public.check_in_what_you_used",
+        "n|type|public.check_in_what_you_used"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "content_status"],
+      "writes": [
+        "s|enum|public.content_status",
+        "n|enum|public.content_status",
+        "e|enum|public.content_status",
+        "n|type|public.content_status"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "conversation_state"],
+      "writes": [
+        "s|enum|public.conversation_state",
+        "n|enum|public.conversation_state",
+        "e|enum|public.conversation_state",
+        "n|type|public.conversation_state"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "gender"],
+      "writes": [
+        "s|enum|public.gender",
+        "n|enum|public.gender",
+        "e|enum|public.gender",
+        "n|type|public.gender"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "parent_reaction"],
+      "writes": [
+        "s|enum|public.parent_reaction",
+        "n|enum|public.parent_reaction",
+        "e|enum|public.parent_reaction",
+        "n|type|public.parent_reaction"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "reminder_channel"],
+      "writes": [
+        "s|enum|public.reminder_channel",
+        "n|enum|public.reminder_channel",
+        "e|enum|public.reminder_channel",
+        "n|type|public.reminder_channel"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "safety_outcome"],
+      "writes": [
+        "s|enum|public.safety_outcome",
+        "n|enum|public.safety_outcome",
+        "e|enum|public.safety_outcome",
+        "n|type|public.safety_outcome"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "safety_signal"],
+      "writes": [
+        "s|enum|public.safety_signal",
+        "n|enum|public.safety_signal",
+        "e|enum|public.safety_signal",
+        "n|type|public.safety_signal"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "story_asset_status"],
+      "writes": [
+        "s|enum|public.story_asset_status",
+        "n|enum|public.story_asset_status",
+        "e|enum|public.story_asset_status",
+        "n|type|public.story_asset_status"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "support_category"],
+      "writes": [
+        "s|enum|public.support_category",
+        "n|enum|public.support_category",
+        "e|enum|public.support_category",
+        "n|type|public.support_category"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "support_contact_type"],
+      "writes": [
+        "s|enum|public.support_contact_type",
+        "n|enum|public.support_contact_type",
+        "e|enum|public.support_contact_type",
+        "n|type|public.support_contact_type"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "theme"],
+      "writes": [
+        "s|enum|public.theme",
+        "n|enum|public.theme",
+        "e|enum|public.theme",
+        "n|type|public.theme"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "trigger_context"],
+      "writes": [
+        "s|enum|public.trigger_context",
+        "n|enum|public.trigger_context",
+        "e|enum|public.trigger_context",
+        "n|type|public.trigger_context"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "check_ins"],
+      "writes": [
+        "s|tbl|public.check_ins",
+        "n|tbl|public.check_ins",
+        "e|tbl|public.check_ins",
+        "n|rel|public.check_ins",
+        "n|type|public.check_ins",
+        "n|rel|public.check_ins_pkey",
+        "n|rel|public.check_ins_conversation_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.check_in_how_it_went",
+        "n|enum|public.check_in_what_you_used",
+        "n|enum|public.check_in_next_step"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "children"],
+      "writes": [
+        "s|tbl|public.children",
+        "n|tbl|public.children",
+        "e|tbl|public.children",
+        "n|rel|public.children",
+        "n|type|public.children",
+        "n|rel|public.children_pkey"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.gender"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "content_entries"],
+      "writes": [
+        "s|tbl|public.content_entries",
+        "n|tbl|public.content_entries",
+        "e|tbl|public.content_entries",
+        "n|rel|public.content_entries",
+        "n|type|public.content_entries",
+        "n|rel|public.content_entries_pkey",
+        "n|rel|public.content_entries_slug_key"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.content_status"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "conversations"],
+      "writes": [
+        "s|tbl|public.conversations",
+        "n|tbl|public.conversations",
+        "e|tbl|public.conversations",
+        "n|rel|public.conversations",
+        "n|type|public.conversations",
+        "n|rel|public.conversations_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.conversation_state",
+        "n|enum|public.trigger_context",
+        "n|enum|public.behavior",
+        "n|enum|public.parent_reaction",
+        "n|enum|public.safety_signal",
+        "n|enum|public.gender",
+        "n|enum|public.safety_outcome"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gate_challenges"],
+      "writes": [
+        "s|tbl|public.gate_challenges",
+        "n|tbl|public.gate_challenges",
+        "e|tbl|public.gate_challenges",
+        "n|rel|public.gate_challenges",
+        "n|type|public.gate_challenges",
+        "n|rel|public.gate_challenges_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "intake_drafts"],
+      "writes": [
+        "s|tbl|public.intake_drafts",
+        "n|tbl|public.intake_drafts",
+        "e|tbl|public.intake_drafts",
+        "n|rel|public.intake_drafts",
+        "n|type|public.intake_drafts",
+        "n|rel|public.intake_drafts_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "parent_gate_state"],
+      "writes": [
+        "s|tbl|public.parent_gate_state",
+        "n|tbl|public.parent_gate_state",
+        "e|tbl|public.parent_gate_state",
+        "n|rel|public.parent_gate_state",
+        "n|type|public.parent_gate_state",
+        "n|rel|public.parent_gate_state_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "parent_gate_tokens"],
+      "writes": [
+        "s|tbl|public.parent_gate_tokens",
+        "n|tbl|public.parent_gate_tokens",
+        "e|tbl|public.parent_gate_tokens",
+        "n|rel|public.parent_gate_tokens",
+        "n|type|public.parent_gate_tokens",
+        "n|rel|public.parent_gate_tokens_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "parents"],
+      "writes": [
+        "s|tbl|public.parents",
+        "n|tbl|public.parents",
+        "e|tbl|public.parents",
+        "n|rel|public.parents",
+        "n|type|public.parents",
+        "n|rel|public.parents_pkey",
+        "n|rel|public.parents_clerk_user_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.theme",
+        "n|enum|public.reminder_channel"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "story_assets"],
+      "writes": [
+        "s|tbl|public.story_assets",
+        "n|tbl|public.story_assets",
+        "e|tbl|public.story_assets",
+        "n|rel|public.story_assets",
+        "n|type|public.story_assets",
+        "n|rel|public.story_assets_pkey",
+        "n|rel|public.story_assets_conversation_id_key"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.story_asset_status"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "support_resources"],
+      "writes": [
+        "s|tbl|public.support_resources",
+        "n|tbl|public.support_resources",
+        "e|tbl|public.support_resources",
+        "n|rel|public.support_resources",
+        "n|type|public.support_resources",
+        "n|rel|public.support_resources_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.support_category",
+        "n|enum|public.support_contact_type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "children",
+        "children_parent_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.children_parent_id_idx",
+        "n|idx|public.children_parent_id_idx",
+        "e|idx|public.children_parent_id_idx",
+        "n|rel|public.children_parent_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.children",
+        "n|sch|public",
+        "n|col|public.children.parent_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "content_entries",
+        "content_entries_behavior_released_idx"
+      ],
+      "writes": [
+        "s|idx|public.content_entries_behavior_released_idx",
+        "n|idx|public.content_entries_behavior_released_idx",
+        "e|idx|public.content_entries_behavior_released_idx",
+        "n|rel|public.content_entries_behavior_released_idx"
+      ],
+      "reads": [
+        "n|tbl|public.content_entries",
+        "n|sch|public",
+        "n|col|public.content_entries.behavior"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "content_entries",
+        "content_entries_behavior_version_uniq"
+      ],
+      "writes": [
+        "s|idx|public.content_entries_behavior_version_uniq",
+        "n|idx|public.content_entries_behavior_version_uniq",
+        "e|idx|public.content_entries_behavior_version_uniq",
+        "n|rel|public.content_entries_behavior_version_uniq"
+      ],
+      "reads": [
+        "n|tbl|public.content_entries",
+        "n|sch|public",
+        "n|col|public.content_entries.behavior",
+        "n|col|public.content_entries.version"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "conversations",
+        "conversations_child_id_created_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.conversations_child_id_created_at_idx",
+        "n|idx|public.conversations_child_id_created_at_idx",
+        "e|idx|public.conversations_child_id_created_at_idx",
+        "n|rel|public.conversations_child_id_created_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.conversations.child_id",
+        "n|col|public.conversations.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "conversations",
+        "conversations_check_in_due_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.conversations_check_in_due_at_idx",
+        "n|idx|public.conversations_check_in_due_at_idx",
+        "e|idx|public.conversations_check_in_due_at_idx",
+        "n|rel|public.conversations_check_in_due_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.conversations.check_in_due_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "check_ins"],
+      "writes": [
+        "s|fk|public.check_ins.check_ins_conversation_id_conversations_id_fkey",
+        "n|fk|public.check_ins.check_ins_conversation_id_conversations_id_fkey",
+        "e|fk|public.check_ins.check_ins_conversation_id_conversations_id_fkey",
+        "n|con|public.check_ins.check_ins_conversation_id_conversations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.check_ins",
+        "n|sch|public",
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.check_ins.conversation_id",
+        "n|col|public.conversations.id",
+        "e|uniqueness|public.conversations.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "children"],
+      "writes": [
+        "s|fk|public.children.children_parent_id_parents_id_fkey",
+        "n|fk|public.children.children_parent_id_parents_id_fkey",
+        "e|fk|public.children.children_parent_id_parents_id_fkey",
+        "n|con|public.children.children_parent_id_parents_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.children",
+        "n|sch|public",
+        "n|tbl|public.parents",
+        "n|sch|public",
+        "n|col|public.children.parent_id",
+        "n|col|public.parents.id",
+        "e|uniqueness|public.parents.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "conversations"],
+      "writes": [
+        "s|fk|public.conversations.conversations_child_id_children_id_fkey",
+        "n|fk|public.conversations.conversations_child_id_children_id_fkey",
+        "e|fk|public.conversations.conversations_child_id_children_id_fkey",
+        "n|con|public.conversations.conversations_child_id_children_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|tbl|public.children",
+        "n|sch|public",
+        "n|col|public.conversations.child_id",
+        "n|col|public.children.id",
+        "e|uniqueness|public.children.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gate_challenges"],
+      "writes": [
+        "s|fk|public.gate_challenges.gate_challenges_parent_id_parents_id_fkey",
+        "n|fk|public.gate_challenges.gate_challenges_parent_id_parents_id_fkey",
+        "e|fk|public.gate_challenges.gate_challenges_parent_id_parents_id_fkey",
+        "n|con|public.gate_challenges.gate_challenges_parent_id_parents_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gate_challenges",
+        "n|sch|public",
+        "n|tbl|public.parents",
+        "n|sch|public",
+        "n|col|public.gate_challenges.parent_id",
+        "n|col|public.parents.id",
+        "e|uniqueness|public.parents.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "intake_drafts"],
+      "writes": [
+        "s|fk|public.intake_drafts.intake_drafts_child_id_children_id_fkey",
+        "n|fk|public.intake_drafts.intake_drafts_child_id_children_id_fkey",
+        "e|fk|public.intake_drafts.intake_drafts_child_id_children_id_fkey",
+        "n|con|public.intake_drafts.intake_drafts_child_id_children_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.intake_drafts",
+        "n|sch|public",
+        "n|tbl|public.children",
+        "n|sch|public",
+        "n|col|public.intake_drafts.child_id",
+        "n|col|public.children.id",
+        "e|uniqueness|public.children.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "parent_gate_state"],
+      "writes": [
+        "s|fk|public.parent_gate_state.parent_gate_state_parent_id_parents_id_fkey",
+        "n|fk|public.parent_gate_state.parent_gate_state_parent_id_parents_id_fkey",
+        "e|fk|public.parent_gate_state.parent_gate_state_parent_id_parents_id_fkey",
+        "n|con|public.parent_gate_state.parent_gate_state_parent_id_parents_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.parent_gate_state",
+        "n|sch|public",
+        "n|tbl|public.parents",
+        "n|sch|public",
+        "n|col|public.parent_gate_state.parent_id",
+        "n|col|public.parents.id",
+        "e|uniqueness|public.parents.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "parent_gate_tokens"],
+      "writes": [
+        "s|fk|public.parent_gate_tokens.parent_gate_tokens_parent_id_parents_id_fkey",
+        "n|fk|public.parent_gate_tokens.parent_gate_tokens_parent_id_parents_id_fkey",
+        "e|fk|public.parent_gate_tokens.parent_gate_tokens_parent_id_parents_id_fkey",
+        "n|con|public.parent_gate_tokens.parent_gate_tokens_parent_id_parents_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.parent_gate_tokens",
+        "n|sch|public",
+        "n|tbl|public.parents",
+        "n|sch|public",
+        "n|col|public.parent_gate_tokens.parent_id",
+        "n|col|public.parents.id",
+        "e|uniqueness|public.parents.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "story_assets"],
+      "writes": [
+        "s|fk|public.story_assets.story_assets_conversation_id_conversations_id_fkey",
+        "n|fk|public.story_assets.story_assets_conversation_id_conversations_id_fkey",
+        "e|fk|public.story_assets.story_assets_conversation_id_conversations_id_fkey",
+        "n|con|public.story_assets.story_assets_conversation_id_conversations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.story_assets",
+        "n|sch|public",
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.story_assets.conversation_id",
+        "n|col|public.conversations.id",
+        "e|uniqueness|public.conversations.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "check_ins",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "children",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "content_entries",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "conversations",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "gate_challenges",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "intake_drafts",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "parent_gate_state",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "parent_gate_tokens",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "parents",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "story_assets",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "support_resources",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "behavior",
+      "values": [
+        "refuse_share",
+        "hit",
+        "throw_toys",
+        "scream",
+        "refuse_food",
+        "cry_at_table",
+        "throw_or_play_with_food",
+        "stall_bedtime",
+        "cry_bedtime",
+        "leave_bed",
+        "refuse_to_stop",
+        "scream_on_leaving",
+        "refuse_instruction"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "check_in_how_it_went",
+      "values": ["easier", "about_the_same", "harder", "did_not_try"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "check_in_next_step",
+      "values": ["same_guidance", "new_situation", "pause"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "check_in_what_you_used",
+      "values": ["say_this", "do_this", "story_conversation", "something_else"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "content_status",
+      "values": ["draft", "in_review", "released"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "conversation_state",
+      "values": [
+        "intake_in_progress",
+        "safety_screening",
+        "redirected",
+        "fallback_no_template",
+        "guidance_ready",
+        "story_rendering",
+        "story_ready",
+        "story_failed",
+        "story_watched",
+        "checkin_due",
+        "closed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "gender",
+      "values": ["boy", "girl"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "parent_reaction",
+      "values": [
+        "hit",
+        "threatened",
+        "yelled",
+        "blamed",
+        "ignored",
+        "gave_in",
+        "nothing_yet"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "reminder_channel",
+      "values": ["local", "none"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "safety_outcome",
+      "values": ["passed", "redirected"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "safety_signal",
+      "values": [
+        "someone_was_hurt",
+        "child_hurt_self",
+        "happens_very_often",
+        "developmental_regression",
+        "worried_about_safety",
+        "none"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "story_asset_status",
+      "values": ["queued", "rendering", "ready", "failed"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "support_category",
+      "values": ["safety_concern", "professional_support_suggested"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "support_contact_type",
+      "values": ["phone", "web"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "theme",
+      "values": ["light", "dark", "system"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "trigger_context",
+      "values": ["play", "food", "sleep", "transition"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "conversation_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "how_it_went",
+      "type": "check_in_how_it_went",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "what_you_used",
+      "type": "check_in_what_you_used",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "next_step",
+      "type": "check_in_next_step",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "answered_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "dismissed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "parent_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "first_name",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "age_years",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "gender",
+      "type": "gender",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "archived",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "age_min_months",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "age_max_months",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "situation_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "version",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "status",
+      "type": "content_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "behavior",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "context",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "body",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "story_script",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "video_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "video_duration_seconds",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "lint_passed",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "reviewed_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "reviewed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "released_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "child_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "state",
+      "type": "conversation_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "trigger_context",
+      "type": "trigger_context",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "behavior_type",
+      "type": "behavior",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "parent_reactions",
+      "type": "parent_reaction",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "safety_signals",
+      "type": "safety_signal",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "age_at_situation",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "gender_snapshot",
+      "type": "gender",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "template_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "template_version",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "guidance_snapshot",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "support_suggestion",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "safety_outcome",
+      "type": "safety_outcome",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "reason_category",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "watched_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "check_in_due_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "reminder_sent_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "snoozed_until",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "parent_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "question",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "answer_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "choices",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "hold_started_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "consumed",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "intake_drafts",
+      "name": "child_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "intake_drafts",
+      "name": "payload",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "intake_drafts",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "parent_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "failed_attempts",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "cooldown_until",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "jti",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "parent_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "used_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "clerk_user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "theme",
+      "type": "theme",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'system'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "reminder_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "reminder_channel",
+      "type": "reminder_channel",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'local'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "quiet_start",
+      "type": "time",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'21:00'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "quiet_end",
+      "type": "time",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'08:00'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "last_export_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "conversation_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "status",
+      "type": "story_asset_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "mux_playback_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "captions_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "duration_seconds",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "is_placeholder",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "attempts",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "region_code",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "category",
+      "type": "support_category",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "label_ar",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "contact_type",
+      "type": "support_contact_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "value",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "verified_by",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "verified_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "children_parent_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "parent_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_behavior_released_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "behavior",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"status\" = 'released'",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_behavior_version_uniq",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "behavior",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "version",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_child_id_created_at_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "child_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_check_in_due_at_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "check_in_due_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" NOT IN ('closed', 'redirected', 'fallback_no_template')",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "check_ins_conversation_id_conversations_id_fkey",
+      "nameExplicit": false,
+      "columns": ["conversation_id"],
+      "schemaTo": "public",
+      "tableTo": "conversations",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "children_parent_id_parents_id_fkey",
+      "nameExplicit": false,
+      "columns": ["parent_id"],
+      "schemaTo": "public",
+      "tableTo": "parents",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_child_id_children_id_fkey",
+      "nameExplicit": false,
+      "columns": ["child_id"],
+      "schemaTo": "public",
+      "tableTo": "children",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "gate_challenges_parent_id_parents_id_fkey",
+      "nameExplicit": false,
+      "columns": ["parent_id"],
+      "schemaTo": "public",
+      "tableTo": "parents",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "intake_drafts",
+      "name": "intake_drafts_child_id_children_id_fkey",
+      "nameExplicit": false,
+      "columns": ["child_id"],
+      "schemaTo": "public",
+      "tableTo": "children",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "parent_gate_state_parent_id_parents_id_fkey",
+      "nameExplicit": false,
+      "columns": ["parent_id"],
+      "schemaTo": "public",
+      "tableTo": "parents",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "parent_gate_tokens_parent_id_parents_id_fkey",
+      "nameExplicit": false,
+      "columns": ["parent_id"],
+      "schemaTo": "public",
+      "tableTo": "parents",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "story_assets_conversation_id_conversations_id_fkey",
+      "nameExplicit": false,
+      "columns": ["conversation_id"],
+      "schemaTo": "public",
+      "tableTo": "conversations",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "check_ins_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "children_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "gate_challenges",
+      "name": "gate_challenges_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "intake_drafts",
+      "name": "intake_drafts_pkey",
+      "columns": ["child_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "parent_gate_state_pkey",
+      "columns": ["parent_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_tokens",
+      "name": "parent_gate_tokens_pkey",
+      "columns": ["jti"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "parents_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "story_assets_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "support_resources_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "check_ins_conversation_id_key",
+      "nameExplicit": false,
+      "columns": ["conversation_id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_slug_key",
+      "nameExplicit": false,
+      "columns": ["slug"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "parents",
+      "name": "parents_clerk_user_id_key",
+      "nameExplicit": false,
+      "columns": ["clerk_user_id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "story_assets_conversation_id_key",
+      "nameExplicit": false,
+      "columns": ["conversation_id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "check_ins_exactly_one_answer_check",
+      "value": "(((\"answered_at\" IS NULL) <> (\"dismissed_at\" IS NULL)))",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "check_ins",
+      "name": "check_ins_answer_values_check",
+      "value": "(\"answered_at\" IS NULL AND \"dismissed_at\" IS NULL AND \"how_it_went\" IS NULL AND \"what_you_used\" IS NULL AND \"next_step\" IS NULL) OR (\"answered_at\" IS NOT NULL AND \"dismissed_at\" IS NULL AND \"how_it_went\" IS NOT NULL AND \"what_you_used\" IS NOT NULL AND \"next_step\" IS NOT NULL) OR (\"dismissed_at\" IS NOT NULL AND \"answered_at\" IS NULL AND \"how_it_went\" IS NULL AND \"what_you_used\" IS NULL AND \"next_step\" IS NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "children",
+      "name": "children_age_years_check",
+      "value": "\"age_years\" IN (3, 4, 5)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_body_object_check",
+      "value": "jsonb_typeof(\"body\") = 'object'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_age_range_check",
+      "value": "\"age_min_months\" > 0 AND \"age_max_months\" >= \"age_min_months\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_version_check",
+      "value": "\"version\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_video_duration_check",
+      "value": "\"video_duration_seconds\" IS NULL OR (\"video_duration_seconds\" >= 120 AND \"video_duration_seconds\" <= 240)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "content_entries",
+      "name": "content_entries_status_released_check",
+      "value": "\"status\" <> 'released' OR (\"lint_passed\" AND nullif(btrim(\"reviewed_by\"), '') IS NOT NULL AND \"reviewed_at\" IS NOT NULL AND \"released_at\" IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_intake_snapshot_check",
+      "value": "\"age_at_situation\" IS NULL OR (\"trigger_context\" IS NOT NULL AND \"behavior_type\" IS NOT NULL AND cardinality(\"parent_reactions\") > 0 AND cardinality(\"safety_signals\") > 0)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_behavior_context_check",
+      "value": "\"behavior_type\" IS NULL OR (\"trigger_context\" = 'play' AND \"behavior_type\" IN ('refuse_share', 'hit', 'throw_toys', 'scream')) OR (\"trigger_context\" = 'food' AND \"behavior_type\" IN ('refuse_food', 'cry_at_table', 'throw_or_play_with_food')) OR (\"trigger_context\" = 'sleep' AND \"behavior_type\" IN ('stall_bedtime', 'cry_bedtime', 'leave_bed')) OR (\"trigger_context\" = 'transition' AND \"behavior_type\" IN ('refuse_to_stop', 'scream_on_leaving', 'refuse_instruction'))",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_intake_arrays_nonempty_check",
+      "value": "cardinality(\"parent_reactions\") > 0 AND cardinality(\"safety_signals\") > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_parent_reactions_exclusive_check",
+      "value": "'nothing_yet' <> ALL(\"parent_reactions\") OR cardinality(\"parent_reactions\") = 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_safety_signals_exclusive_check",
+      "value": "'none' <> ALL(\"safety_signals\") OR cardinality(\"safety_signals\") = 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_safety_redirect_consistency_check",
+      "value": "\"safety_outcome\" IS DISTINCT FROM 'redirected' OR \"state\" = 'redirected'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_redirect_requires_safety_result_check",
+      "value": "\"state\" <> 'redirected' OR \"safety_outcome\" = 'redirected'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_age_band_check",
+      "value": "\"age_at_situation\" IS NULL OR \"age_at_situation\" IN (3, 4, 5)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_template_version_check",
+      "value": "\"template_version\" IS NULL OR \"template_version\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_safety_result_check",
+      "value": "\"safety_outcome\" IS NULL OR \"state\" <> 'safety_screening'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_watch_requires_story_check",
+      "value": "\"watched_at\" IS NULL OR \"state\" IN ('story_watched', 'checkin_due', 'closed')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_check_in_due_requires_deadline_check",
+      "value": "\"state\" <> 'checkin_due' OR \"check_in_due_at\" IS NOT NULL",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_guidance_snapshot_null_check",
+      "value": "(\"state\" NOT IN ('redirected', 'fallback_no_template') AND \"safety_outcome\" IS DISTINCT FROM 'redirected') OR \"guidance_snapshot\" IS NULL",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "name": "conversations_guidance_source_check",
+      "value": "\"guidance_snapshot\" IS NULL OR (\"template_key\" IS NOT NULL AND \"template_version\" IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "intake_drafts",
+      "name": "intake_drafts_payload_no_note_check",
+      "value": "jsonb_typeof(\"payload\") = 'object' AND NOT (\"payload\" ? 'optionalNote')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "parent_gate_state",
+      "name": "parent_gate_state_failed_attempts_check",
+      "value": "\"failed_attempts\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "story_assets_duration_seconds_check",
+      "value": "\"duration_seconds\" IS NULL OR (\"duration_seconds\" >= 120 AND \"duration_seconds\" <= 240)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "story_assets",
+      "name": "story_assets_attempts_check",
+      "value": "\"attempts\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "support_resources_verified_by_check",
+      "value": "length(btrim(\"verified_by\")) > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "support_resources_label_check",
+      "value": "length(btrim(\"label_ar\")) > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "support_resources",
+      "name": "support_resources_value_check",
+      "value": "length(btrim(\"value\")) > 0",
+      "entityType": "checks"
+    }
+  ]
+}

@@ -1,10 +1,25 @@
 import { createMiddleware } from "hono/factory";
 import { verifyToken } from "@clerk/backend";
-import { Context } from "hono";
+import type { Context } from "hono";
 import { UnauthenticatedError } from "../errors";
 
+type AuthVariables = {
+  userId: string;
+  sessionId: string;
+  orgId: string | null;
+};
+type AuthEnvironment = { Variables: AuthVariables };
+
+declare module "hono" {
+  interface ContextVariableMap {
+    userId: string;
+    sessionId: string;
+    orgId: string | null;
+  }
+}
+
 export function clerkMiddleware() {
-  return createMiddleware(async (c, next) => {
+  return createMiddleware<AuthEnvironment, string>(async (c, next) => {
     const authHeader = c.req.header("Authorization");
 
     if (!authHeader?.startsWith("Bearer ")) {
@@ -31,13 +46,7 @@ export function clerkMiddleware() {
   });
 }
 
-export function getAuth(
-  c: Context<
-    { Variables: { userId: string; sessionId: string; orgId: string | null } },
-    string,
-    object
-  >,
-) {
+export function getAuth(c: Context) {
   return {
     userId: c.get("userId"),
     sessionId: c.get("sessionId"),

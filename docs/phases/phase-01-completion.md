@@ -41,7 +41,7 @@ Record the stack decision and scaffold a runnable pnpm monorepo (mobile + API + 
 ## Explicitly still open (honest gaps)
 
 - Mobile launch on a real device/EAS dev build; live Clerk sign-in end-to-end.
-- DB migrations output under `apps/api/drizzle` (schema exists, migrations deferred to data-model feature).
+- Phase-3 data-model baseline is now tracked under `apps/api/migrations`; PostgreSQL integration and live Neon reconciliation remain open (see [ADR 0002](../specs/0002-data-model.md)).
 - CI + pre-commit hooks (scope feature #2); contracts drift check.
 - RTL logical-class spike criteria and fallback decision date (feature #4).
 - OP-01..OP-14 request/response contract list (phase 5 / per-slice).

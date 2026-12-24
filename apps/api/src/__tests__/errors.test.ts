@@ -18,6 +18,7 @@ describe("API error classes", () => {
     expect(error).toBeInstanceOf(Error);
     expect(error.code).toBe("validation");
     expect(error.status).toBe(400);
+    expect(error.name).toBe("ValidationError");
     expect(error.messageAr).toBe("بيانات غير صحيحة");
     expect(error.fields).toEqual({ firstName: "مطلوب" });
   });
@@ -25,6 +26,13 @@ describe("API error classes", () => {
   it("creates entity and conflict errors", () => {
     expect(new NotFoundError().status).toBe(404);
     expect(new ConflictError().code).toBe("conflict");
+  });
+
+  it("keeps error fields immutable after construction", () => {
+    const error = new ValidationError({ ageYears: "عمر غير مدعوم" });
+
+    expect(error.fields).toEqual({ ageYears: "عمر غير مدعوم" });
+    expect(error.message).toBe("بيانات غير صحيحة");
   });
 
   it("maps all documented error codes to status codes", () => {

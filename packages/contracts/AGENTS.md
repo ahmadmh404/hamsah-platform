@@ -6,12 +6,13 @@ Shared Zod schemas and TypeScript types for mobile/API contracts. Ensures type-s
 
 ## Key files
 
-| File             | Owns                                          |
-| ---------------- | --------------------------------------------- |
-| src/index.ts     | All Zod schemas and inferred TypeScript types |
-| package.json     | Package config with zod dependency            |
-| tsconfig.json    | TypeScript config with strict mode            |
-| vitest.config.ts | Vitest configuration                          |
+| File             | Owns                                            |
+| ---------------- | ----------------------------------------------- |
+| src/index.ts     | Small public barrel exporting feature contracts |
+| src/<feature>/*  | Focused wire schemas and inferred DTO types     |
+| package.json     | Package config with zod dependency              |
+| tsconfig.json    | TypeScript config with strict mode              |
+| vitest.config.ts | Vitest configuration                            |
 
 ## Commands
 
@@ -25,6 +26,11 @@ pnpm --filter @hamsa/contracts test
 
 ## Conventions
 
+- Organize contracts feature/capability-first under `src/<feature>/` (for example, `src/children/` and `src/home/`). Keep unrelated capabilities out of the same module; do not create a monolithic schemas/DTO file or accumulate definitions in `src/index.ts`.
+- Keep each schema module focused on one cohesive wire boundary. Define strict request/response schemas, validate identifiers and relevant business constraints at the boundary, and declare inferred/exported DTO types next to their schemas with `z.infer<typeof Schema>`. Export wire contracts only; do not expose persistence/domain-only models unless they are genuinely part of the shared API contract.
+- Split a capability into cohesive modules when it improves clarity (for example, requests, responses, or shared feature primitives), but avoid arbitrary fragmentation. Put cross-cutting contracts—errors, pagination, health, and auth—in their own focused modules.
+- Colocate contract boundary tests with their schema modules. Cover valid and invalid payloads, rejection/handling of unknown keys according to the contract, and identifier/constraint cases as relevant.
+- Keep `src/index.ts` a small re-export-only public barrel. Consumers may import from a capability entrypoint or the barrel. Mobile and API must consume the shared schemas/types and never redefine the same wire contract.
 - All shared types defined as Zod schemas with `z.infer<>` for TypeScript types
 - Schemas cover: Parent, Child, Situation, GuidanceSnapshot, GateChallenge, CheckIn, ContentEntry
 - Standard error response: `ErrorResponseSchema`

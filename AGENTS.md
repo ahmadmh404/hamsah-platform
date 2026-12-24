@@ -64,7 +64,11 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 - All cross boundary communication uses DTOs or plain objects. No domain entities leak into the presentation layer
 - Tests: domain and application layers are unit tested with no mocks of infrastructure. Infrastructure is integration tested against real systems
 - TypeScript strict mode: no `any`, exhaustive types, strict null checks
-- Module structure: folder-by-feature (colocate by feature/domain)
+- Module structure: folder-by-feature (colocate by feature/domain); keep feature implementation within its owning feature rather than a catch-all shared folder.
+- Mobile features MUST be organized feature-first under `apps/mobile/features/<feature>/`, with code owned by its feature rather than a catch-all folder. Create only directories actually needed, never empty/speculative ones: `api/` for remote calls, `types/` for feature-owned types, `lib/` for pure logic and view-model derivation, `data/` for feature-owned static data/copy, `components/` for UI, and `screens/` for screen composition. Use `hooks/` when async/stateful orchestration is needed; keep `lib/` pure. `components/` follows the inspiration hierarchy `atoms/`, `molecules/`, `organisms/` (primitives → compositions → cohesive sections). Omit unused directories. Keep reusable app-wide primitives in the design system. Expo Router files are thin adapters connecting routes to feature screens and contain no feature UI or behavior.
+- `apps/mobile/.inspiration` is the required behavioral, structural, and UI-layering reference—not optional visual inspiration. Before implementing or changing mobile behavior/UI, inspect the matching inspiration screen, hook, view-model/utilities, types/data, and atom/molecule/organism layers. Follow the same separation: screens compose the view and connect hooks; hooks own async/stateful orchestration; pure `lib/` modules derive independently testable view models; organisms compose molecules, and molecules compose atoms. Components receive data and callbacks through explicit props and focus on rendering. Keep API access, state transitions, derivation, copy/formatting, and rendering in the correct modules rather than jamming UI and logic together. Every component has one cohesive responsibility and MUST stay below 300 lines; split it before approaching that limit.
+- Stay inside the approved feature/spec scope. Do not add adjacent flows, screens, forms, or CRUD behavior because they seem related. Deliver the smallest complete slice; ask for clarification only when the approved scope itself is ambiguous.
+- Shared contracts MUST be organized feature/capability-first under `packages/contracts/src/<feature>/`; never accumulate unrelated schemas or DTOs in a monolithic file or public barrel. Keep each strict request/response wire schema focused on a cohesive boundary, with inferred/exported DTO types beside the schemas; validate identifiers and relevant constraints. Split growing capabilities into cohesive modules, not arbitrary fragments. Put cross-cutting contracts (errors, pagination, health, auth) in focused modules. Colocate boundary tests with the corresponding contract modules and cover valid/invalid payloads, unknown keys, and identifier constraints as relevant. `src/index.ts` is a small re-export-only public barrel; callers import from a capability entrypoint or that barrel and never redefine shared contracts.
 - Consistent error handling pattern across all layers
 - Conventional commit messages (feat:, fix:, chore:, etc.)
 - Accessibility baseline on UI (WCAG AA)
@@ -125,5 +129,33 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 - [apps/mobile/AGENTS.md](apps/mobile/AGENTS.md): Expo React Native mobile app with Expo Router, NativeWind, Clerk auth
 - [apps/api/AGENTS.md](apps/api/AGENTS.md): Hono API service with Drizzle ORM, Neon Postgres, Clerk session verification
 - [packages/contracts/AGENTS.md](packages/contracts/AGENTS.md): Shared Zod schemas and TypeScript types for mobile/API contracts
+
+## Code Robustness & Maintainability
+
+Treat all code as asynchronous communication with future developers. Optimize for clarity of intent, strict boundaries, and resilience against accidental misuse.
+
+### 1. Communicate Intent Clearly
+
+• Self-Documenting Constructs: Choose data structures, types, and control flows that express why the code exists, not just what it does.
+• Principle of Least Surprise: Follow standard language idioms and predictable naming. Avoid clever one-liners, hidden side effects, or unexpected mutations.
+• Comments Explain "Why": Do not write comments that narrate the syntax. Reserve comments for business context, trade-offs, non-obvious edge cases, and architectural constraints.
+
+### 2. Constrain Types & Make Illegal States Unrepresentable
+
+• Tighten Data Boundaries: Never use loose primitives (like raw strings, generic dictionaries, or untyped objects) when a domain-specific type, enum, union, or structured object can enforce valid values.
+• Explicit Nullability: Treat optional or nullable values as explicit edge cases. Narrow types early at system boundaries so core business logic operates on guaranteed, valid data.
+• Immutability by Default: Prefer immutable data structures and read-only properties unless mutation is strictly required by the domain.
+
+### 3. Protect Invariants & Encapsulate State
+
+• Validate at Construction: Enforce domain invariants when an object or entity is created so it cannot exist in a half-initialized or invalid state.
+• Minimize Public Surface Area: Expose only the minimal interface required by callers. Hide internal representations so future maintainers can refactor internals without breaking consumers.
+• Single Responsibility: Keep functions, modules, and classes focused on one cohesive concept. Split logic when a unit requires complex conditional branching to handle unrelated behaviors.
+
+### 4. Design for Safe Evolution
+
+• Loose Coupling: Depend on narrow interfaces or abstractions rather than concrete implementations across module boundaries.
+• Fail Fast & Loudly: Surface invalid states, broken assumptions, and boundary errors immediately with descriptive, actionable error types rather than silently falling back or returning ambiguous defaults.
+• Tests as Living Documentation: Write deterministic tests that verify observable behavior and edge-case invariants rather than brittle internal implementation details.
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

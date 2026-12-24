@@ -6,9 +6,13 @@
     "orientation": "portrait",
     "icon": "./assets/logo.jpg",
     "userInterfaceStyle": "automatic",
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "web": {
+      "lang": "ar",
+      "dir": "rtl",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.hamsah.app",
@@ -17,9 +21,7 @@
           "NSAllowsArbitraryLoads": false
         },
         "ExpoLocalization_forcesRTL": true,
-        "CFBundleLocalizations": [
-          "ar"
-        ]
+        "CFBundleLocalizations": ["ar"]
       }
     },
     "android": {
@@ -28,18 +30,14 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.hamsah.app",
-      "permissions": [
-        "NOTIFICATIONS"
-      ]
+      "permissions": ["NOTIFICATIONS"]
     },
     "plugins": [
       "expo-router",
       [
         "expo-localization",
         {
-          "supportedLocales": [
-            "ar"
-          ],
+          "supportedLocales": ["ar"],
           "forcesRTL": true
         }
       ],

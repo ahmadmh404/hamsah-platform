@@ -1,16 +1,100 @@
-import { Slot } from "expo-router";
-import { Providers } from "@/lib/providers";
-import { useColorScheme } from "react-native";
+import {
+  BalooBhaijaan2_500Medium,
+  BalooBhaijaan2_700Bold,
+} from "@expo-google-fonts/baloo-bhaijaan-2";
+import {
+  IBMPlexSansArabic_400Regular,
+  IBMPlexSansArabic_500Medium,
+  IBMPlexSansArabic_600SemiBold,
+} from "@expo-google-fonts/ibm-plex-sans-arabic";
+import { useFonts } from "expo-font";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
+import {
+  I18nManager,
+  Platform,
+  StyleSheet,
+  View,
+  useColorScheme,
+} from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+import { HamsahThemeProvider, useHamsahTheme } from "@/design/theme";
+import { Providers } from "@/lib/providers";
+import "../global.css";
+
+void SplashScreen.preventAutoHideAsync();
+
+function RoutedApp() {
+  const systemScheme = useColorScheme();
+  const { colors } = useHamsahTheme();
+  const [fontsLoaded, fontError] = useFonts({
+    IBMPlexSansArabic_400Regular,
+    IBMPlexSansArabic_500Medium,
+    IBMPlexSansArabic_600SemiBold,
+    BalooBhaijaan2_500Medium,
+    BalooBhaijaan2_700Bold,
+  });
+  const ready = fontsLoaded || Boolean(fontError);
+
+  useEffect(() => {
+    if (ready) {
+      void SplashScreen.hideAsync();
+    }
+  }, [ready]);
+
+  if (!ready) return null;
 
   return (
     <SafeAreaProvider>
-      <Providers colorScheme={colorScheme ?? null}>
-        <Slot />
+      <Providers colorScheme={systemScheme ?? null}>
+        <View style={styles.rtlRoot}>
+          <Stack
+            screenOptions={{
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          >
+            <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+            <Stack.Screen name="(parent)" options={{ headerShown: false }} />
+            <Stack.Screen name="(kid)" options={{ headerShown: false }} />
+            {__DEV__ ? (
+              <Stack.Screen name="(preview)" options={{ headerShown: false }} />
+            ) : null}
+          </Stack>
+        </View>
       </Providers>
     </SafeAreaProvider>
   );
 }
+
+export default function RootLayout() {
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      const { document: webDocument } = globalThis as typeof globalThis & {
+        document: {
+          documentElement: { dir: string; lang: string };
+          body: { dir: string };
+        };
+      };
+      webDocument.documentElement.dir = "rtl";
+      webDocument.documentElement.lang = "ar";
+      webDocument.body.dir = "rtl";
+    }
+    if (Platform.OS !== "web" && !I18nManager.isRTL) {
+      I18nManager.allowRTL(true);
+      I18nManager.forceRTL(true);
+    }
+  }, []);
+
+  return (
+    <HamsahThemeProvider>
+      <RoutedApp />
+    </HamsahThemeProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  rtlRoot: { flex: 1 },
+});

@@ -75,7 +75,7 @@ export type ConversationState = (typeof CONVERSATION_STATES)[number];
 export type StoryStatus = "queued" | "rendering" | "ready" | "failed";
 export type SafetyOutcome = "passed" | "redirected";
 export type ThemePreference = "light" | "dark" | "system";
-export type ReminderChannel = "push" | "email" | "none";
+export type ReminderChannel = "local" | "none";
 
 /* ───────────── Shared value types ───────────── */
 

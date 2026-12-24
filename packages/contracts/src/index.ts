@@ -1,9 +1,9 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 export const ParentSchema = z.object({
   id: z.string().uuid(),
   clerkUserId: z.string(),
-  email: z.string().email(),
+  email: z.string().email().nullable(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });
@@ -103,13 +103,28 @@ export const ContentEntrySchema = z.object({
 
 export type ContentEntry = z.infer<typeof ContentEntrySchema>;
 
+export const ErrorCodeSchema = z.enum([
+  "unauthenticated",
+  "not_found",
+  "validation",
+  "age_out_of_scope",
+  "gate_required",
+  "gate_cooldown",
+  "conflict",
+  "rate_limited",
+  "internal",
+]);
+export type ErrorCode = z.infer<typeof ErrorCodeSchema>;
+
 export const ErrorResponseSchema = z
   .object({
-    error: z.object({
-      code: z.string(),
-      message_ar: z.string(),
-      fields: z.record(z.string(), z.string()).optional(),
-    }),
+    error: z
+      .object({
+        code: ErrorCodeSchema,
+        message_ar: z.string(),
+        fields: z.record(z.string(), z.string()).optional(),
+      })
+      .strict(),
   })
   .strict();
 
@@ -151,6 +166,12 @@ export function PaginatedResponseSchema<T extends z.ZodTypeAny>(itemSchema: T) {
     offset: z.number().int().nonnegative(),
   });
 }
+
+export {
+  HomeQuerySchema,
+  HomeResponseSchema,
+  type HomeResponse,
+} from "./home/schemas";
 
 export type PaginatedResponse<T> = z.infer<
   ReturnType<typeof PaginatedResponseSchema<z.ZodTypeAny>>

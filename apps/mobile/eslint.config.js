@@ -6,11 +6,11 @@ import prettierConfig from "eslint-config-prettier";
 
 export default [
   {
-    ignores: ["dist", ".expo", "node_modules", ".agents"],
+    ignores: ["dist", ".expo", "node_modules", ".agents", ".inspiration"],
   },
   {
     files: ["**/*.{ts,tsx}"],
-    ignores: ["dist", ".expo", "node_modules", ".agents"],
+    ignores: ["dist", ".expo", "node_modules", ".agents", ".inspiration"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
