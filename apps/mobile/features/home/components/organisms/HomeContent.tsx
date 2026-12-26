@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { spacing } from "@/design/tokens";
 import type { HomeLoadState, HomeVisibleContent } from "../../types";
 import { displayChildName, emptyBody, homeCopy } from "../../data/copy";
@@ -15,6 +15,7 @@ export interface HomeContentProps {
   readonly onSnoozeCheckIn: (conversationId: string) => void;
   readonly onRetryChildren: () => void;
   readonly onRetryHome: () => void;
+  readonly onAddChild?: () => void;
 }
 
 /** Picks the body for the current Home state. */
@@ -40,16 +41,19 @@ export function HomeContent(props: HomeContentProps) {
       <HomeStateCard
         title={homeCopy.firstRunTitle}
         body={homeCopy.firstRunBody}
+        action={props.onAddChild ? homeCopy.addFirstChild : undefined}
+        onAction={props.onAddChild}
         testID="home-first-run"
       />
     );
 
   return (
-    <>
+    <View style={styles.container}>
       <ChildSwitcher
         children={state.children}
         selectedChildId={state.selectedChild.childId}
         onSelectChild={props.onSelectChild}
+        onAddChild={props.onAddChild}
       />
       {state.type === "loading_home" ? (
         <HomeSkeleton />
@@ -69,7 +73,7 @@ export function HomeContent(props: HomeContentProps) {
           onSnoozeCheckIn={props.onSnoozeCheckIn}
         />
       )}
-    </>
+    </View>
   );
 }
 
@@ -84,6 +88,7 @@ function ReadyHome({
 }) {
   return (
     <ScrollView
+      style={styles.scroll}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
@@ -109,5 +114,7 @@ function ReadyHome({
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, minHeight: 0, gap: spacing.sm },
+  scroll: { flex: 1 },
   content: { gap: spacing.md, paddingBottom: spacing.xl },
 });

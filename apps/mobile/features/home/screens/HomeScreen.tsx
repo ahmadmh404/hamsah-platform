@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/expo";
+import { useRouter } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { HomeApiError, fetchChildren, fetchHome } from "../api";
 import { useHomeScreen, useHomeSelection } from "../hooks/use-home-screen";
@@ -8,6 +9,7 @@ import { HomeScreenView } from "../components/organisms/HomeScreenView";
 
 export default function HomeScreen() {
   const { isSignedIn, isLoaded, getToken, userId } = useAuth();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const selection = useHomeSelection();
 
@@ -57,6 +59,8 @@ export default function HomeScreen() {
     reset();
     queryClient.removeQueries({ queryKey: ["children"] });
     queryClient.removeQueries({ queryKey: ["home"] });
+    queryClient.removeQueries({ queryKey: ["settings"] });
+    queryClient.removeQueries({ queryKey: ["gate"] });
   }, [signedIn, sessionKey, queryClient, reset]);
 
   useEffect(() => {
@@ -73,6 +77,8 @@ export default function HomeScreen() {
       onSnoozeCheckIn={snoozeCheckIn}
       onRetryChildren={() => void childrenQuery.refetch()}
       onRetryHome={() => void homeQuery.refetch()}
+      onAddChild={() => router.push("/(parent)/child-editor")}
+      onOpenSettings={() => router.push("/(parent)/settings")}
     />
   );
 }

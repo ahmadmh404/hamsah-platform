@@ -147,11 +147,11 @@ Manual acceptance:
 
 ## References
 
-- [Scope — feature 5](../scope/scope.md#5-walking-skeleton--skeleton--in-progress)
-- [Walking skeleton behavior plan](../backend/phases/01-walking-skeleton.md)
+- [Scope — feature 5](../../scope/scope.md#5-walking-skeleton--skeleton--in-progress)
+- [Walking skeleton behavior plan](../../backend/phases/01-walking-skeleton.md)
 - [Stack and architecture](0001-stack-architecture.md)
 - [Data model](0002-data-model.md)
 - [Design system and UI foundation](0003-design-system-ui-foundation.md)
-- [API and data contracts](../backend/06-api-data-contracts.md)
-- [Backend architecture draft](../backend/04-backend-architecture.md)
-- [Technical decisions](../backend/07-technical-decisions.md)
+- [API and data contracts](../../backend/06-api-data-contracts.md)
+- [Backend architecture draft](../../backend/04-backend-architecture.md)
+- [Technical decisions](../../backend/07-technical-decisions.md)

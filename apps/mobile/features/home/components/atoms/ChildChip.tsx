@@ -3,11 +3,7 @@ import type { ChildSummary } from "@hamsa/contracts";
 import { Text } from "@/components/ui";
 import { useHamsahTheme } from "@/design/theme";
 import { radii, shape, spacing } from "@/design/tokens";
-import {
-  childChipA11y,
-  childChipLabel,
-  displayChildName,
-} from "../../data/copy";
+import { childChipA11y, displayChildName } from "../../data/copy";
 
 export function ChildChip({
   child,
@@ -36,8 +32,18 @@ export function ChildChip({
         },
       ]}
     >
-      <Text variant="button" numberOfLines={1}>
-        {childChipLabel(name, child.ageYears)}
+      <Text
+        variant="button"
+        numberOfLines={1}
+        writingDirection="rtl"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        {name}
+        <Text variant="button" color={colors.mutedForeground}>
+          {" · "}
+        </Text>
+        {child.ageYears}
       </Text>
     </Pressable>
   );
@@ -45,12 +51,12 @@ export function ChildChip({
 
 const styles = StyleSheet.create({
   chip: {
-    minHeight: shape.touchTarget,
+    height: shape.touchTarget,
     maxWidth: 220,
     borderWidth: 1,
     borderRadius: radii.pill,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
     justifyContent: "center",
+    alignSelf: "center",
   },
 });

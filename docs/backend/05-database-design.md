@@ -1,12 +1,12 @@
 # 05 — Database design
 
-Version 0.2 · Status: Superseded by [ADR 0002](../specs/0002-data-model.md) for the v1 implementation · Engine: Postgres · Access: Drizzle · Sources: 03, 04, 0002
+Version 0.2 · Status: Superseded by [ADR 0002](../specs/foundation/0002-data-model.md) for the v1 implementation · Engine: Postgres · Access: Drizzle · Sources: 03, 04, 0002
 
 Conventions: `id uuid pk default gen_random_uuid()`, `created_at timestamptz default now()`, enums as Postgres enums or text with check constraints, all FKs `on delete cascade` down from parents.
 
 ## Tables
 
-> Historical draft: consult [ADR 0002](../specs/0002-data-model.md) for implemented v1 persistence decisions where this draft differs.
+> Historical draft: consult [ADR 0002](../specs/foundation/0002-data-model.md) for implemented v1 persistence decisions where this draft differs.
 
 **parents** — `id`, `clerk_user_id text unique not null`, `theme text check in (light,dark,system) default system`, `reminder_enabled bool default true`, `reminder_channel text check in (push,email,none) default email`, `quiet_start time default '21:00'`, `quiet_end time default '08:00'`, `email text null`, `last_export_at timestamptz null`.
 

@@ -112,6 +112,15 @@ describe("HomeScreen", () => {
     expect(mockHome).not.toHaveBeenCalled();
   });
 
+  it("shows add child and settings entry points when children exist", async () => {
+    mockChildren.mockResolvedValue(childrenResponse);
+    mockHome.mockResolvedValue(returningHome);
+
+    mount(makeQueryClient());
+    expect(await screen.findByTestId("add-child-chip")).toBeTruthy();
+    expect(screen.getByTestId("settings-button")).toBeTruthy();
+  });
+
   it("clears cached Home and child data when the user signs out", async () => {
     mockChildren.mockResolvedValue(childrenResponse);
     mockHome.mockResolvedValue(returningHome);

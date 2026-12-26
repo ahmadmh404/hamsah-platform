@@ -144,11 +144,14 @@ export function createDeleteAuthorization(database: ChildrenDatabase) {
       if (!payload || !signature) return false;
       const secret = process.env.GATE_TOKEN_SECRET;
       if (!secret) return false;
+
       const expected = createHmac("sha256", secret)
         .update(payload)
         .digest("base64url");
+
       const actualBuffer = Buffer.from(signature);
       const expectedBuffer = Buffer.from(expected);
+
       if (
         actualBuffer.length !== expectedBuffer.length ||
         !timingSafeEqual(actualBuffer, expectedBuffer)
@@ -164,6 +167,7 @@ export function createDeleteAuthorization(database: ChildrenDatabase) {
       } catch {
         return false;
       }
+
       const { jti, parentId: tokenParentId, exp } = claims;
       if (
         typeof jti !== "string" ||

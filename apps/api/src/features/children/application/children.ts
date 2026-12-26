@@ -82,7 +82,10 @@ export function createChildrenService(
       // foreign or missing child cannot burn a valid parent's authorization.
       const existing = await repository.get(parent, childId);
       if (!existing) return false;
-      if (!(await deleteAuthorization.consume(parent, token))) {
+
+      const isAuthorized = await deleteAuthorization.consume(parent, token);
+      console.log("Is user authorized deleting child: ", isAuthorized);
+      if (!isAuthorized) {
         throw new DeleteAuthorizationRequiredError();
       }
       return repository.delete(parent, childId);
