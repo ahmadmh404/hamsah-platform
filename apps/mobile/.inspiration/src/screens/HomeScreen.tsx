@@ -42,7 +42,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   return (
     <SafeAreaView
       style={[styles.safe, { backgroundColor: palette.background }]}
-      testID="home-screen">
+      testID="home-screen"
+    >
       <View style={styles.column}>
         <HomeHeader onOpenHelp={onOpenHelp} onOpenSettings={onOpenSettings} />
         {model.showChildSwitcher ? (
@@ -60,7 +61,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled">
+          keyboardShouldPersistTaps="handled"
+        >
           <HomeContent
             model={model}
             onOpenSituation={onOpenSituation}

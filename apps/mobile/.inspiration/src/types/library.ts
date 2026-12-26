@@ -1,4 +1,10 @@
-import type { BehaviorType, ChildSummary, ConversationState, ISODateString, TriggerContext } from './domain';
+import type {
+  BehaviorType,
+  ChildSummary,
+  ConversationState,
+  ISODateString,
+  TriggerContext,
+} from "./domain";
 
 export interface SituationRowData {
   readonly conversationId: string;
@@ -18,10 +24,17 @@ export interface LibraryPage {
 export type LibraryLoader = (cursor: string | null) => Promise<LibraryPage>;
 
 /** The manifest's five Library states. */
-export type LibraryViewState = 'default' | 'loading' | 'empty' | 'error' | 'loading_more';
+export type LibraryViewState =
+  "default" | "loading" | "empty" | "error" | "loading_more";
 
 export type LibraryScenarioKey =
-  | 'default' | 'loading' | 'empty' | 'error' | 'loading_more' | 'load_more_error' | 'long_name_exact_page';
+  | "default"
+  | "loading"
+  | "empty"
+  | "error"
+  | "loading_more"
+  | "load_more_error"
+  | "long_name_exact_page";
 
 export interface LibraryScenario {
   readonly child: ChildSummary;

@@ -1,6 +1,11 @@
 import type {
-  BehaviorType, ChildSummary, ConversationState, ISODateString, StoryStatus, TriggerContext,
-} from './domain';
+  BehaviorType,
+  ChildSummary,
+  ConversationState,
+  ISODateString,
+  StoryStatus,
+  TriggerContext,
+} from "./domain";
 
 export interface ActiveSituation {
   readonly conversationId: string;
@@ -48,8 +53,19 @@ export type HomeLoader = () => Promise<HomeSnapshot>;
 
 /** The manifest's six Home states. */
 export type HomeViewState =
-  | 'default' | 'loading' | 'first_run' | 'no_active_situation' | 'checkin_due' | 'error';
+  | "default"
+  | "loading"
+  | "first_run"
+  | "no_active_situation"
+  | "checkin_due"
+  | "error";
 
 export type HomeScenarioKey =
-  | 'default' | 'loading' | 'first_run' | 'no_active_situation'
-  | 'checkin_due' | 'error' | 'error_total' | 'long_names_max_children';
+  | "default"
+  | "loading"
+  | "first_run"
+  | "no_active_situation"
+  | "checkin_due"
+  | "error"
+  | "error_total"
+  | "long_names_max_children";

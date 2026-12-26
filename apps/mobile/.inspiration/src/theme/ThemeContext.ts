@@ -1,5 +1,5 @@
-import { createContext } from 'react';
-import { palettes, type Palette, type ThemeMode } from './theme';
+import { createContext } from "react";
+import { palettes, type Palette, type ThemeMode } from "./theme";
 
 export interface ThemeContextValue {
   readonly mode: ThemeMode;
@@ -7,6 +7,6 @@ export interface ThemeContextValue {
 }
 
 export const ThemeContext = createContext<ThemeContextValue>({
-  mode: 'light',
+  mode: "light",
   palette: palettes.light,
 });

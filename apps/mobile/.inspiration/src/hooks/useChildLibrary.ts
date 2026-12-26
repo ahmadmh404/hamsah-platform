@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { LibraryLoader, SituationRowData } from '../types/library';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { LibraryLoader, SituationRowData } from "../types/library";
 import {
-  buildLibraryViewModel, mergeRows, type LibraryLoadPhase, type LibraryViewModel, type LoadMoreStatus,
-} from '../utils/libraryViewModel';
+  buildLibraryViewModel,
+  mergeRows,
+  type LibraryLoadPhase,
+  type LibraryViewModel,
+  type LoadMoreStatus,
+} from "../utils/libraryViewModel";
 
 export interface UseChildLibraryResult {
   readonly model: LibraryViewModel;
@@ -11,11 +15,13 @@ export interface UseChildLibraryResult {
 }
 
 /** Cursor paging for one child's shelf. Responses from an older request are ignored. */
-export const useChildLibrary = (loader: LibraryLoader): UseChildLibraryResult => {
-  const [phase, setPhase] = useState<LibraryLoadPhase>('loading');
+export const useChildLibrary = (
+  loader: LibraryLoader,
+): UseChildLibraryResult => {
+  const [phase, setPhase] = useState<LibraryLoadPhase>("loading");
   const [rows, setRows] = useState<readonly SituationRowData[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [moreStatus, setMoreStatus] = useState<LoadMoreStatus>('idle');
+  const [moreStatus, setMoreStatus] = useState<LoadMoreStatus>("idle");
   const [attempt, setAttempt] = useState(0);
   const requestId = useRef(0);
   const cursorRef = useRef<string | null>(null);
@@ -24,20 +30,20 @@ export const useChildLibrary = (loader: LibraryLoader): UseChildLibraryResult =>
   useEffect(() => {
     const id = ++requestId.current;
     moreInFlight.current = false;
-    setPhase('loading');
+    setPhase("loading");
     setRows([]);
-    setMoreStatus('idle');
+    setMoreStatus("idle");
     loader(null).then(
       (page) => {
         if (id !== requestId.current) return;
         cursorRef.current = page.nextCursor;
         setRows(page.rows);
         setNextCursor(page.nextCursor);
-        setPhase('ready');
+        setPhase("ready");
       },
       () => {
         if (id !== requestId.current) return;
-        setPhase('failed');
+        setPhase("failed");
       },
     );
     return () => {
@@ -49,7 +55,7 @@ export const useChildLibrary = (loader: LibraryLoader): UseChildLibraryResult =>
     if (moreInFlight.current || cursorRef.current === null) return;
     moreInFlight.current = true;
     const id = requestId.current;
-    setMoreStatus('loading');
+    setMoreStatus("loading");
     loader(cursorRef.current).then(
       (page) => {
         moreInFlight.current = false;
@@ -57,12 +63,12 @@ export const useChildLibrary = (loader: LibraryLoader): UseChildLibraryResult =>
         cursorRef.current = page.nextCursor;
         setRows((prev) => mergeRows(prev, page.rows));
         setNextCursor(page.nextCursor);
-        setMoreStatus('idle');
+        setMoreStatus("idle");
       },
       () => {
         moreInFlight.current = false;
         if (id !== requestId.current) return;
-        setMoreStatus('failed');
+        setMoreStatus("failed");
       },
     );
   }, [loader]);

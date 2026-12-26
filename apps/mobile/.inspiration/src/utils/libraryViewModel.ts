@@ -1,7 +1,7 @@
-import type { LibraryViewState, SituationRowData } from '../types/library';
+import type { LibraryViewState, SituationRowData } from "../types/library";
 
-export type LibraryLoadPhase = 'loading' | 'ready' | 'failed';
-export type LoadMoreStatus = 'idle' | 'loading' | 'failed';
+export type LibraryLoadPhase = "loading" | "ready" | "failed";
+export type LoadMoreStatus = "idle" | "loading" | "failed";
 
 export interface LibraryViewModel {
   readonly viewState: LibraryViewState;
@@ -25,14 +25,21 @@ export const buildLibraryViewModel = (
   nextCursor: string | null,
   loadMoreStatus: LoadMoreStatus,
 ): LibraryViewModel => {
-  const base = { rows, showLoadMore: false, loadMoreStatus, canStartSituation: true } as const;
-  if (phase === 'loading') return { ...base, rows: [], loadMoreStatus: 'idle', viewState: 'loading' };
-  if (phase === 'failed') return { ...base, rows: [], loadMoreStatus: 'idle', viewState: 'error' };
-  if (rows.length === 0) return { ...base, viewState: 'empty' };
+  const base = {
+    rows,
+    showLoadMore: false,
+    loadMoreStatus,
+    canStartSituation: true,
+  } as const;
+  if (phase === "loading")
+    return { ...base, rows: [], loadMoreStatus: "idle", viewState: "loading" };
+  if (phase === "failed")
+    return { ...base, rows: [], loadMoreStatus: "idle", viewState: "error" };
+  if (rows.length === 0) return { ...base, viewState: "empty" };
   return {
     ...base,
     showLoadMore: nextCursor !== null,
-    viewState: loadMoreStatus === 'loading' ? 'loading_more' : 'default',
+    viewState: loadMoreStatus === "loading" ? "loading_more" : "default",
   };
 };
 
