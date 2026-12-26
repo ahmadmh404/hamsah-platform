@@ -2,7 +2,7 @@
 
 **Status:** Implemented; unit tests, typecheck, lint, and Expo web export verified. Android development-build RTL/keyboard/safe-area proof remains open.  
 **Platform:** Expo SDK 58 / React Native 0.88, Android-first; Arabic MSA, RTL, phone-first.  
-**Supersedes:** The web-only implementation choices in [`docs/ui/design-system.md`](../ui/design-system.md) where they conflict with this spec. Product copy, color intent, accessibility rules, and anti-patterns remain source material when applicable.
+**Supersedes:** The web-only implementation choices in [`docs/ui/design-system.md`](../../ui/design-system.md) where they conflict with this spec. Product copy, color intent, accessibility rules, and anti-patterns remain source material when applicable.
 
 ## Context and goals
 
@@ -119,6 +119,7 @@ Feature-specific sign-in redesign beyond applying shared primitives, full home/i
 - [x] Added Arabic MSA sample text and mixed Latin/numerals to the internal design-system preview and replaced the English/scaffold Home screen copy/styles with Arabic MSA and shared primitives. A development-only `/(preview)/home` route reuses the authenticated Home content without requiring a Clerk browser session; the actual Home route stays auth-gated and retains placeholder data until API integration.
 - [x] Browser QA visibly verified `/(preview)/design-system` and `/(preview)/home` in the Expo web bundle. Root web document explicitly sets `lang="ar"` and `dir="rtl"`; `Text` maps logical `start`/`end` alignment to right/left because browser/RNW rendering initially placed Arabic Home copy on the physical left. The browser preview confirms right-aligned Arabic text and RTL document direction, HTTP 200 and no console/failed-request errors; screenshot: `apps/mobile/home-arabic-qa.png`. Unit coverage asserts Arabic text/font, RTL writing direction and right alignment. The user-provided app screenshot independently confirms the rendered Home text appears RTL/right-aligned. Screenshot evidence does not verify soft-keyboard handling, Android safe-area geometry or TalkBack. User confirms Clerk sign-in lands on Home.
 - [ ] The wireless Android device the user reports is not discoverable by this host's `adb devices -l`; native UI QA remains blocked until ADB can see the device.
+- [x] Native first-render RTL hardening: the device language was English, so React Native started at LTR and `forceRTL` only applied on a later reload. `apps/mobile/lib/rtl.ts` now reasserts `allowRTL` and `forceRTL` on non-web platforms, and the root `View` pins Yoga `direction: "rtl"` so layout is correct on the first frame. Covered by `lib/__tests__/rtl.test.ts` and the root layout style assertion.
 - [x] Mobile UI tests pass (7 total, including the Arabic Home content/font/direction test); typecheck passes, and lint exits successfully with existing warnings (mostly scaffold warnings plus the theme-provider fast-refresh warning).
 - [x] Interactive buttons and option cards show visible focus; text fields expose invalid accessibility state and focus/validation styling.
 - [x] Expo web export succeeds and includes `/(preview)/design-system` and the development-only `/(preview)/home`.

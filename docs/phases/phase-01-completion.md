@@ -1,7 +1,7 @@
 # Phase 01 — Stack & Architecture: completion record
 
 **Branch**: `phases/01-stack-architecture`
-**Spec**: [0001-stack-architecture.md](../specs/0001-stack-architecture.md)
+**Spec**: [0001-stack-architecture.md](../specs/foundation/0001-stack-architecture.md)
 **Date**: 2026-12-19
 **Status**: implemented, verified from a terminal; device/EAS and live-Clerk checks still open
 
@@ -41,7 +41,7 @@ Record the stack decision and scaffold a runnable pnpm monorepo (mobile + API + 
 ## Explicitly still open (honest gaps)
 
 - Mobile launch on a real device/EAS dev build; live Clerk sign-in end-to-end.
-- Phase-3 data-model baseline is now tracked under `apps/api/migrations`; PostgreSQL integration and live Neon reconciliation remain open (see [ADR 0002](../specs/0002-data-model.md)).
+- Phase-3 data-model baseline is now tracked under `apps/api/migrations`; PostgreSQL integration and live Neon reconciliation remain open (see [ADR 0002](../specs/foundation/0002-data-model.md)).
 - CI + pre-commit hooks (scope feature #2); contracts drift check.
 - RTL logical-class spike criteria and fallback decision date (feature #4).
 - OP-01..OP-14 request/response contract list (phase 5 / per-slice).

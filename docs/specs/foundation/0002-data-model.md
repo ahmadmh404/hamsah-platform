@@ -1,6 +1,6 @@
 # 0002. Data model
 
-**Status:** Baseline generated and verified on disposable PGlite. The user reports that live Neon was reset to the v1 design and all old data was dropped. This has not been independently verified here: no fresh rotated connection/target identity was provided after the prior local credentials were quarantined. `db:push` was not used for the reset. Supersedes conflicting draft persistence choices in the [database design](../backend/05-database-design.md).
+**Status:** Baseline generated and verified on disposable PGlite. The user reports that live Neon was reset to the v1 design and all old data was dropped. This has not been independently verified here: no fresh rotated connection/target identity was provided after the prior local credentials were quarantined. `db:push` was not used for the reset. Supersedes conflicting draft persistence choices in the [database design](../../backend/05-database-design.md).
 
 ## Decision
 
