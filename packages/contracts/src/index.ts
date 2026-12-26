@@ -204,6 +204,44 @@ export {
   type RecentSituation,
   type HomeResponse,
 } from "./home/schemas";
+export {
+  ThemePreferenceSchema,
+  ReminderChannelSchema,
+  ClockTimeSchema,
+  QuietHoursSchema,
+  ReminderSettingsSchema,
+  SettingsResponseSchema,
+  UpdateSettingsRequestSchema,
+  SettingsEmptyQuerySchema,
+  type ThemePreference,
+  type ReminderChannel,
+  type ClockTime,
+  type QuietHours,
+  type ReminderSettings,
+  type SettingsResponse,
+  type UpdateSettingsRequest,
+} from "./settings/schemas";
+export {
+  GateChoiceCount,
+  ParentGateChallengeSchema,
+  GateChallengeCreateResponseSchema,
+  GateChallengeParamsSchema,
+  VerifyGateRequestSchema,
+  GatePassedSchema,
+  GateWrongSchema,
+  GateLockedSchema,
+  VerifyGateResponseSchema,
+  GateCooldownResponseSchema,
+  type ParentGateChallenge,
+  type GateChallengeCreateResponse,
+  type GateChallengeParams,
+  type VerifyGateRequest,
+  type GatePassed,
+  type GateWrong,
+  type GateLocked,
+  type VerifyGateResponse,
+  type GateCooldownResponse,
+} from "./parent-gate/schemas";
 export type PaginatedResponse<T> = z.infer<
   ReturnType<typeof PaginatedResponseSchema<z.ZodTypeAny>>
 > & { items: T[] };
