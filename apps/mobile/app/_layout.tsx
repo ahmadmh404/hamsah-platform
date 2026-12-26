@@ -20,15 +20,17 @@ import {
 } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import { HamsahThemeProvider, useHamsahTheme } from "@/design/theme";
+import { useHamsahTheme } from "@/design/theme";
+import { AppThemeProvider } from "@/lib/app-theme";
 import { Providers } from "@/lib/providers";
+import { ParentGateProvider } from "@/features/parent-gate";
+import { enforceNativeRtl } from "@/lib/rtl";
 import "../global.css";
 
 void SplashScreen.preventAutoHideAsync();
 
 function RoutedApp() {
   const systemScheme = useColorScheme();
-  const { colors } = useHamsahTheme();
   const [fontsLoaded, fontError] = useFonts({
     IBMPlexSansArabic_400Regular,
     IBMPlexSansArabic_500Medium,
@@ -48,33 +50,57 @@ function RoutedApp() {
 
   return (
     <SafeAreaProvider>
-      <Providers colorScheme={systemScheme ?? null}>
-        <View style={styles.rtlRoot}>
-          <Stack
-            screenOptions={{
-              contentStyle: { backgroundColor: colors.background },
-            }}
-          >
-            <Stack.Screen name="index" options={{ headerShown: false }} />
-            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-            <Stack.Screen name="(parent)" options={{ headerShown: false }} />
-            <Stack.Screen name="(kid)" options={{ headerShown: false }} />
-            {__DEV__ ? (
-              <>
-                <Stack.Screen
-                  name="(preview)/home"
-                  options={{ headerShown: false }}
-                />
-                <Stack.Screen
-                  name="(preview)/design-system"
-                  options={{ headerShown: false }}
-                />
-              </>
-            ) : null}
-          </Stack>
-        </View>
+      <Providers colorScheme={systemScheme ?? undefined}>
+        <AppThemeProvider>
+          <ParentGateProvider>
+            <ThemedStack />
+          </ParentGateProvider>
+        </AppThemeProvider>
       </Providers>
     </SafeAreaProvider>
+  );
+}
+
+function ThemedStack() {
+  const { colors } = useHamsahTheme();
+  return (
+    <View style={styles.rtlRoot} testID="app-rtl-root">
+      <Stack
+        screenOptions={{
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="(parent)"
+          options={{
+            headerShown: false,
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
+        <Stack.Screen name="(kid)" options={{ headerShown: false }} />
+        {__DEV__
+          ? [
+              <Stack.Screen
+                key="preview-home"
+                name="(preview)/home"
+                options={{ headerShown: false }}
+              />,
+              <Stack.Screen
+                key="preview-design-system"
+                name="(preview)/design-system"
+                options={{ headerShown: false }}
+              />,
+              <Stack.Screen
+                key="preview-overlays"
+                name="(preview)/overlays"
+                options={{ headerShown: false }}
+              />,
+            ]
+          : null}
+      </Stack>
+    </View>
   );
 }
 
@@ -91,17 +117,14 @@ export default function RootLayout() {
       webDocument.documentElement.lang = "ar";
       webDocument.body.dir = "rtl";
     }
-    if (Platform.OS !== "web" && !I18nManager.isRTL) {
-      I18nManager.allowRTL(true);
-      I18nManager.forceRTL(true);
-    }
+    // forceRTL only takes effect on the next reload.
+    enforceNativeRtl(
+      { isWeb: Platform.OS === "web", isRtl: I18nManager.isRTL },
+      I18nManager,
+    );
   }, []);
 
-  return (
-    <HamsahThemeProvider>
-      <RoutedApp />
-    </HamsahThemeProvider>
-  );
+  return <RoutedApp />;
 }
 
 const styles = StyleSheet.create({

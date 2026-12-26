@@ -1,7 +1,10 @@
+import { StyleSheet, View } from "react-native";
 import { Screen } from "@/components/ui";
+import { spacing } from "@/design/tokens";
 import type { HomeLoadState } from "../../types";
 import { HomeContent } from "./HomeContent";
 import { HomeHeader } from "./HomeHeader";
+import { BottomActionBar } from "../molecules/BottomActionBar";
 
 export interface HomeScreenViewProps {
   readonly state: HomeLoadState;
@@ -9,6 +12,8 @@ export interface HomeScreenViewProps {
   readonly onSnoozeCheckIn: (conversationId: string) => void;
   readonly onRetryChildren: () => void;
   readonly onRetryHome: () => void;
+  readonly onAddChild?: () => void;
+  readonly onOpenSettings?: () => void;
 }
 
 /** Screen frame: header plus the state-specific Home body. */
@@ -18,17 +23,37 @@ export function HomeScreenView({
   onSnoozeCheckIn,
   onRetryChildren,
   onRetryHome,
+  onAddChild,
+  onOpenSettings,
 }: HomeScreenViewProps) {
+  const showBottomBar =
+    state.type === "ready" ||
+    state.type === "loading_home" ||
+    state.type === "home_error";
+
   return (
-    <Screen testID="parent-home" scroll={false}>
-      <HomeHeader />
-      <HomeContent
-        state={state}
-        onSelectChild={onSelectChild}
-        onSnoozeCheckIn={onSnoozeCheckIn}
-        onRetryChildren={onRetryChildren}
-        onRetryHome={onRetryHome}
-      />
+    <Screen
+      testID="parent-home"
+      scroll={false}
+      contentContainerStyle={styles.screen}
+    >
+      <HomeHeader onOpenSettings={onOpenSettings} />
+      <View style={styles.body}>
+        <HomeContent
+          state={state}
+          onSelectChild={onSelectChild}
+          onSnoozeCheckIn={onSnoozeCheckIn}
+          onRetryChildren={onRetryChildren}
+          onRetryHome={onRetryHome}
+          onAddChild={onAddChild}
+        />
+      </View>
+      {showBottomBar ? <BottomActionBar /> : null}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: { gap: spacing.sm, paddingBottom: 0 },
+  body: { flex: 1, minHeight: 0, gap: spacing.sm },
+});

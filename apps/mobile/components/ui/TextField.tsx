@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   StyleSheet,
   TextInput,
@@ -15,6 +15,8 @@ export type TextFieldProps = TextInputProps & {
   helperText?: string;
   errorText?: string;
   labelId?: string;
+  /** Optional slot shown at the end of the label row, e.g. a character counter. */
+  labelAccessory?: ReactNode;
 };
 
 export function TextField({
@@ -22,6 +24,7 @@ export function TextField({
   helperText,
   errorText,
   labelId,
+  labelAccessory,
   style,
   accessibilityLabel,
   ...props
@@ -37,9 +40,14 @@ export function TextField({
 
   return (
     <View style={styles.group}>
-      <Text variant="body" nativeID={labelId}>
-        {label}
-      </Text>
+      <View style={styles.labelRow}>
+        <Text variant="body" nativeID={labelId}>
+          {label}
+        </Text>
+        {labelAccessory ? (
+          <View style={styles.labelAccessory}>{labelAccessory}</View>
+        ) : null}
+      </View>
       <TextInput
         {...props}
         accessibilityLabel={accessibilityLabel ?? label}
@@ -88,6 +96,13 @@ export function TextField({
 
 const styles = StyleSheet.create({
   group: { gap: spacing.xs },
+  labelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.sm,
+  },
+  labelAccessory: { flexShrink: 0 },
   input: {
     minHeight: shape.touchTarget,
     borderWidth: 1,

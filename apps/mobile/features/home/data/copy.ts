@@ -24,6 +24,9 @@ export const homeCopy = {
   firstRunTitle: "أضف طفلك الأول",
   firstRunBody:
     "أداة تربوية إيجابية لأطفال عمر 3 إلى 5 سنوات — تساعدك في مواقف العناد والرفض اليومية.",
+  addFirstChild: "أضف طفلاً",
+  addChild: "إضافة طفل",
+  newSituation: "موقف جديد",
   neutralChildName: "طفلك",
 } as const;
 

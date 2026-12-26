@@ -1,5 +1,18 @@
 import "@testing-library/jest-native";
 
+// The vector icon set loads its font through Expo's asset pipeline, which is
+// not available in jest. Render a plain view instead.
+jest.mock("@expo/vector-icons", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const React = require("react") as typeof import("react");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { View } = require("react-native") as typeof import("react-native");
+  return {
+    MaterialIcons: (props: Record<string, unknown>) =>
+      React.createElement(View, { testID: "icon", ...props }),
+  };
+});
+
 jest.mock("expo-router", () => ({
   useRouter: () => ({
     push: jest.fn(),

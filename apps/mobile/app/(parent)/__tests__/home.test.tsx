@@ -61,6 +61,8 @@ const handlers = () => ({
   onSnoozeCheckIn: jest.fn(),
   onRetryChildren: jest.fn(),
   onRetryHome: jest.fn(),
+  onAddChild: jest.fn(),
+  onOpenSettings: jest.fn(),
 });
 
 function renderHome(state: HomeLoadState, h = handlers()) {
@@ -112,7 +114,7 @@ describe("parent home", () => {
   });
 
   it("first run: Arabic informative card with shared typography and no switcher", () => {
-    renderHome({ type: "first_run" });
+    const h = renderHome({ type: "first_run" });
     const greeting = screen.getByRole("header", { name: "أهلاً بك" });
     expect(greeting).toHaveStyle({
       fontFamily: "BalooBhaijaan2_700Bold",
@@ -126,7 +128,9 @@ describe("parent home", () => {
       ),
     ).toBeTruthy();
     expect(screen.queryByTestId("child-switcher")).toBeNull();
-    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByTestId("bottom-action-bar")).toBeNull();
+    fireEvent.press(screen.getByRole("button", { name: "أضف طفلاً" }));
+    expect(h.onAddChild).toHaveBeenCalledTimes(1);
   });
 
   it("home error keeps children and selection visible and retries Home", () => {
@@ -171,6 +175,11 @@ describe("parent home", () => {
     expect(screen.getAllByText("مواقف سابقة")).toHaveLength(1);
     expect(screen.getByText("10 ديسمبر")).toBeTruthy();
     expect(screen.queryByTestId("checkin-card")).toBeNull();
+    expect(screen.getByTestId("bottom-action-bar")).toBeTruthy();
+    expect(screen.getByTestId("new-situation-button")).toBeTruthy();
+    expect(
+      screen.queryByText("مساحة هادئة لدعمك في خطوات التربية اليومية."),
+    ).toBeNull();
 
     fireEvent.press(screen.getByTestId(`child-chip-${adam.childId}`));
     expect(h.onSelectChild).toHaveBeenCalledWith(adam.childId);
@@ -220,10 +229,17 @@ describe("parent home", () => {
     ).toBeTruthy();
   });
 
-  it("five children with a long name remain selectable and have no add-chip affordance", () => {
+  it("five children with a long name remain selectable and hide the add chip", () => {
+    const five = [
+      longName,
+      layla,
+      adam,
+      { ...layla, childId: "123e4567-e89b-42d3-a456-426614174003" },
+      { ...adam, childId: "123e4567-e89b-42d3-a456-426614174004" },
+    ];
     renderHome(
       readyState({
-        children: [longName, layla, adam],
+        children: five,
         selectedChild: longName,
         visibleHome: {
           activeSituation: null,
@@ -256,7 +272,16 @@ describe("parent home", () => {
         },
       }),
     );
-    expect(screen.getByText("طفلك · 3")).toBeTruthy();
+    // The chip renders the name, the separator, and the age as separate runs
+    // so the reading order is right-to-left; the accessible label carries the
+    // whole phrase.
+    expect(
+      screen.getByTestId(`child-chip-${longName.childId}`).props
+        .accessibilityLabel,
+    ).toBe("طفلك، 3 سنوات");
+    // The chip reads name, separator, then age as separate runs; the visible
+    // text content carries all three.
+    expect(screen.getByText(/طفلك/)).toBeTruthy();
     expect(
       screen.getByText(
         "عندما تواجه موقفًا صعبًا مع طفلك، ابدأ هنا لنرتب معًا خطوة هادئة.",

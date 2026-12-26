@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import type { ActiveSituation } from "@hamsa/contracts";
-import { Card, Text } from "@/components/ui";
+import { Button, Card, Text } from "@/components/ui";
 import { useHamsahTheme } from "@/design/theme";
 import { spacing } from "@/design/tokens";
 import {
@@ -14,8 +14,10 @@ import { StatusBadge } from "../atoms/StatusBadge";
 
 export function SituationCard({
   situation,
+  onOpen,
 }: {
   readonly situation: ActiveSituation;
+  readonly onOpen?: (conversationId: string) => void;
 }) {
   const { colors } = useHamsahTheme();
   const name = displayChildName(situation.childFirstName);
@@ -36,6 +38,14 @@ export function SituationCard({
         </View>
         <StatusBadge label={badge} testID="active-situation-badge" />
       </View>
+      {onOpen ? (
+        <Button
+          label="افتح الموقف"
+          onPress={() => onOpen(situation.conversationId)}
+          testID="open-situation-button"
+          style={styles.action}
+        />
+      ) : null}
     </Card>
   );
 }
@@ -48,4 +58,5 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   titles: { flex: 1, gap: spacing.xxs },
+  action: { marginTop: spacing.sm },
 });
