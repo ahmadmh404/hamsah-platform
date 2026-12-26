@@ -4,7 +4,8 @@ import { useTheme } from "../../hooks/useTheme";
 import { layout, radii, spacing, type Palette } from "../../theme/theme";
 import { AppText } from "./AppText";
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary";
+export type ButtonVariant =
+  "primary" | "secondary" | "tertiary" | "destructive";
 
 export interface ButtonProps {
   readonly label: string;
@@ -32,7 +33,9 @@ export const Button: React.FC<ButtonProps> = ({
       ? "onPrimary"
       : variant === "secondary"
         ? "onSecondary"
-        : "muted";
+        : variant === "destructive"
+          ? "onDestructive"
+          : "muted";
   return (
     <Pressable
       onPress={onPress}
@@ -75,6 +78,7 @@ const createStyles = (palette: Palette) =>
     },
     secondary: { backgroundColor: palette.secondary },
     tertiary: { backgroundColor: "transparent", paddingHorizontal: spacing.md },
+    destructive: { backgroundColor: palette.destructive },
     fullWidth: { alignSelf: "stretch" },
     disabled: { opacity: 0.45 },
     pressed: { opacity: 0.9 },

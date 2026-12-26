@@ -49,3 +49,17 @@ export const getSituationBadgeLabel = (
   if (needsCheckIn) return situationBadgeLabels.awaitingCheckIn;
   return situationBadgeLabels[situationBadgeByState[state]];
 };
+
+/** «21:00» → «9:00 م». Western digits. Returns the input unchanged when it is not HH:mm. */
+export const formatClock = (hhmm: string): string => {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(hhmm);
+  if (!match) return hhmm;
+  const hours = Number(match[1]);
+  const minutes = match[2];
+  if (hours > 23) return hhmm;
+  const twelve = hours % 12 === 0 ? 12 : hours % 12;
+  return `${twelve}:${minutes} ${hours >= 12 ? "م" : "ص"}`;
+};
+
+export const formatQuietHours = (start: string, end: string): string =>
+  `${formatClock(start)} – ${formatClock(end)}`;

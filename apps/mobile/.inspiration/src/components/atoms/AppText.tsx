@@ -4,7 +4,13 @@ import { useTheme } from "../../hooks/useTheme";
 import { typography, type Palette, type TextVariant } from "../../theme/theme";
 
 export type AppTextTone =
-  "default" | "muted" | "primary" | "onPrimary" | "onSecondary" | "destructive";
+  | "default"
+  | "muted"
+  | "primary"
+  | "onPrimary"
+  | "onSecondary"
+  | "destructive"
+  | "onDestructive";
 
 export interface AppTextProps extends Pick<
   TextProps,
@@ -31,6 +37,8 @@ const toneColor = (palette: Palette, tone: AppTextTone): string => {
       return palette.onSecondary;
     case "destructive":
       return palette.destructive;
+    case "onDestructive":
+      return palette.onDestructive;
     default:
       return palette.onSurface;
   }

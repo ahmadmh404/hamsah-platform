@@ -15,14 +15,27 @@ export type IconName =
   | "check-box"
   | "expand-more"
   | "expand-less"
-  | "arrow-back";
+  | "arrow-back"
+  | "support-agent"
+  | "offline-pin"
+  | "play-arrow"
+  | "pause"
+  | "lock"
+  | "bedtime"
+  | "info"
+  | "hourglass-top"
+  | "call"
+  | "open-in-new"
+  | "edit-note"
+  | "close"
+  | "hourglass-empty";
 
 export interface IconProps {
   readonly name: IconName;
   readonly size?: number;
   readonly muted?: boolean;
   /** Overrides `muted` when set. */
-  readonly tone?: "muted" | "default" | "primary";
+  readonly tone?: "muted" | "default" | "primary" | "onPrimary";
   /** Mirror in RTL. True for directional icons (chevrons, arrows), never for symbols. */
   readonly directional?: boolean;
 }
@@ -38,11 +51,13 @@ export const Icon: React.FC<IconProps> = ({
   const flip = directional && I18nManager.isRTL;
   const resolved = tone ?? (muted ? "muted" : "default");
   const iconColor =
-    resolved === "primary"
-      ? palette.primary
-      : resolved === "muted"
-        ? palette.onMuted
-        : palette.onSurface;
+    resolved === "onPrimary"
+      ? palette.onPrimary
+      : resolved === "primary"
+        ? palette.primary
+        : resolved === "muted"
+          ? palette.onMuted
+          : palette.onSurface;
   return (
     <View
       style={flip ? styles.flipped : undefined}

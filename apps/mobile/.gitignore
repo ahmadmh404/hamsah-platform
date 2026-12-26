@@ -12,6 +12,9 @@ ios
 *.log
 npm-debug.log*
 
+# Inspirations
+.inspiration/*
+
 # IDE
 .idea
 .vscode

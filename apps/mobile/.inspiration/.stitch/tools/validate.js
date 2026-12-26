@@ -14,16 +14,15 @@
  * limitations under the License.
  */
 
-import swc from "@swc/core";
-import fs from "node:fs";
-import path from "node:path";
+import swc from '@swc/core';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const HEX_COLOR_REGEX = /#[0-9A-Fa-f]{3,8}\b/;
 const RGBA_COLOR_REGEX = /^rgba?\(\s*\d/;
 // Standard HTML and SVG host elements have no React Native implementation.
 // Unknown names can belong to a custom native view manager and are left alone.
-const WEB_ELEMENTS = new Set(
-  `
+const WEB_ELEMENTS = new Set(`
   a abbr address area article aside audio b base bdi bdo blockquote body br button
   canvas caption cite code col colgroup data datalist dd del details dfn dialog div
   dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head
@@ -39,10 +38,8 @@ const WEB_ELEMENTS = new Set(
   filter foreignObject g image line linearGradient marker mask metadata mpath path
   pattern polygon polyline radialGradient rect set stop switch symbol text textPath
   tspan use view
-`
-    .trim()
-    .split(/\s+/),
-);
+`.trim().split(/\s+/));
+
 
 async function validateComponent(filePath) {
   if (!filePath) {
@@ -50,7 +47,7 @@ async function validateComponent(filePath) {
     process.exit(1);
   }
   try {
-    const code = fs.readFileSync(filePath, "utf-8");
+    const code = fs.readFileSync(filePath, 'utf-8');
     const filename = path.basename(filePath);
     const ast = await swc.parse(code, { syntax: "typescript", tsx: true });
     let hasInterface = false;
@@ -61,41 +58,30 @@ async function validateComponent(filePath) {
     console.log("Scanning AST...");
 
     const walk = (node, parent) => {
-      if (!node || typeof node !== "object") return;
+      if (!node || typeof node !== 'object') return;
       if (Array.isArray(node)) {
         for (const item of node) walk(item, parent);
         return;
       }
 
-      if (
-        (node.type === "TsInterfaceDeclaration" ||
-          node.type === "TsTypeAliasDeclaration") &&
-        node.id?.value?.endsWith("Props")
-      ) {
+      if ((node.type === 'TsInterfaceDeclaration' || node.type === 'TsTypeAliasDeclaration') && node.id?.value?.endsWith('Props')) {
         hasInterface = true;
-        if (parent?.type === "ExportDeclaration") {
+        if (parent?.type === 'ExportDeclaration') {
           hasExportedInterface = true;
         }
       }
 
       // Check for hardcoded colors in string and template literals. Template
       // literals keep their text in TemplateElement nodes, not StringLiteral.
-      const text =
-        node.type === "StringLiteral"
-          ? node.value
-          : node.type === "TemplateElement"
-            ? (node.cooked ?? node.raw)
-            : null;
-      if (typeof text === "string") {
+      const text = node.type === 'StringLiteral' ? node.value
+        : node.type === 'TemplateElement' ? (node.cooked ?? node.raw) : null;
+      if (typeof text === 'string') {
         if (HEX_COLOR_REGEX.test(text)) colorIssues.push(text);
         if (RGBA_COLOR_REGEX.test(text)) colorIssues.push(text);
       }
 
       // Check for HTML elements used as JSX tags
-      if (
-        node.type === "JSXOpeningElement" &&
-        node.name?.type === "Identifier"
-      ) {
+      if (node.type === 'JSXOpeningElement' && node.name?.type === 'Identifier') {
         const tagName = node.name.value;
         if (WEB_ELEMENTS.has(tagName)) {
           htmlElements.push(tagName);
@@ -106,8 +92,8 @@ async function validateComponent(filePath) {
       // call arguments and array elements in `{ spread, expression }` wrappers
       // and class method bodies in a `function` object, all without a `type`.
       for (const key in node) {
-        if (key === "span") continue;
-        if (node[key] && typeof node[key] === "object") walk(node[key], node);
+        if (key === 'span') continue;
+        if (node[key] && typeof node[key] === 'object') walk(node[key], node);
       }
     };
     walk(ast, null);
@@ -119,36 +105,26 @@ async function validateComponent(filePath) {
     if (hasExportedInterface) {
       console.log("PASS: Exported Props interface found.");
     } else if (hasInterface) {
-      console.error(
-        "WARN: Props interface found but not exported. Add 'export' keyword.",
-      );
+      console.error("WARN: Props interface found but not exported. Add 'export' keyword.");
       valid = false;
     } else {
-      console.error(
-        "FAIL: Missing Props interface (must end in 'Props' and be exported).",
-      );
+      console.error("FAIL: Missing Props interface (must end in 'Props' and be exported).");
       valid = false;
     }
 
     if (colorIssues.length === 0) {
       console.log("PASS: No hardcoded color values found.");
     } else {
-      console.error(
-        `FAIL: Found ${colorIssues.length} hardcoded colors. Use theme.ts instead.`,
-      );
-      colorIssues.forEach((c) => console.error(`   - ${c}`));
+      console.error(`FAIL: Found ${colorIssues.length} hardcoded colors. Use theme.ts instead.`);
+      colorIssues.forEach(c => console.error(`   - ${c}`));
       valid = false;
     }
 
     if (htmlElements.length === 0) {
-      console.log(
-        "PASS: No HTML elements found. Using React Native primitives.",
-      );
+      console.log("PASS: No HTML elements found. Using React Native primitives.");
     } else {
       const unique = [...new Set(htmlElements)];
-      console.error(
-        `FAIL: Found HTML elements: ${unique.join(", ")}. Replace with React Native components.`,
-      );
+      console.error(`FAIL: Found HTML elements: ${unique.join(', ')}. Replace with React Native components.`);
       valid = false;
     }
 

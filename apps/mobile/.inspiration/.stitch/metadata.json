@@ -130,6 +130,228 @@
           "note": "no Stitch variant; inline message designed from the manifest state"
         }
       }
+    },
+    "04-situation-view": {
+      "label": "الموقف",
+      "status": "converted",
+      "base": "04_situation_view_1",
+      "variants": {
+        "default": {
+          "variantOf": "04-situation-view",
+          "variantKey": "1",
+          "file": "designs/04-situation-view--1.html"
+        },
+        "loading": {
+          "variantOf": "04-situation-view",
+          "variantKey": "2",
+          "file": "designs/04-situation-view--2.html"
+        },
+        "error": {
+          "variantOf": "04-situation-view",
+          "variantKey": "3",
+          "file": "designs/04-situation-view--3.html"
+        },
+        "story_rendering": {
+          "variantOf": "04-situation-view",
+          "variantKey": "4",
+          "file": "designs/04-situation-view--4.html"
+        },
+        "story_failed": {
+          "variantOf": "04-situation-view",
+          "variantKey": "5",
+          "file": "designs/04-situation-view--5.html"
+        },
+        "offline_cached": {
+          "variantOf": "04-situation-view",
+          "variantKey": "6",
+          "file": "designs/04-situation-view--6.html"
+        },
+        "support_note": {
+          "variantOf": "04-situation-view",
+          "variantKey": "7",
+          "file": "designs/04-situation-view--7.html"
+        }
+      },
+      "derived": [
+        "story_watched",
+        "checkin_due",
+        "closed",
+        "retry_story_fails",
+        "long_content"
+      ]
+    },
+    "05-kid-mode-player": {
+      "label": "وقت الحكاية",
+      "status": "converted",
+      "base": "05_kid_mode_player_1",
+      "variants": {
+        "ready": {
+          "variantOf": "05-kid-mode-player",
+          "variantKey": "1",
+          "file": "designs/05-kid-mode-player--1.html"
+        },
+        "ready_landscape": {
+          "variantOf": "05-kid-mode-player",
+          "variantKey": "2",
+          "file": "designs/05-kid-mode-player--2.html"
+        },
+        "ended": {
+          "variantOf": "05-kid-mode-player",
+          "variantKey": "3",
+          "file": "designs/05-kid-mode-player--3.html"
+        },
+        "load_failed": {
+          "variantOf": "05-kid-mode-player",
+          "variantKey": "4",
+          "file": "designs/05-kid-mode-player--4.html"
+        }
+      },
+      "derived": [
+        "loading",
+        "playing",
+        "paused",
+        "playback_error",
+        "mark_watched_fails"
+      ]
+    },
+    "06-one-week-checkin": {
+      "label": "متابعة بعد أسبوع",
+      "status": "converted",
+      "base": "06_one_week_checkin_1",
+      "variants": {
+        "step1": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "1",
+          "file": "designs/06-one-week-checkin--1.html"
+        },
+        "result": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "2",
+          "file": "designs/06-one-week-checkin--2.html"
+        },
+        "step2": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "2_3",
+          "file": "designs/06-one-week-checkin--2_3.html"
+        },
+        "loading": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "3",
+          "file": "designs/06-one-week-checkin--3.html"
+        },
+        "step3": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "3_3",
+          "file": "designs/06-one-week-checkin--3_3.html"
+        },
+        "load_error": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "4",
+          "file": "designs/06-one-week-checkin--4.html"
+        },
+        "saving": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "5",
+          "file": "designs/06-one-week-checkin--5.html"
+        },
+        "save_failed": {
+          "variantOf": "06-one-week-checkin",
+          "variantKey": "6",
+          "file": "designs/06-one-week-checkin--6.html"
+        }
+      },
+      "derived": ["result_harder", "result_adjust", "closed", "long_name"]
+    },
+    "07-safety-fallback": {
+      "label": "الدعم والبدائل",
+      "status": "converted",
+      "base": "07_safety_and_fallback_1",
+      "variants": {
+        "default": {
+          "variantOf": "07-safety-fallback",
+          "variantKey": "1",
+          "file": "designs/07-safety-fallback--1.html"
+        },
+        "fallback": {
+          "variantOf": "07-safety-fallback",
+          "variantKey": "2",
+          "file": "designs/07-safety-fallback--2.html"
+        }
+      },
+      "derived": ["load_error", "no_resources", "long_labels"]
+    },
+    "overlay-child-editor": {
+      "label": "إضافة / تعديل طفل",
+      "status": "converted",
+      "kind": "overlay",
+      "base": "overlay-child-editor",
+      "variants": {
+        "default": {
+          "variantOf": "overlay-child-editor",
+          "variantKey": "1",
+          "file": "designs/overlay-child-editor.html"
+        }
+      },
+      "derived": [
+        "add",
+        "edit",
+        "loading",
+        "load_error",
+        "missing",
+        "save_failed",
+        "limit_reached",
+        "delete_confirm",
+        "delete_failed",
+        "discard_confirm"
+      ]
+    },
+    "overlay-settings-privacy": {
+      "label": "الإعدادات والخصوصية",
+      "status": "converted",
+      "kind": "overlay",
+      "base": "overlay-settings-privacy",
+      "variants": {
+        "default": {
+          "variantOf": "overlay-settings-privacy",
+          "variantKey": "1",
+          "file": "designs/overlay-settings-privacy.html"
+        }
+      },
+      "derived": [
+        "loading",
+        "load_error",
+        "save_failed_rollback",
+        "export_done",
+        "export_failed",
+        "delete_all_confirm",
+        "delete_all_failed",
+        "child_limit"
+      ]
+    },
+    "overlay-parent-gate": {
+      "label": "للوالدين فقط",
+      "status": "converted",
+      "kind": "overlay",
+      "base": "overlay_parent_gate",
+      "variants": {
+        "default": {
+          "variantOf": "overlay-parent-gate",
+          "variantKey": "1",
+          "file": "designs/overlay-parent-gate.html"
+        },
+        "cooldown_60": {
+          "variantOf": "overlay-parent-gate",
+          "variantKey": "2",
+          "file": "designs/overlay-parent-gate--cooldown.html"
+        }
+      },
+      "derived": [
+        "loading",
+        "load_error",
+        "wrong",
+        "check_failed",
+        "press_and_hold"
+      ]
     }
   }
 }

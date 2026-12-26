@@ -1,14 +1,14 @@
-import React from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { BottomActionBar } from "../components/molecules/BottomActionBar";
-import { LibraryHeader } from "../components/molecules/LibraryHeader";
-import { LibraryContent } from "../components/organisms/LibraryContent";
-import { useChildLibrary } from "../hooks/useChildLibrary";
-import { useTheme } from "../hooks/useTheme";
-import { layout, spacing } from "../theme/theme";
-import type { ChildSummary } from "../types/domain";
-import type { LibraryLoader } from "../types/library";
+import React from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { BottomActionBar } from '../components/molecules/BottomActionBar';
+import { LibraryHeader } from '../components/molecules/LibraryHeader';
+import { LibraryContent } from '../components/organisms/LibraryContent';
+import { useChildLibrary } from '../hooks/useChildLibrary';
+import { useTheme } from '../hooks/useTheme';
+import { layout, spacing } from '../theme/theme';
+import type { ChildSummary } from '../types/domain';
+import type { LibraryLoader } from '../types/library';
 
 export interface ChildLibraryScreenProps {
   readonly child: ChildSummary;
@@ -20,28 +20,16 @@ export interface ChildLibraryScreenProps {
 }
 
 export const ChildLibraryScreen: React.FC<ChildLibraryScreenProps> = ({
-  child,
-  loader,
-  onBack,
-  onEditChild,
-  onOpenSituation,
-  onStartIntake,
+  child, loader, onBack, onEditChild, onOpenSituation, onStartIntake,
 }) => {
   const { palette } = useTheme();
   const { model, loadMore, retry } = useChildLibrary(loader);
   const startIntake = (): void => onStartIntake(child);
 
   return (
-    <SafeAreaView
-      style={[styles.safe, { backgroundColor: palette.background }]}
-      testID="child-library-screen"
-    >
+    <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]} testID="child-library-screen">
       <View style={styles.column}>
-        <LibraryHeader
-          child={child}
-          onBack={onBack}
-          onEditChild={() => onEditChild(child)}
-        />
+        <LibraryHeader child={child} onBack={onBack} onEditChild={() => onEditChild(child)} />
         <ScrollView
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
@@ -57,9 +45,7 @@ export const ChildLibraryScreen: React.FC<ChildLibraryScreenProps> = ({
             onRetry={retry}
           />
         </ScrollView>
-        {model.canStartSituation ? (
-          <BottomActionBar disabled={false} onPress={startIntake} />
-        ) : null}
+        {model.canStartSituation ? <BottomActionBar disabled={false} onPress={startIntake} /> : null}
       </View>
     </SafeAreaView>
   );
@@ -69,9 +55,9 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   column: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     maxWidth: layout.maxContentWidth,
-    alignSelf: "center",
+    alignSelf: 'center',
     paddingHorizontal: spacing.gutter,
   },
   scroll: { flex: 1 },

@@ -7,17 +7,23 @@ import { radii, spacing, type Palette } from "../../theme/theme";
 export interface StepProgressProps {
   readonly step: number;
   readonly total: number;
+  /** Overrides «الخطوة n من m», e.g. «اكتملت المتابعة». */
+  readonly label?: string;
 }
 
 /** Five dots. Filled dots start at the start edge (right in RTL). No percentage text. */
-export const StepProgress: React.FC<StepProgressProps> = ({ step, total }) => {
+export const StepProgress: React.FC<StepProgressProps> = ({
+  step,
+  total,
+  label,
+}) => {
   const { palette } = useTheme();
   const styles = useMemo(() => createStyles(palette), [palette]);
   return (
     <View
       style={styles.row}
       accessibilityRole="progressbar"
-      accessibilityLabel={intakeStrings.stepLabel(step, total)}
+      accessibilityLabel={label ?? intakeStrings.stepLabel(step, total)}
       accessibilityValue={{ min: 1, max: total, now: step }}
       testID="step-progress"
     >
