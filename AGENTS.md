@@ -79,6 +79,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 - No language model writes anything a parent or child sees at runtime in v1
 - Children's data protected: no analytics, ads, session replay, or third-party crash SDKs
 - Secrets live only on the API; the app ships public keys only
+- House pattern: `apps/api/src/features/intake/` and `apps/mobile/features/intake/` are the reference for backend layering, mobile module layout, contracts, tests, and the mobile loader (specs 0008 and 0009). A new feature copies this shape; `apps/mobile/features/<feature>/hooks/use-<feature>-loader.ts` owns its remote data load behind a discriminated `phase` (`loading` | `load_error` | `ready`) and a `retry`, with a colocated `*.test.ts`.
 - - Before writing or modifying code involving Mux uploads, assets, playback IDs, signed URLs, webhooks, or player components (`@mux/mux-node`, `@mux/mux-player-react`, etc.), query the `mux` MCP server (`search_docs`) to verify current SDK methods, payload schemas, and webhook event types.
 
 ## Skills and MCP servers

@@ -175,7 +175,7 @@ Out of scope for this v1 pass, kept so the plan stays honest. None of these run 
 
 ## Completion notes
 
-Cross cutting standard: [0009 align existing features with the intake pattern](../specs/slice-01/0009-align-existing-features-with-intake-pattern.md) captures the guided intake layer and test shape as the house pattern and lists the alignment tasks for home, children, settings, parent gate, and the shared contracts. All 9 alignment tasks are built on branch `feat/guided-intake`; the spec is `In Progress` until review and merge.
+Cross cutting standard: [0009 align existing features with the intake pattern](../specs/slice-01/0009-align-existing-features-with-intake-pattern.md) captures the guided intake layer and test shape as the house pattern and lists the alignment tasks for home, children, settings, parent gate, and the shared contracts. All 10 alignment tasks are built on branch `feat/guided-intake`: the nine original tasks plus the mobile loader pattern (each feature loads through a dedicated `hooks/use-<feature>-loader.ts` hook behind a discriminated phase and a retry, matching intake). The spec is `In Progress` until review and merge. New features copy this standard; see the root `AGENTS.md` house pattern pointer.
 
 Heads up: ISS-005 (support resources per region) is open — you will supply an early childhood specialist number later (investment scope only for now); until then the UI shows a neutral "talk to a pediatrician or a trusted specialist" line. ISS-017 is settled for v1: Google Play only (Android only), so Apple/StoreKit concerns are skipped and no TestFlight tracking is needed for launch.
 

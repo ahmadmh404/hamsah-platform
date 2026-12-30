@@ -59,6 +59,7 @@ pnpm --filter @hamsa/api db:studio
 - Standardized JSON error envelope: `{ error: { code, message_ar, fields? } }`
 - Drizzle schema with cascade deletes and partial unique indexes
 - No framework code in domain/application layers (dependency inversion)
+- House pattern: `apps/api/src/features/intake/` is the reference feature for backend layering (application ports + thin use cases, Drizzle infrastructure behind them, presentation routes with strict contracts), tests, and shared error handling (specs 0008 and 0009). A new backend feature copies this shape: ports in `application/`, Drizzle in `infrastructure/`, routes in `presentation/`, colocated tests, no logging in the application layer, and shared error classes (`apps/api/src/errors.ts`) rather than inline envelopes. Database integration tests call `applyAllMigrations()` and never name a baseline path.
 - Environment variables validated at startup
 - Rate limiting per-session/IP on Hono middleware
 - Structured logging; no third-party observability (children's data)

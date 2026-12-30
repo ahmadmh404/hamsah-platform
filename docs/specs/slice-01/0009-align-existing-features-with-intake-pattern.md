@@ -13,7 +13,7 @@ This is a standardizing document. It changes no behavior the parent sees. Every 
 
 The guided intake feature (spec 0008) landed after the previous features and followed the layering and conventions written into `AGENTS.md`: thin use cases, ports defined in the application layer, Drizzle infrastructure behind those ports, strict contracts under `packages/contracts/src/<feature>/`, feature first mobile modules, pure `lib/` derivation, and database tests that apply every tracked migration. While building it, several existing features showed older habits: a log line left in application code, an inline error envelope for rate limits in a route, mobile API clients split between a feature error subclass and a bare shared error, a client whose functions live directly in `api/index.ts`, tests in shared `__tests__/` folders instead of beside the module, and cross-cutting contract schemas still inline in the contracts barrel. The database integration tests were already moved onto the shared full migration helper during the intake work, so that one is a confirmation pass rather than a change.
 
-The scope asks that later features build on real structure. If the intake pattern is the standard, every feature should follow it so a new builder copying a neighbour does not inherit an older shape. Nothing here is a bug today; each item is an inconsistency that grows cost as the codebase grows.
+The scope asks that later features build on real structure. If the intake pattern is the standard, every feature should follow it so a new builder copying a neighbour does not inherit an older shape. Nothing here is a bug today; each item is an inconsistency that grows cost as the codebase grows. The mobile loader pattern is part of this standard: each feature that loads remote data owns a dedicated loader hook with a discriminated phase and a retry, and the existing features' ad hoc loading is aligned to it.
 
 ## Requirements
 
@@ -33,7 +33,8 @@ The scope asks that later features build on real structure. If the intake patter
 - **AC-6**: Database integration tests apply the same migration set. `home`, `children`, `parent-gate`, and `settings` integration tests already call `applyAllMigrations`; this task confirms every database test in `apps/api/src` uses it and no test reads a baseline file path by hand.
 - **AC-7**: Contracts follow the capability-first module shape. Every shared schema lives under `packages/contracts/src/<feature>/schemas.ts` with inferred DTO types beside it; the cross-cutting schemas currently defined inline in `packages/contracts/src/index.ts` (`ErrorResponseSchema`, `HealthResponseSchema`, `SignInRequestSchema`, `VerifyCodeRequestSchema`, `PaginationParamsSchema`, `PaginatedResponseSchema`, and the legacy domain schemas `ParentSchema`, `ChildSchema`, `SituationSchema`, `GuidanceSnapshotSchema`, `GateChallengeSchema`, `CheckInSchema`, `ContentEntrySchema`) move into focused modules (`errors/`, `health/`, `pagination/`, and a legacy or domain module), leaving the barrel re-export only.
 - **AC-8**: Schemas have colocated boundary tests. Each contract module has a `*.test.ts` beside it, covering valid, invalid, unknown key, and identifier constraints, like intake's `intake/schemas.test.ts`. `children`, `settings`, `parent-gate`, and `intake` already have one; `home` and the moved cross-cutting modules do not and get one (the shared `__tests__/schemas.test.ts` becomes the source for those).
-- **AC-9**: Verification. The repository suite (`pnpm run test`, `pnpm run lint`, `pnpm run typecheck`, `pnpm run check`) passes after the alignment, with no behavior change in the existing feature tests.
+- **AC-9**: Mobile features load through a dedicated loader hook. Each feature that loads remote data owns a `hooks/use-<feature>-loader.ts` hook that exposes a discriminated `phase` (`loading` | `load_error` | `ready`, with the loaded data on `ready`) and a `retry`, guards stale responses with a token ref, and cleans up on unmount, like `intake/hooks/use-intake-loader.ts`. The screen renders the calm loading, the calm retryable error, then the content. The loader lives beside the feature's other hooks, has a colocated `*.test.ts`, and a feature may keep a richer phase only when its UI needs distinct states (home's `HomeLoadState` keeps `first_run` and the two error kinds).
+- **AC-10**: Verification. The repository suite (`pnpm run test`, `pnpm run lint`, `pnpm run typecheck`, `pnpm run check`) passes after the alignment, with no behavior change in the existing feature tests.
 
 ## Options considered
 
@@ -117,7 +118,25 @@ export function fetchX(
     fallback: "...",
   });
 }
+// features/<feature>/hooks/use-<feature>-loader.ts owns the load behind one phase
 // features/<feature>/lib/*.ts pure derivation; hooks/ orchestration; components/{atoms,molecules,organisms}; screens/
+```
+
+**Canonical pattern** (mobile loader hook):
+
+```ts
+export type XLoadPhase =
+  | { readonly kind: "loading" }
+  | { readonly kind: "load_error" }
+  | { readonly kind: "ready"; readonly data: XData };
+
+export function useXLoader(input: XLoaderInput): {
+  readonly phase: XLoadPhase;
+  readonly retry: () => void;
+} {
+  // loads through the feature api client, guards stale responses with a token,
+  // cleans up on unmount, and exposes retry
+}
 ```
 
 **Canonical pattern** (database integration test):
@@ -136,6 +155,7 @@ const pg = await applyAllMigrations();
 - Shared `__tests__/` folders next to the code they cover.
 - Cross-cutting schemas defined inline in `packages/contracts/src/index.ts`.
 - Contract modules without colocated boundary tests.
+- Loading state derived ad hoc inside a screen or a larger hook instead of a dedicated loader hook.
 
 **Enforcement**:
 
@@ -159,13 +179,15 @@ None. The preview routes under `app/(preview)/` are development only and are not
 - [x] 6. Confirm every database integration test in `apps/api/src` uses `applyAllMigrations` and no test names a baseline path directly. Satisfies **AC-6**.
 - [x] 7. Split the cross-cutting and legacy contracts out of `packages/contracts/src/index.ts` into focused modules (`errors/`, `health/`, `pagination/`, and a legacy or domain module) and keep the barrel re-export only. Satisfies **AC-7**.
 - [x] 8. Add colocated boundary tests for every contract module that lacks one (`home`, and the moved cross-cutting modules), covering valid, invalid, unknown key, and id cases. Satisfies **AC-8**.
-- [x] 9. Run the repository verification suite and fix failures. Satisfies **AC-9**.
+- [x] 9. Run the repository verification suite and fix failures. Satisfies **AC-10**.
+- [x] 10. Add a dedicated loader hook per feature (`children` editor, `settings`, `home`, `parent-gate`) behind a discriminated phase and a retry, matching `intake/hooks/use-intake-loader.ts`; wire each feature's screen hook to it and add a colocated `*.test.ts` per loader. Satisfies **AC-9**.
 
 ## Consequences
 
 **Positive**:
 
 - Every feature follows one layering and test shape, so new features copy a consistent pattern.
+- Every feature that loads remote data does so through a dedicated loader hook with a phase and a retry, so loading and error handling are consistent and testable.
 - No application logs contain request data.
 - Database integration tests all run the full migration set.
 
@@ -181,6 +203,6 @@ None. The preview routes under `app/(preview)/` are development only and are not
 
 ## Follow-up
 
-- [ ] `/sync` adds a short "house pattern: see spec 0008 and 0009" pointer to root `AGENTS.md` after the alignment lands.
+- [x] `/sync` adds a short "house pattern: see spec 0008 and 0009" pointer to root `AGENTS.md` after the alignment lands.
 - [ ] Confirm whether `children/application/children.ts` and any other application file still log after task 1.
 - [ ] Native Android QA remains the release gate for the mobile refactors; no new native surface is introduced here.
