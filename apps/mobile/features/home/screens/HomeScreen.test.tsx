@@ -13,8 +13,8 @@ jest.mock("@clerk/expo", () => ({
   useAuth: () => ({ ...mockAuthState, getToken: mockToken }),
 }));
 
-jest.mock("../../api", () => ({
-  ...jest.requireActual("../../api"),
+jest.mock("../api", () => ({
+  ...jest.requireActual("../api"),
   fetchChildren: jest.fn(),
   fetchHome: jest.fn(),
 }));
@@ -28,8 +28,9 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HamsahThemeProvider } from "@/design/theme";
 import type { ChildrenListResponse, HomeResponse } from "@hamsa/contracts";
-import { fetchChildren, fetchHome, HomeApiError } from "../../api";
-import HomeScreen from "../HomeScreen";
+import { fetchChildren, fetchHome } from "../api";
+import { ApiError } from "@/lib/api/request";
+import HomeScreen from "./HomeScreen";
 
 const mockChildren = jest.mocked(fetchChildren);
 const mockHome = jest.mocked(fetchHome);
@@ -152,7 +153,7 @@ describe("HomeScreen", () => {
   it("retries Home with a fresh request and keeps child chips on failure", async () => {
     mockChildren.mockResolvedValue(childrenResponse);
     mockHome
-      .mockRejectedValueOnce(new HomeApiError("internal", "خطأ", 500))
+      .mockRejectedValueOnce(new ApiError("internal", "خطأ", 500))
       .mockResolvedValueOnce(returningHome);
 
     mount(makeQueryClient());

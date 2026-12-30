@@ -1,21 +1,11 @@
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { applyAllMigrations } from "./test-database";
 
-const migrationPath = resolve(
-  process.cwd(),
-  "migrations/20261219150402_model_v1_baseline/migration.sql",
-);
 let database: PGlite;
 
 beforeAll(async () => {
-  const migrationSql = (await readFile(migrationPath, "utf8")).replaceAll(
-    "--> statement-breakpoint",
-    "",
-  );
-  database = new PGlite();
-  await database.exec(migrationSql);
+  database = await applyAllMigrations();
 });
 
 afterAll(async () => {
@@ -94,5 +84,35 @@ describe("v1 PostgreSQL baseline migration", () => {
         "INSERT INTO content_entries (slug, title, age_min_months, age_max_months, situation_type, version, status, behavior, context, body, lint_passed, reviewed_by, reviewed_at) VALUES ('unreviewed', 'Unreviewed', 36, 60, 'play', 1, 'released', 'hit', 'play', '{}', false, 'Reviewer', now())",
       ),
     ).rejects.toThrow();
+  });
+
+  it("relaxes safety outcomes only for a passed screening at the screening handoff state", async () => {
+    const parent = await database.query<{ id: string }>(
+      "INSERT INTO parents (clerk_user_id) VALUES ('parent-c') RETURNING id",
+    );
+    const child = await database.query<{ id: string }>(
+      "INSERT INTO children (parent_id, age_years) VALUES ($1, 3) RETURNING id",
+      [parent.rows[0]?.id],
+    );
+    const childId = child.rows[0]?.id;
+
+    const passedAtScreening = await database.query<{ id: string }>(
+      "INSERT INTO conversations (child_id, state, parent_reactions, safety_signals, safety_outcome) VALUES ($1, 'safety_screening', ARRAY['nothing_yet']::parent_reaction[], ARRAY['none']::safety_signal[], 'passed') RETURNING id",
+      [childId],
+    );
+    expect(passedAtScreening.rows[0]?.id).toBeDefined();
+
+    await expect(
+      database.query(
+        "INSERT INTO conversations (child_id, state, parent_reactions, safety_signals, safety_outcome) VALUES ($1, 'safety_screening', ARRAY['nothing_yet']::parent_reaction[], ARRAY['none']::safety_signal[], 'redirected')",
+        [childId],
+      ),
+    ).rejects.toThrow();
+
+    const passedAfterScreening = await database.query<{ id: string }>(
+      "INSERT INTO conversations (child_id, state, parent_reactions, safety_signals, safety_outcome) VALUES ($1, 'guidance_ready', ARRAY['nothing_yet']::parent_reaction[], ARRAY['none']::safety_signal[], 'passed') RETURNING id",
+      [childId],
+    );
+    expect(passedAfterScreening.rows[0]?.id).toBeDefined();
   });
 });

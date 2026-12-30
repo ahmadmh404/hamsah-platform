@@ -1,4 +1,4 @@
-import { startGateChallenge, verifyGateChallenge } from "../api";
+import { startGateChallenge, verifyGateChallenge } from "./client";
 
 const challenge = {
   challengeId: "123e4567-e89b-42d3-a456-426614174000",

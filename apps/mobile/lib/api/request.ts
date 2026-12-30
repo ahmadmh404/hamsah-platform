@@ -17,7 +17,7 @@ export class ApiError extends Error {
 }
 
 export interface ApiRequestOptions {
-  readonly method?: "GET" | "POST" | "PATCH" | "DELETE";
+  readonly method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   readonly body?: unknown;
   readonly headers?: Record<string, string>;
   /** Arabic fallback message used when the error body is not the shared contract. */

@@ -1,11 +1,10 @@
 import { createHmac } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
 import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { relations } from "../../../db/schema/relations";
+import { applyAllMigrations } from "../../../db/schema/test-database";
 import { parentGateTokens } from "../../../db/schema";
 import type { ClerkUserId } from "../../home/application/home";
 import {
@@ -26,15 +25,7 @@ let service: ReturnType<typeof createChildrenService>;
 
 beforeAll(async () => {
   process.env.GATE_TOKEN_SECRET = GATE_SECRET;
-  pg = new PGlite();
-  const migration = await readFile(
-    resolve(
-      process.cwd(),
-      "migrations/20261219150402_model_v1_baseline/migration.sql",
-    ),
-    "utf8",
-  );
-  await pg.exec(migration.replaceAll("--> statement-breakpoint", ""));
+  pg = await applyAllMigrations();
   database = drizzle({ client: pg, relations } as never);
   const db = database as unknown as Parameters<
     typeof createChildrenRepository

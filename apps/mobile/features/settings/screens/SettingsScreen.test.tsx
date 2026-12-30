@@ -4,8 +4,8 @@ jest.mock("@clerk/expo", () => ({
   useAuth: () => ({ getToken: mockGetToken, userId: "user_1" }),
 }));
 
-jest.mock("../../api", () => ({
-  ...jest.requireActual("../../api"),
+jest.mock("../api", () => ({
+  ...jest.requireActual("../api"),
   fetchSettings: jest.fn(),
   updateSettings: jest.fn(),
 }));
@@ -24,8 +24,8 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HamsahThemeProvider } from "@/design/theme";
 import { fetchChildren } from "@/features/children/api";
-import { fetchSettings, updateSettings } from "../../api";
-import { SettingsScreen } from "../SettingsScreen";
+import { fetchSettings, updateSettings } from "../api";
+import { SettingsScreen } from "./SettingsScreen";
 
 const mockFetchSettings = jest.mocked(fetchSettings);
 const mockUpdateSettings = jest.mocked(updateSettings);

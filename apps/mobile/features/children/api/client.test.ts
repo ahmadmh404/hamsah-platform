@@ -1,4 +1,4 @@
-import { createChild, deleteChild, fetchChild, updateChild } from "../api";
+import { createChild, deleteChild, fetchChild, updateChild } from "./client";
 
 const childId = "123e4567-e89b-42d3-a456-426614174000";
 const child = {

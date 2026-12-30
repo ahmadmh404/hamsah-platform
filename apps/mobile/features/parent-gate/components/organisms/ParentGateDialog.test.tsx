@@ -4,8 +4,8 @@ jest.mock("@clerk/expo", () => ({
   useAuth: () => ({ getToken: mockGetToken }),
 }));
 
-jest.mock("../../../api", () => ({
-  ...jest.requireActual("../../../api"),
+jest.mock("../../api", () => ({
+  ...jest.requireActual("../../api"),
   startGateChallenge: jest.fn(),
   verifyGateChallenge: jest.fn(),
 }));
@@ -18,8 +18,8 @@ import {
 } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HamsahThemeProvider } from "@/design/theme";
-import { startGateChallenge, verifyGateChallenge } from "../../../api";
-import { ParentGateDialog } from "../ParentGateDialog";
+import { startGateChallenge, verifyGateChallenge } from "../../api";
+import { ParentGateDialog } from "./ParentGateDialog";
 
 const mockStart = jest.mocked(startGateChallenge);
 const mockVerify = jest.mocked(verifyGateChallenge);

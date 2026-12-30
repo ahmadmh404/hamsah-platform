@@ -1,4 +1,4 @@
-import { fetchSettings, updateSettings } from "../api";
+import { fetchSettings, updateSettings } from "./client";
 
 const settings = {
   account: { email: "parent@example.com" },

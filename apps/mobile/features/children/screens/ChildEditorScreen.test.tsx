@@ -9,8 +9,8 @@ jest.mock("@/features/parent-gate", () => ({
   useParentGate: () => mockRequestGate,
 }));
 
-jest.mock("../../api", () => ({
-  ...jest.requireActual("../../api"),
+jest.mock("../api", () => ({
+  ...jest.requireActual("../api"),
   fetchChild: jest.fn(),
   createChild: jest.fn(),
   updateChild: jest.fn(),
@@ -25,8 +25,8 @@ import {
 } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HamsahThemeProvider } from "@/design/theme";
-import { createChild, deleteChild, fetchChild, updateChild } from "../../api";
-import { ChildEditorScreen } from "../ChildEditorScreen";
+import { createChild, deleteChild, fetchChild, updateChild } from "../api";
+import { ChildEditorScreen } from "./ChildEditorScreen";
 
 const mockFetchChild = jest.mocked(fetchChild);
 const mockCreateChild = jest.mocked(createChild);

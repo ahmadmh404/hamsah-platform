@@ -63,7 +63,7 @@ describe("parent gate routes", () => {
     expect(body).not.toHaveProperty("parentId");
   });
 
-  it("maps cooldown to 429 gate_cooldown with remaining seconds", async () => {
+  it("maps cooldown to 429 gate_cooldown with remaining seconds through the shared error class", async () => {
     const service = makeService({
       start: vi.fn().mockRejectedValue(new GateCooldownActiveError(42)),
     });
@@ -78,6 +78,29 @@ describe("parent gate routes", () => {
         code: "gate_cooldown",
         message_ar: "يرجى الانتظار قبل المحاولة مرة أخرى",
         fields: { cooldownSecondsRemaining: "42" },
+      },
+    });
+  });
+
+  it("maps cooldown on verify to the same 429 envelope", async () => {
+    const service = makeService({
+      verify: vi.fn().mockRejectedValue(new GateCooldownActiveError(17)),
+    });
+    const response = await makeApp(service).request(
+      "/api/gate/challenges/123e4567-e89b-42d3-a456-426614174000/verify",
+      {
+        method: "POST",
+        headers: jsonHeaders,
+        body: JSON.stringify({ choiceIndex: 0 }),
+      },
+    );
+    expect(response.status).toBe(429);
+    expect(response.headers.get("X-Gate-Cooldown-Seconds")).toBe("17");
+    expect(await response.json()).toEqual({
+      error: {
+        code: "gate_cooldown",
+        message_ar: "يرجى الانتظار قبل المحاولة مرة أخرى",
+        fields: { cooldownSecondsRemaining: "17" },
       },
     });
   });

@@ -1,4 +1,4 @@
-import { buildGateViewState, initialGateState } from "../lib/view-model";
+import { buildGateViewState, initialGateState } from "./view-model";
 
 describe("gate view model", () => {
   it("disables choices while loading, verifying, or cooling down", () => {
