@@ -40,7 +40,7 @@ describe("API error classes", () => {
       [new UnauthenticatedError(), "unauthenticated", 401],
       [new AgeOutOfScopeError(), "age_out_of_scope", 400],
       [new GateRequiredError(), "gate_required", 403],
-      [new GateCooldownError(), "gate_cooldown", 429],
+      [new GateCooldownError(12), "gate_cooldown", 429],
       [new RateLimitedError(), "rate_limited", 429],
       [new InternalServerError(), "internal", 500],
     ] as const;
@@ -49,5 +49,25 @@ describe("API error classes", () => {
       expect(error.code).toBe(code);
       expect(error.status).toBe(status);
     }
+  });
+
+  it("carries the remaining cooldown seconds as a field", () => {
+    const error = new GateCooldownError(42);
+    expect(error.cooldownSecondsRemaining).toBe(42);
+    expect(error.fields).toEqual({ cooldownSecondsRemaining: "42" });
+  });
+
+  it("exposes the cooldown seconds as a response header only on the cooldown error", () => {
+    expect(new GateCooldownError(42).responseHeaders()).toEqual({
+      "X-Gate-Cooldown-Seconds": "42",
+    });
+    expect(new ValidationError().responseHeaders()).toEqual({});
+    expect(new RateLimitedError().responseHeaders()).toEqual({});
+  });
+
+  it("keeps a zero cooldown header explicit rather than dropping it", () => {
+    expect(new GateCooldownError(0).responseHeaders()).toEqual({
+      "X-Gate-Cooldown-Seconds": "0",
+    });
   });
 });

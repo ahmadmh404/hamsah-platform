@@ -1,0 +1,1 @@
+ALTER TABLE "conversations" DROP CONSTRAINT "conversations_safety_result_check", ADD CONSTRAINT "conversations_safety_result_check" CHECK ("safety_outcome" IS NULL OR ("state" = 'safety_screening' AND "safety_outcome" = 'passed') OR ("state" <> 'safety_screening'));

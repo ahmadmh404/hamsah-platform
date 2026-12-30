@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import type { ParentGateChallenge } from "@hamsa/contracts";
 import { ApiError, type ClerkTokenGetter } from "@/lib/api/request";
-import { startGateChallenge, verifyGateChallenge } from "../api";
+import { verifyGateChallenge } from "../api";
 import { buildGateViewState, initialGateState } from "../lib/view-model";
+import { useParentGateLoader } from "./use-parent-gate-loader";
 import {
   defaultGateTiming,
   type GateDialogState,
@@ -38,55 +38,32 @@ export function useParentGateChallenge(
     passedRef.current = onPassed;
   }, [onPassed]);
 
-  // A fresh challenge is requested each time the dialog opens or the parent
-  // retries; the query keeps the loading/ready/failed phase derived.
-  const challengeQuery = useQuery({
-    queryKey: ["gate", "challenge", attempt],
-    queryFn: async () => {
-      try {
-        return await startGateChallenge(getToken);
-      } catch (error) {
-        if (error instanceof ApiError && error.code === "gate_cooldown") {
-          const seconds = Number(error.fields?.cooldownSecondsRemaining ?? 0);
-          return {
-            challengeId: "",
-            prompt: "",
-            choices: [] as string[],
-            attemptsRemaining: 0,
-            cooldownSecondsRemaining: Number.isFinite(seconds) ? seconds : 0,
-          } satisfies ParentGateChallenge;
-        }
-        throw error;
-      }
-    },
-    enabled: active,
-    retry: false,
-    gcTime: 0,
-    staleTime: 0,
-  });
+  // A fresh challenge is requested each time the dialog opens, the parent
+  // retries, or a cooldown ends; the loader keeps loading/ready/failed derived.
+  const loader = useParentGateLoader({ active, getToken, attempt });
 
   // Each open starts a brand new challenge and resets the local attempt state.
+  // The loader re-runs on `active` turning true, so this only resets local state.
   const wasActive = useRef(active);
   useEffect(() => {
     if (active && !wasActive.current) {
       busy.current = false;
       setState(initialGateState());
-      setAttempt((n) => n + 1);
     }
     wasActive.current = active;
   }, [active]);
 
-  const phase: GateDialogState["phase"] = !active
-    ? "loading"
-    : challengeQuery.isError
+  const phase: GateDialogState["phase"] =
+    loader.phase.kind === "load_error"
       ? "failed"
-      : challengeQuery.data
+      : loader.phase.kind === "ready"
         ? "ready"
         : "loading";
 
   // Adopt a newly arrived challenge into local state (the cooldown tick and
   // verify responses also write to the same state).
-  const queryChallenge = challengeQuery.data;
+  const queryChallenge =
+    loader.phase.kind === "ready" ? loader.phase.challenge : null;
   const appliedChallenge = useRef<ParentGateChallenge | null>(null);
   useEffect(() => {
     if (!queryChallenge || queryChallenge === appliedChallenge.current) return;
@@ -204,7 +181,7 @@ export function useParentGateChallenge(
     [getToken, handleError, handleResult, locked, phase, state.challenge],
   );
 
-  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  const retry = loader.retry;
 
   const view = buildGateViewState({ ...state, phase });
   return {

@@ -4,6 +4,8 @@ import { AppError } from "../errors";
 
 export async function errorHandler(err: Error, c: Context) {
   if (err instanceof AppError) {
+    for (const [name, value] of Object.entries(err.responseHeaders()))
+      c.header(name, value);
     return c.json(
       {
         error: {

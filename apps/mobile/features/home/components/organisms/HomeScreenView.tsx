@@ -14,6 +14,7 @@ export interface HomeScreenViewProps {
   readonly onRetryHome: () => void;
   readonly onAddChild?: () => void;
   readonly onOpenSettings?: () => void;
+  readonly onStartIntake?: () => void;
 }
 
 /** Screen frame: header plus the state-specific Home body. */
@@ -25,6 +26,7 @@ export function HomeScreenView({
   onRetryHome,
   onAddChild,
   onOpenSettings,
+  onStartIntake,
 }: HomeScreenViewProps) {
   const showBottomBar =
     state.type === "ready" ||
@@ -46,9 +48,10 @@ export function HomeScreenView({
           onRetryChildren={onRetryChildren}
           onRetryHome={onRetryHome}
           onAddChild={onAddChild}
+          onStartIntake={onStartIntake}
         />
       </View>
-      {showBottomBar ? <BottomActionBar /> : null}
+      {showBottomBar ? <BottomActionBar onPress={onStartIntake} /> : null}
     </Screen>
   );
 }

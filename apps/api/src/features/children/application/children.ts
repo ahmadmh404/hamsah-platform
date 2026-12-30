@@ -84,7 +84,6 @@ export function createChildrenService(
       if (!existing) return false;
 
       const isAuthorized = await deleteAuthorization.consume(parent, token);
-      console.log("Is user authorized deleting child: ", isAuthorized);
       if (!isAuthorized) {
         throw new DeleteAuthorizationRequiredError();
       }

@@ -20,6 +20,11 @@ export class AppError extends Error {
     this.status = status;
     this.fields = fields;
   }
+
+  /** Extra response headers the error requires, if any. */
+  responseHeaders(): Record<string, string> {
+    return {};
+  }
 }
 
 export class UnauthenticatedError extends AppError {
@@ -58,9 +63,23 @@ export class GateRequiredError extends AppError {
 }
 
 export class GateCooldownError extends AppError {
-  constructor(messageAr = "يرجى الانتظار قبل المحاولة مرة أخرى") {
-    super("gate_cooldown", messageAr, 429);
+  readonly cooldownSecondsRemaining: number;
+
+  constructor(
+    cooldownSecondsRemaining: number,
+    messageAr = "يرجى الانتظار قبل المحاولة مرة أخرى",
+  ) {
+    super("gate_cooldown", messageAr, 429, {
+      cooldownSecondsRemaining: String(cooldownSecondsRemaining),
+    });
+    this.cooldownSecondsRemaining = cooldownSecondsRemaining;
     this.name = "GateCooldownError";
+  }
+
+  responseHeaders(): Record<string, string> {
+    return {
+      "X-Gate-Cooldown-Seconds": String(this.cooldownSecondsRemaining),
+    };
   }
 }
 

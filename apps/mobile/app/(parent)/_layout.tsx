@@ -9,6 +9,8 @@ export default function ParentLayout() {
       }}
     >
       <Stack.Screen name="home" />
+      <Stack.Screen name="intake" />
+      <Stack.Screen name="safety/[conversationId]" />
       <Stack.Screen name="child/[id]" />
       <Stack.Screen name="situation/[id]" />
       <Stack.Screen

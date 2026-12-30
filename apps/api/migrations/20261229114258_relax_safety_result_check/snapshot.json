@@ -1,0 +1,32 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "43b65412-1792-4183-b5b6-d6f7e5fcf369",
+  "prevIds": ["50badce2-f932-4369-9a0f-6914ee1022e9"],
+  "footprints": [
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "conversations"],
+      "writes": ["s|ck|public.conversations.conversations_safety_result_check"],
+      "reads": [
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.conversations.safety_outcome",
+        "n|col|public.conversations.state",
+        "e|col|public.conversations.safety_outcome",
+        "e|col|public.conversations.state"
+      ],
+      "sqlHash": "589c1e2c7576cc34"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"conversations\",\"conversations_safety_result_check\"]",
+      "set": {
+        "value": "\"safety_outcome\" IS NULL OR (\"state\" = 'safety_screening' AND \"safety_outcome\" = 'passed') OR (\"state\" <> 'safety_screening')"
+      }
+    }
+  ]
+}

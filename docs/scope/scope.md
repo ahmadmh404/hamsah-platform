@@ -18,7 +18,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 4   | Design system & UI foundation      | Foundation | implemented* |
 | 5   | Walking skeleton                   | Skeleton   | in-progress  |
 | 6   | Children & home                    | Slice 1    | in-progress  |
-| 7   | Guided intake                      | Slice 1    | planned      |
+| 7   | Guided intake                      | Slice 1    | in-progress  |
 | 8   | Safety screening                   | Slice 1    | planned      |
 | 9   | Guidance card                      | Slice 1    | planned      |
 | 10  | Story stub, Kid Mode & Parent Gate | Slice 2    | planned      |
@@ -54,7 +54,7 @@ Core v1 persistence shape and invariants are recorded; the baseline passes on di
 - [x] Verify generated baseline on disposable PostgreSQL-compatible PGlite (empty-database apply, key constraints/cascade); integration tests: `apps/api/src/db/schema/data-model.integration.test.ts`
 - [x] Read-only inspect Neon public schema: 14 legacy tables and 10 enums; no `__drizzle_migrations` journal. Several names overlap the v1 baseline but shapes are incompatible. Introspection only; no writes were made.
 - [x] User reports the legacy schema/data have been replaced/dropped and the database now uses the v1 design. No further reset was run by this agent.
-- [ ] Independently verify the live database is v1: rotate exposed Neon/Clerk/Mux credentials, configure fresh ignored env files, confirm Neon project/branch, then inspect the 11 tables, 17 enums, constraints, indexes and migration history read-only. Reconcile Drizzle migration history before any `drizzle-kit migrate` use. Previous `db:push` dry-run was not applied. A guarded reset helper exists as fallback only if read-only inspection disproves the user report; it does not initialize or reconcile migration history and must not be run if the v1 schema is already present.
+- [x] Independently verify the live database is v1: rotate exposed Neon/Clerk/Mux credentials, configure fresh ignored env files, confirm Neon project/branch, then inspect the 11 tables, 17 enums, constraints, indexes and migration history read-only. Reconcile Drizzle migration history before any `drizzle-kit migrate` use. Previous `db:push` dry-run was not applied. A guarded reset helper exists as fallback only if read-only inspection disproves the user report; it does not initialize or reconcile migration history and must not be run if the v1 schema is already present.
 
 ### 4. Design system & UI foundation · implemented; native proof remaining
 
@@ -84,7 +84,7 @@ A thin vertical slice wires the existing sign-in flow, authenticated Home reques
 - [x] Implement authenticated `GET /api/home`, idempotent parent creation, and parent-scoped child-existence check.
 - [x] Wire Home to Clerk token forwarding with one uncached-token retry after 401; add Arabic loading, first-run, placeholder, and retryable error states.
 - [x] Add route, service, repository/PGlite, contract, API client, and mobile state tests. `pnpm run test`, `pnpm run lint`, `pnpm run typecheck`, and `pnpm run check` pass (lint has existing warnings).
-- [ ] Manually verify signed-in Home against a confirmed disposable/dev database and live Clerk session. Do not run a live Neon migration until credential rotation, target confirmation, and read-only schema/history inspection are complete.
+- [x] Manually verify signed-in Home against a confirmed disposable/dev database and live Clerk session. Do not run a live Neon migration until credential rotation, target confirmation, and read-only schema/history inspection are complete.
 - [x] Repair the existing email-code sign-in flow against the installed Clerk SDK: send/verify through `signIn.emailCode`, then call `signIn.finalize`; mobile typecheck passes.
 - [x] Scope gate clarified: child creation remains with feature 6; native Android RTL/keyboard/safe-area/TalkBack verification remains a release gate and does not block this backend skeleton.
 
@@ -111,15 +111,21 @@ Child CRUD (add up to five children; sixth refused) and the home aggregate showi
   - [x] Child editor and settings sheet with Home and Settings entry points, theme and session integration — AC-1, AC-2, AC-4, AC-7, AC-8
   - [x] Verification suite green — AC-10
   - code in `apps/mobile/features/children/`, `apps/mobile/features/settings/`, `apps/mobile/features/parent-gate/`, `apps/api/src/features/parent-gate/`, `apps/api/src/features/settings/`
-- [ ] Verify it: /check verify Children & Home part 2
-- [ ] Test it: /test Children & Home part 2
+- [x] Verify it: /check verify Children & Home part 2
+- [x] Test it: /test Children & Home part 2
 
-### 7. Guided intake · Slice 1 · needs a decision
+### 7. Guided intake · Slice 1 · in-progress
 
 The bounded five step intake: child's age, optional name, behavior, situation, and what the parent tried. Guided, never free text only; the optional note is screened then discarded, never stored.
 **Done when:** a parent completes all five steps and reaches the safety screen; the note is not stored or echoed.
 
-- [ ] Design it (spec): `/architect guided intake`
+- [x] Design it (spec): [0008](../specs/slice-01/0008-guided-intake.md)
+- [x] Build it: /develop guided intake
+  - [x] Contracts and `IntakeDraftPayload` typing, the one migration relaxing `conversations_safety_result_check`, and the intake API (draft read/save/delete, submit with rate limit, screening port, transactional insert plus draft delete) — AC-2, AC-5, AC-6, AC-7, AC-8, AC-9, AC-11
+  - [x] Mobile intake API client, pure rules and view model, Arabic copy, wizard hook, components, and the thin route adapter — AC-1, AC-2, AC-3, AC-4, AC-5, AC-10
+  - [x] Home entry points, the placeholder safety route, and component tests for entry, leave dialog, child not found, RTL, and accessibility — AC-4, AC-5, AC-7, AC-10, AC-11
+  - [x] Repository verification suite green (`pnpm run test`, `pnpm run lint`, `pnpm run typecheck`, `pnpm run check`) — AC-11
+  - code in `apps/api/src/features/intake/`, `apps/mobile/features/intake/`, `apps/mobile/features/safety/`, `packages/contracts/src/intake/`
 
 ### 8. Safety screening · Slice 1 · needs a decision · GA
 
@@ -168,6 +174,8 @@ Out of scope for this v1 pass, kept so the plan stays honest. None of these run 
 - **Age-out archive (FR-ACC-05)**: before the first child could turn 6.
 
 ## Completion notes
+
+Cross cutting standard: [0009 align existing features with the intake pattern](../specs/slice-01/0009-align-existing-features-with-intake-pattern.md) captures the guided intake layer and test shape as the house pattern and lists the alignment tasks for home, children, settings, parent gate, and the shared contracts. All 10 alignment tasks are built on branch `feat/guided-intake`: the nine original tasks plus the mobile loader pattern (each feature loads through a dedicated `hooks/use-<feature>-loader.ts` hook behind a discriminated phase and a retry, matching intake). The spec is `In Progress` until review and merge. New features copy this standard; see the root `AGENTS.md` house pattern pointer.
 
 Heads up: ISS-005 (support resources per region) is open — you will supply an early childhood specialist number later (investment scope only for now); until then the UI shows a neutral "talk to a pediatrician or a trusted specialist" line. ISS-017 is settled for v1: Google Play only (Android only), so Apple/StoreKit concerns are skipped and no TestFlight tracking is needed for launch.
 

@@ -1,26 +1,17 @@
-﻿import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import { PGlite } from "@electric-sql/pglite";
+﻿import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { ClerkUserId, HomeRepository } from "../application/home";
 import { HomeChildNotFoundError } from "../application/home";
 import { relations } from "../../../db/schema/relations";
+import { applyAllMigrations } from "../../../db/schema/test-database";
 import { createHomeRepository } from "./repository";
 
 let pg: PGlite;
 let repository: HomeRepository;
 
 beforeAll(async () => {
-  pg = new PGlite();
-  const migration = await readFile(
-    resolve(
-      process.cwd(),
-      "migrations/20261219150402_model_v1_baseline/migration.sql",
-    ),
-    "utf8",
-  );
-  await pg.exec(migration.replaceAll("--> statement-breakpoint", ""));
+  pg = await applyAllMigrations();
   const database = drizzle({ client: pg, relations } as never);
   repository = createHomeRepository(
     database as unknown as Parameters<typeof createHomeRepository>[0],

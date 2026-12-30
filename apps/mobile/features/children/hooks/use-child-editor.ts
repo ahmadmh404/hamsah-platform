@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@clerk/expo";
 import { useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@/lib/api/request";
-import { createChild, deleteChild, fetchChild, updateChild } from "../api";
+import { createChild, deleteChild, updateChild } from "../api";
 import {
   buildChildPatch,
   emptyChildForm,
@@ -12,6 +12,7 @@ import {
   validateChildForm,
 } from "../lib/form";
 import { MAX_CHILDREN } from "../data/copy";
+import { useChildEditorLoader } from "./use-child-editor-loader";
 import type {
   ChildEditorCloseReason,
   ChildEditorPhase,
@@ -62,25 +63,35 @@ export function useChildEditor(
 ): UseChildEditorResult {
   const { getToken } = useAuth();
   const queryClient = useQueryClient();
-  // Clerk's getToken changes identity on every render; keep it in a ref so
-  // effects that fetch do not re-run in a loop on each render.
-  const getTokenRef = useRef(getToken);
-  useEffect(() => {
-    getTokenRef.current = getToken;
-  }, [getToken]);
   const mode = childId === null ? "add" : "edit";
-  const [phase, setPhase] = useState<ChildEditorPhase>(
-    mode === "add" ? "ready" : "loading",
+  const loader = useChildEditorLoader(childId, getToken);
+  const phase: ChildEditorPhase =
+    loader.phase.kind === "load_error"
+      ? "failed"
+      : loader.phase.kind === "not_found"
+        ? "missing"
+        : loader.phase.kind;
+  const loadedChild = loader.phase.kind === "ready" ? loader.phase.child : null;
+  // The form starts from the loaded child (or empty in add mode) and any edit
+  // is kept in `edited`. `values` and `initial` derive from these, so no effect
+  // has to sync state when the child arrives.
+  const initial = useMemo(
+    () => (loadedChild ? formFromChild(loadedChild) : emptyChildForm),
+    [loadedChild],
   );
-  const [values, setValues] = useState<ChildFormValues>(emptyChildForm);
-  const [initial, setInitial] = useState<ChildFormValues>(emptyChildForm);
+  const [edited, setEdited] = useState<ChildFormValues | null>(null);
+  const values = edited ?? initial;
+  const setValues = useCallback(
+    (update: (current: ChildFormValues) => ChildFormValues) =>
+      setEdited((current) => update(current ?? initial)),
+    [initial],
+  );
   const [attempted, setAttempted] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [saveFailure, setSaveFailure] = useState<SaveFailure>(null);
   const [deleteStatus, setDeleteStatus] = useState<DeleteStatus>("idle");
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [confirmingDiscard, setConfirmingDiscard] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const busy = useRef(false);
   const mounted = useRef(true);
 
@@ -90,31 +101,6 @@ export function useChildEditor(
       mounted.current = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (childId === null) return undefined;
-    let active = true;
-    fetchChild(getTokenRef.current, childId).then(
-      (loaded) => {
-        if (!active) return;
-        const form = formFromChild(loaded);
-        setValues(form);
-        setInitial(form);
-        setPhase("ready");
-      },
-      (error: unknown) => {
-        if (!active) return;
-        setPhase(
-          error instanceof ApiError && error.code === "not_found"
-            ? "missing"
-            : "failed",
-        );
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, [childId, attempt]);
 
   const invalidateChildQueries = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: ["children"] });
@@ -132,21 +118,21 @@ export function useChildEditor(
       setValues((current) => ({ ...current, firstName: name }));
       clearFailures();
     },
-    [clearFailures],
+    [clearFailures, setValues],
   );
   const setAge = useCallback(
     (age: ChildFormValues["ageYears"]) => {
       setValues((current) => ({ ...current, ageYears: age }));
       clearFailures();
     },
-    [clearFailures],
+    [clearFailures, setValues],
   );
   const setGender = useCallback(
     (gender: ChildFormValues["gender"]) => {
       setValues((current) => ({ ...current, gender }));
       clearFailures();
     },
-    [clearFailures],
+    [clearFailures, setValues],
   );
 
   const save = useCallback(() => {
@@ -251,7 +237,7 @@ export function useChildEditor(
       });
   }, [childId, getToken, invalidateChildQueries, onClose, requestGate]);
 
-  const retryLoad = useCallback(() => setAttempt((n) => n + 1), []);
+  const retryLoad = loader.retry;
   const errors = useMemo(
     () => (attempted ? validateChildForm(values) : {}),
     [attempted, values],

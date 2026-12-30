@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@clerk/expo";
-import { useQuery } from "@tanstack/react-query";
 import type { ChildSummary, QuietHours } from "@hamsa/contracts";
-import { fetchChildren } from "@/features/children/api";
 import { setSessionThemePreference } from "@/lib/app-theme-store";
-import { fetchSettings, updateSettings } from "../api";
+import { updateSettings } from "../api";
 import {
   applyChannel,
   applyQuietHours,
@@ -15,6 +13,7 @@ import {
   revertReminderEnabled,
   revertTheme,
 } from "../lib/view-model";
+import { useSettingsLoader } from "./use-settings-loader";
 import type { Settings, SettingsField, SettingsPhase } from "../types";
 
 export interface UseSettingsSheetResult {
@@ -39,9 +38,8 @@ const MAX_CHILDREN = 5;
  * that field, and only when no newer change to the same field exists.
  */
 export function useSettingsSheet(): UseSettingsSheetResult {
-  const { getToken, userId } = useAuth();
-  const sessionKey = userId ?? "signed-out";
-  const [attempt, setAttempt] = useState(0);
+  const { getToken } = useAuth();
+  const loader = useSettingsLoader(getToken);
   const [settings, setSettings] = useState<Settings | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const mounted = useRef(true);
@@ -59,22 +57,15 @@ export function useSettingsSheet(): UseSettingsSheetResult {
     };
   }, []);
 
-  const settingsQuery = useQuery({
-    queryKey: ["settings", sessionKey, "sheet", attempt],
-    queryFn: () => fetchSettings(getToken),
-  });
-  const childrenQuery = useQuery({
-    queryKey: ["children", sessionKey],
-    queryFn: () => fetchChildren(getToken),
-  });
-
-  const loadedSettings = settingsQuery.data ?? null;
+  const loadedSettings =
+    loader.phase.kind === "ready" ? loader.phase.settings : null;
   const currentSettings = settings ?? loadedSettings;
-  const phase: SettingsPhase = settingsQuery.isError
-    ? "failed"
-    : loadedSettings
-      ? "ready"
-      : "loading";
+  const phase: SettingsPhase =
+    loader.phase.kind === "load_error"
+      ? "failed"
+      : loader.phase.kind === "ready"
+        ? "ready"
+        : "loading";
 
   const change = useCallback(
     (
@@ -149,9 +140,9 @@ export function useSettingsSheet(): UseSettingsSheetResult {
     [change],
   );
 
-  const retryLoad = useCallback(() => setAttempt((n) => n + 1), []);
+  const retryLoad = loader.retry;
 
-  const children = childrenQuery.data?.items ?? [];
+  const children = loader.phase.kind === "ready" ? loader.phase.children : [];
 
   return {
     phase,
