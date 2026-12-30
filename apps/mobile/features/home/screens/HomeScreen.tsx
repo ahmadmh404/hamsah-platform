@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/expo";
 import { useRouter } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { HomeApiError, fetchChildren, fetchHome } from "../api";
+import { ApiError } from "@/lib/api/request";
+import { fetchChildren, fetchHome } from "../api";
 import { useHomeScreen, useHomeSelection } from "../hooks/use-home-screen";
 import { resolveSelectedChild } from "../lib/view-model";
 import { HomeScreenView } from "../components/organisms/HomeScreenView";
@@ -44,8 +45,7 @@ export default function HomeScreen() {
   });
 
   const unauthorized = [childrenQuery.error, homeQuery.error].some(
-    (error) =>
-      error instanceof HomeApiError && error.code === "unauthenticated",
+    (error) => error instanceof ApiError && error.code === "unauthenticated",
   );
 
   const { reset, snoozeCheckIn, setSelectedChildId } = selection;
@@ -79,6 +79,15 @@ export default function HomeScreen() {
       onRetryHome={() => void homeQuery.refetch()}
       onAddChild={() => router.push("/(parent)/child-editor")}
       onOpenSettings={() => router.push("/(parent)/settings")}
+      onStartIntake={
+        selectedChild
+          ? () =>
+              router.push({
+                pathname: "/(parent)/intake",
+                params: { childId: selectedChild.childId },
+              })
+          : undefined
+      }
     />
   );
 }

@@ -6,8 +6,7 @@ import { homeCopy } from "../../data/copy";
 
 /**
  * Pinned bottom action bar with the primary «موقف جديد» action, as drawn in
- * the Home design. The intake flow lands in a later slice, so the bar shows
- * the action and calls the provided handler when there is one.
+ * the Home design. It calls the provided handler when there is one.
  */
 export function BottomActionBar({
   disabled = false,

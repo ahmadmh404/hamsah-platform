@@ -8,6 +8,9 @@ import { ChildEditorScreen } from "@/features/children/screens/ChildEditorScreen
 import { SettingsScreen } from "@/features/settings/screens/SettingsScreen";
 import { ParentGateDialog } from "@/features/parent-gate";
 import type { HomeLoadState } from "@/features/home/types";
+import { IntakeScreen } from "@/features/intake/screens/IntakeScreen";
+import { SafetyPlaceholderScreen } from "@/features/safety/screens/SafetyPlaceholderScreen";
+import type { IntakeGateway } from "@/features/intake/types";
 
 const childA = {
   childId: "123e4567-e89b-42d3-a456-426614174000",
@@ -103,7 +106,19 @@ const readyState: HomeLoadState = {
   },
 };
 
-type Overlay = "none" | "home" | "editor" | "settings" | "gate";
+type Overlay =
+  "none" | "home" | "editor" | "settings" | "gate" | "intake" | "safety";
+
+const previewGateway: IntakeGateway = {
+  loadDraft: async () => null,
+  saveDraft: async () => undefined,
+  deleteDraft: async () => undefined,
+  submit: async () => ({
+    conversationId: "123e4567-e89b-42d3-a456-426614174100",
+    state: "safety_screening",
+    next: "safety_screen",
+  }),
+};
 
 export default function OverlaysPreviewScreen() {
   const [overlay, setOverlay] = useState<Overlay>("none");
@@ -174,10 +189,28 @@ export default function OverlaysPreviewScreen() {
     );
   }
 
+  if (overlay === "intake") {
+    return (
+      <IntakeScreen
+        child={childA}
+        gateway={previewGateway}
+        onExit={() => setOverlay("none")}
+        onSubmitted={() => setOverlay("safety")}
+        onReturnHome={() => setOverlay("none")}
+      />
+    );
+  }
+
+  if (overlay === "safety") {
+    return <SafetyPlaceholderScreen onReturnHome={() => setOverlay("none")} />;
+  }
+
   return (
     <View style={styles.menu}>
       <Text variant="title">Overlays preview</Text>
-      {(["home", "editor", "settings", "gate"] as const).map((item) => (
+      {(
+        ["home", "editor", "settings", "gate", "intake", "safety"] as const
+      ).map((item) => (
         <Pressable
           key={item}
           onPress={() => setOverlay(item)}

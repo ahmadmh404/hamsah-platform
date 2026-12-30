@@ -16,6 +16,7 @@ export interface HomeContentProps {
   readonly onRetryChildren: () => void;
   readonly onRetryHome: () => void;
   readonly onAddChild?: () => void;
+  readonly onStartIntake?: () => void;
 }
 
 /** Picks the body for the current Home state. */
@@ -71,6 +72,7 @@ export function HomeContent(props: HomeContentProps) {
           visibleHome={state.visibleHome}
           childName={displayChildName(state.selectedChild.firstName)}
           onSnoozeCheckIn={props.onSnoozeCheckIn}
+          onStartIntake={props.onStartIntake}
         />
       )}
     </View>
@@ -81,10 +83,12 @@ function ReadyHome({
   visibleHome,
   childName,
   onSnoozeCheckIn,
+  onStartIntake,
 }: {
   readonly visibleHome: HomeVisibleContent;
   readonly childName: string;
   readonly onSnoozeCheckIn: (conversationId: string) => void;
+  readonly onStartIntake?: () => void;
 }) {
   return (
     <ScrollView
@@ -96,6 +100,8 @@ function ReadyHome({
         <HomeStateCard
           title={homeCopy.emptyTitle}
           body={emptyBody(childName)}
+          action={onStartIntake ? homeCopy.newSituation : undefined}
+          onAction={onStartIntake}
           testID="home-empty"
         />
       ) : null}

@@ -25,6 +25,15 @@ import {
 import { createSettingsRoutes } from "./features/settings/presentation/route";
 import { createSettingsService } from "./features/settings/application/settings";
 import { createSettingsRepository } from "./features/settings/infrastructure/repository";
+import { createIntakeRoutes } from "./features/intake/presentation/route";
+import {
+  createIntakeService,
+  createSubmitRateLimiter,
+} from "./features/intake/application/intake";
+import {
+  createIntakeRepository,
+  createPassingScreeningPort,
+} from "./features/intake/infrastructure/repository";
 import { db } from "./db";
 
 const app = new Hono();
@@ -52,8 +61,16 @@ const parentGateService = createParentGateService({
   signer: gateTokenSigner,
 });
 const settingsService = createSettingsService(createSettingsRepository(db));
+const intakeClock = { now: () => new Date() };
+const intakeService = createIntakeService({
+  repository: createIntakeRepository(db),
+  screening: createPassingScreeningPort(),
+  rateLimiter: createSubmitRateLimiter(intakeClock),
+  clock: intakeClock,
+});
 app.route("/api/home", createHomeRoutes(getHome));
 app.route("/api/children", createChildrenRoutes(childrenService));
+app.route("/api/children", createIntakeRoutes(intakeService));
 app.route("/api/gate", createParentGateRoutes(parentGateService));
 app.route("/api/settings", createSettingsRoutes(settingsService));
 

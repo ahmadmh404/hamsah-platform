@@ -14,6 +14,7 @@ import {
   index,
 } from "drizzle-orm/pg-core";
 import { sql, eq } from "drizzle-orm";
+import type { IntakeDraftPayload } from "./intake-draft-payload";
 import {
   themeEnum,
   reminderChannelEnum,
@@ -296,9 +297,12 @@ export const conversations = pgTable(
       "conversations_template_version_check",
       sql`${t.templateVersion} IS NULL OR ${t.templateVersion} > 0`,
     ),
+    // Feature 7 records a passed screening result at submit while the
+    // conversation waits at the safety screening handoff state; feature 8
+    // keeps or narrows this pair when it owns post screening states.
     check(
       "conversations_safety_result_check",
-      sql`${t.safetyOutcome} IS NULL OR ${t.state} <> 'safety_screening'`,
+      sql`${t.safetyOutcome} IS NULL OR (${t.state} = 'safety_screening' AND ${t.safetyOutcome} = 'passed') OR (${t.state} <> 'safety_screening')`,
     ),
     check(
       "conversations_watch_requires_story_check",
@@ -394,13 +398,7 @@ export const intakeDrafts = pgTable(
       .notNull()
       .primaryKey(),
     payload: jsonb("payload")
-      .$type<{
-        ageAtSituation?: number;
-        triggerContext?: string;
-        behaviorType?: string;
-        parentReactions?: string[];
-        safetySignals?: string[];
-      }>()
+      .$type<IntakeDraftPayload>()
       .default(sql`'{}'::jsonb`)
       .notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })

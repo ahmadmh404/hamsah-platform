@@ -38,8 +38,14 @@
     "scenes": [
       { "caption": "كان الدب الصغير يلعب بالمكعبات.", "image": "bear-blocks" },
       { "caption": "قالت أمه: بقيت خمس دقائق.", "image": "bear-timer" },
-      { "caption": "غضب الدب قليلًا، ثم أخذ نفسًا هادئًا.", "image": "bear-breathe" },
-      { "caption": "وضع المكعبات في الصندوق، وذهبا معًا إلى العشاء.", "image": "bear-dinner" }
+      {
+        "caption": "غضب الدب قليلًا، ثم أخذ نفسًا هادئًا.",
+        "image": "bear-breathe"
+      },
+      {
+        "caption": "وضع المكعبات في الصندوق، وذهبا معًا إلى العشاء.",
+        "image": "bear-dinner"
+      }
     ]
   }
 }
