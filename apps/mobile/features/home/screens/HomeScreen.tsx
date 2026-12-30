@@ -1,11 +1,9 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/expo";
 import { useRouter } from "expo-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/lib/api/request";
-import { fetchChildren, fetchHome } from "../api";
-import { useHomeScreen, useHomeSelection } from "../hooks/use-home-screen";
-import { resolveSelectedChild } from "../lib/view-model";
+import { useQueryClient } from "@tanstack/react-query";
+import { useHomeLoader } from "../hooks/use-home-loader";
+import { useHomeSelection } from "../hooks/use-home-screen";
 import { HomeScreenView } from "../components/organisms/HomeScreenView";
 
 export default function HomeScreen() {
@@ -18,35 +16,14 @@ export default function HomeScreen() {
   const sessionKey = userId ?? "signed-out";
   const previousSession = useRef<string | null>(sessionKey);
 
-  const childrenQuery = useQuery({
-    queryKey: ["children", sessionKey],
-    queryFn: () => fetchChildren(getToken),
-    enabled: signedIn,
-  });
-
-  const children = childrenQuery.data?.items;
-  const selectedChild = children
-    ? resolveSelectedChild(children, selection.selectedChildId)
-    : undefined;
-
-  const homeQuery = useQuery({
-    queryKey: ["home", sessionKey, selectedChild?.childId ?? null],
-    queryFn: () => fetchHome(getToken, selectedChild?.childId),
-    enabled: signedIn && Boolean(selectedChild),
-  });
-
-  const state = useHomeScreen({
-    children,
-    childrenFailed: childrenQuery.isError,
-    home: homeQuery.data,
-    homeFailed: homeQuery.isError,
-    selectedChildId: selection.selectedChildId,
-    snoozedCheckInIds: selection.snoozedCheckInIds,
-  });
-
-  const unauthorized = [childrenQuery.error, homeQuery.error].some(
-    (error) => error instanceof ApiError && error.code === "unauthenticated",
-  );
+  const { state, selectedChild, unauthorized, retryChildren, retryHome } =
+    useHomeLoader({
+      signedIn,
+      sessionKey,
+      getToken,
+      selectedChildId: selection.selectedChildId,
+      snoozedCheckInIds: selection.snoozedCheckInIds,
+    });
 
   const { reset, snoozeCheckIn, setSelectedChildId } = selection;
 
@@ -75,8 +52,8 @@ export default function HomeScreen() {
       state={state}
       onSelectChild={setSelectedChildId}
       onSnoozeCheckIn={snoozeCheckIn}
-      onRetryChildren={() => void childrenQuery.refetch()}
-      onRetryHome={() => void homeQuery.refetch()}
+      onRetryChildren={retryChildren}
+      onRetryHome={retryHome}
       onAddChild={() => router.push("/(parent)/child-editor")}
       onOpenSettings={() => router.push("/(parent)/settings")}
       onStartIntake={
