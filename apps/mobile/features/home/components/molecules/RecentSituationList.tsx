@@ -1,8 +1,8 @@
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import type { RecentSituation } from "@hamsa/contracts";
 import { Card, Text } from "@/components/ui";
 import { useHamsahTheme } from "@/design/theme";
-import { spacing } from "@/design/tokens";
+import { radii, spacing } from "@/design/tokens";
 import {
   formatDayMonth,
   formatSituationTitle,
@@ -11,8 +11,10 @@ import {
 
 export function RecentSituationList({
   items,
+  onOpen,
 }: {
   readonly items: readonly RecentSituation[];
+  readonly onOpen?: (conversationId: string) => void;
 }) {
   const { colors } = useHamsahTheme();
   if (items.length === 0) return null;
@@ -27,9 +29,8 @@ export function RecentSituationList({
           item.behaviorType,
         );
         const date = formatDayMonth(item.createdAt);
-        return (
+        const row = (
           <View
-            key={item.conversationId}
             style={[
               styles.row,
               index > 0 && {
@@ -48,12 +49,30 @@ export function RecentSituationList({
             </Text>
           </View>
         );
+        return onOpen ? (
+          <Pressable
+            key={item.conversationId}
+            onPress={() => onOpen(item.conversationId)}
+            accessibilityRole="button"
+            accessibilityLabel={`${title}، ${date}`}
+            testID={`earlier-situation-${item.conversationId}`}
+            style={({ pressed }) => [
+              styles.pressable,
+              { opacity: pressed ? 0.7 : 1, borderRadius: radii.control },
+            ]}
+          >
+            {row}
+          </Pressable>
+        ) : (
+          <View key={item.conversationId}>{row}</View>
+        );
       })}
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
+  pressable: { minHeight: 48, justifyContent: "center" },
   row: {
     minHeight: 48,
     paddingVertical: spacing.sm,

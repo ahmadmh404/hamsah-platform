@@ -3,6 +3,7 @@ import { renderHook, waitFor, act } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ApiError } from "@/lib/api/request";
 import { fetchChildren, fetchHome } from "../api";
+import { fetchIntakeDraft } from "@/features/intake/api";
 import { useHomeLoader } from "./use-home-loader";
 
 jest.mock("../api", () => ({
@@ -11,8 +12,14 @@ jest.mock("../api", () => ({
   fetchHome: jest.fn(),
 }));
 
+jest.mock("@/features/intake/api", () => ({
+  ...jest.requireActual("@/features/intake/api"),
+  fetchIntakeDraft: jest.fn(),
+}));
+
 const mockFetchChildren = jest.mocked(fetchChildren);
 const mockFetchHome = jest.mocked(fetchHome);
+const mockFetchIntakeDraft = jest.mocked(fetchIntakeDraft);
 const getToken = jest.fn().mockResolvedValue("token");
 
 const child = {
@@ -43,6 +50,8 @@ function makeWrapper() {
 beforeEach(() => {
   mockFetchChildren.mockReset();
   mockFetchHome.mockReset();
+  mockFetchIntakeDraft.mockReset();
+  mockFetchIntakeDraft.mockResolvedValue({ draft: null });
 });
 
 describe("useHomeLoader", () => {

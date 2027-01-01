@@ -162,4 +162,38 @@ describe("buildHomeState", () => {
     expect(snoozed.visibleHome.checkIn).toBeNull();
     expect(snoozed.visibleHome.isEmpty).toBe(true);
   });
+
+  it("keeps the Home non-empty and flags hasDraft when a draft exists", () => {
+    const state = buildHomeState({
+      ...base,
+      children: [layla],
+      selectedChildId: null,
+      home: { ...firstRun, isFirstRun: false, selectedChildId: layla.childId },
+      hasDraft: true,
+    });
+    if (state.type !== "ready") throw new Error("expected ready state");
+    expect(state.visibleHome.hasDraft).toBe(true);
+    expect(state.visibleHome.isEmpty).toBe(false);
+  });
+
+  it("resolves the selected child to the stored id, not the first child", () => {
+    const state = buildHomeState({
+      ...base,
+      children: [layla, adam],
+      selectedChildId: adam.childId,
+      home: { ...returningHome, selectedChildId: adam.childId },
+    });
+    if (state.type !== "ready") throw new Error("expected ready state");
+    expect(state.selectedChild.childId).toBe(adam.childId);
+  });
+
+  it("never blocks Home once the children list has loaded", () => {
+    const state = buildHomeState({
+      ...base,
+      children: [layla],
+      selectedChildId: null,
+      home: returningHome,
+    });
+    expect(state.type).toBe("ready");
+  });
 });

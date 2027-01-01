@@ -13,6 +13,11 @@ export type IntakeLoadPhase =
 export interface UseIntakeLoaderOptions {
   readonly child: ChildSummary | null;
   readonly gateway: IntakeGateway;
+  /**
+   * When true, Home asked for a brand new situation (`fresh=1`). The wizard
+   * ignores any stored draft and drops it so the old answers never reappear.
+   */
+  readonly fresh?: boolean;
 }
 
 export interface UseIntakeLoaderResult {
@@ -29,12 +34,16 @@ export interface UseIntakeLoaderResult {
 export function useIntakeLoader({
   child,
   gateway,
+  fresh = false,
 }: UseIntakeLoaderOptions): UseIntakeLoaderResult {
-  const [phase, setPhase] = useState<IntakeLoadPhase>({ kind: "loading" });
+  const [phase, setPhase] = useState<IntakeLoadPhase>(() =>
+    fresh ? { kind: "ready", saved: null } : { kind: "loading" },
+  );
   const token = useRef(0);
 
   const load = useCallback(() => {
     if (!child) return;
+    if (fresh) return;
     const id = ++token.current;
     gateway.loadDraft().then(
       (saved) => {
@@ -46,15 +55,21 @@ export function useIntakeLoader({
         setPhase({ kind: "load_error" });
       },
     );
-  }, [child, gateway]);
+  }, [child, gateway, fresh]);
 
   useEffect(() => {
     if (!child) return;
+    // A fresh start drops any stored draft once; a delete failure must not
+    // block the parent from starting a new situation.
+    if (fresh) {
+      gateway.deleteDraft().catch(() => undefined);
+      return;
+    }
     load();
     return () => {
       token.current += 1;
     };
-  }, [child, load]);
+  }, [child, gateway, fresh, load]);
 
   const retry = useCallback(() => {
     setPhase({ kind: "loading" });

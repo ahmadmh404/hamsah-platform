@@ -40,11 +40,19 @@ jest.mock("react-native-reanimated", () => {
   return { default: { call: () => {} } };
 });
 
-jest.mock("expo-secure-store", () => ({
-  getItemAsync: jest.fn(),
-  setItemAsync: jest.fn(),
-  deleteItemAsync: jest.fn(),
-}));
+jest.mock("expo-secure-store", () => {
+  const store = new Map<string, string>();
+  return {
+    getItemAsync: jest.fn(async (key: string) => store.get(key) ?? null),
+    setItemAsync: jest.fn(async (key: string, value: string) => {
+      store.set(key, value);
+    }),
+    deleteItemAsync: jest.fn(async (key: string) => {
+      store.delete(key);
+    }),
+    __memStore: store,
+  };
+});
 
 jest.mock("expo-notifications", () => ({
   scheduleNotificationAsync: jest.fn(),

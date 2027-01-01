@@ -1,8 +1,11 @@
 import { useCallback, useState } from "react";
 
-/** In-memory Home interaction state: selection and local check-in snooze. */
+/**
+ * Home's local, in-session state: the check-in snooze set. The selected child
+ * lives in `useSelectedChild` because it must survive route remounts and
+ * app reloads.
+ */
 export function useHomeSelection() {
-  const [selectedChildId, setSelectedChildId] = useState<string | null>(null);
   const [snoozedCheckInIds, setSnoozedCheckInIds] = useState<
     ReadonlySet<string>
   >(() => new Set());
@@ -12,13 +15,10 @@ export function useHomeSelection() {
   }, []);
 
   const reset = useCallback(() => {
-    setSelectedChildId(null);
     setSnoozedCheckInIds(new Set());
   }, []);
 
   return {
-    selectedChildId,
-    setSelectedChildId,
     snoozedCheckInIds,
     snoozeCheckIn,
     reset,
