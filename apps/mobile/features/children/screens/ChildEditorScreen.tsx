@@ -11,6 +11,7 @@ import { useHamsahTheme } from "@/design/theme";
 import { spacing } from "@/design/tokens";
 import { useParentGate } from "@/features/parent-gate";
 import { ChildForm } from "../components/organisms/ChildForm";
+import { ChildEditorSkeleton } from "../components/organisms/ChildEditorSkeleton";
 import { ConfirmDialog } from "../components/molecules/ConfirmDialog";
 import { SideSheet } from "../components/molecules/SideSheet";
 import { childEditorCopy, sheetCopy } from "../data/copy";
@@ -98,29 +99,7 @@ export function ChildEditorScreen({
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {phase === "loading" ? (
-          <View
-            style={styles.skeleton}
-            testID="child-editor-skeleton"
-            accessible
-            accessibilityLabel={sheetCopy.loading}
-            accessibilityState={{ busy: true }}
-          >
-            <View
-              style={[styles.skeletonBlock, { backgroundColor: colors.muted }]}
-            />
-            <View
-              style={[
-                styles.skeletonBlock,
-                styles.skeletonTall,
-                { backgroundColor: colors.muted },
-              ]}
-            />
-            <View
-              style={[styles.skeletonBlock, { backgroundColor: colors.muted }]}
-            />
-          </View>
-        ) : null}
+        {phase === "loading" ? <ChildEditorSkeleton /> : null}
         {phase === "failed" ? (
           <View
             style={styles.message}
@@ -222,8 +201,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     gap: spacing.sm,
   },
-  skeleton: { gap: spacing.md, paddingVertical: spacing.md },
-  skeletonBlock: { height: 52, borderRadius: 12 },
-  skeletonTall: { height: 84 },
   message: { gap: spacing.md, paddingVertical: spacing.md },
 });

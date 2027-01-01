@@ -89,6 +89,7 @@ function readyState(
       recent: [],
     },
     visibleHome: {
+      hasDraft: false,
       activeSituation,
       checkIn: null,
       recent: [],
@@ -99,9 +100,10 @@ function readyState(
 }
 
 describe("parent home", () => {
-  it("loading: skeleton without chips", () => {
+  it("loading: skeleton with chip rail and no child switcher", () => {
     renderHome({ type: "loading" });
     expect(screen.getByTestId("home-loading")).toBeTruthy();
+    expect(screen.getByTestId("home-skeleton-chips")).toBeTruthy();
     expect(screen.queryByTestId("child-switcher")).toBeNull();
   });
 
@@ -155,6 +157,7 @@ describe("parent home", () => {
     });
     expect(screen.getByTestId("child-switcher")).toBeTruthy();
     expect(screen.getByTestId("home-loading")).toBeTruthy();
+    expect(screen.queryByTestId("home-skeleton-chips")).toBeNull();
     expect(screen.queryByTestId("active-situation-card")).toBeNull();
   });
 
@@ -162,6 +165,7 @@ describe("parent home", () => {
     const h = renderHome(
       readyState({
         visibleHome: {
+          hasDraft: false,
           activeSituation,
           checkIn: null,
           recent,
@@ -193,6 +197,7 @@ describe("parent home", () => {
     const h = renderHome(
       readyState({
         visibleHome: {
+          hasDraft: false,
           activeSituation: null,
           checkIn,
           recent: [],
@@ -213,6 +218,7 @@ describe("parent home", () => {
     renderHome(
       readyState({
         visibleHome: {
+          hasDraft: false,
           activeSituation: null,
           checkIn: null,
           recent: [],
@@ -242,6 +248,7 @@ describe("parent home", () => {
         children: five,
         selectedChild: longName,
         visibleHome: {
+          hasDraft: false,
           activeSituation: null,
           checkIn: null,
           recent: [],
@@ -265,6 +272,7 @@ describe("parent home", () => {
           ageYears: 3,
         },
         visibleHome: {
+          hasDraft: false,
           activeSituation: null,
           checkIn: null,
           recent: [],

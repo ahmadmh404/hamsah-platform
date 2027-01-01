@@ -1,11 +1,12 @@
 import { Redirect } from "expo-router";
 import { useAuth } from "@clerk/expo";
+import { AppLoadingScreen } from "@/features/app-state";
 
 export default function Index() {
   const { isSignedIn, isLoaded } = useAuth();
 
   if (!isLoaded) {
-    return null;
+    return <AppLoadingScreen />;
   }
 
   if (isSignedIn) {

@@ -14,7 +14,11 @@ export interface HomeScreenViewProps {
   readonly onRetryHome: () => void;
   readonly onAddChild?: () => void;
   readonly onOpenSettings?: () => void;
+  readonly onOpenHelp?: () => void;
   readonly onStartIntake?: () => void;
+  readonly hasDraft?: boolean;
+  readonly onResumeDraft?: () => void;
+  readonly onOpenSituation?: (conversationId: string) => void;
 }
 
 /** Screen frame: header plus the state-specific Home body. */
@@ -26,7 +30,11 @@ export function HomeScreenView({
   onRetryHome,
   onAddChild,
   onOpenSettings,
+  onOpenHelp,
   onStartIntake,
+  hasDraft,
+  onResumeDraft,
+  onOpenSituation,
 }: HomeScreenViewProps) {
   const showBottomBar =
     state.type === "ready" ||
@@ -39,7 +47,7 @@ export function HomeScreenView({
       scroll={false}
       contentContainerStyle={styles.screen}
     >
-      <HomeHeader onOpenSettings={onOpenSettings} />
+      <HomeHeader onOpenSettings={onOpenSettings} onOpenHelp={onOpenHelp} />
       <View style={styles.body}>
         <HomeContent
           state={state}
@@ -49,6 +57,9 @@ export function HomeScreenView({
           onRetryHome={onRetryHome}
           onAddChild={onAddChild}
           onStartIntake={onStartIntake}
+          hasDraft={hasDraft}
+          onResumeDraft={onResumeDraft}
+          onOpenSituation={onOpenSituation}
         />
       </View>
       {showBottomBar ? <BottomActionBar onPress={onStartIntake} /> : null}

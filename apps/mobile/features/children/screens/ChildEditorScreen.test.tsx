@@ -99,6 +99,25 @@ describe("ChildEditorScreen", () => {
     expect(screen.getByText("يمكنك إضافة 5 أطفال كحد أقصى.")).toBeTruthy();
   });
 
+  it("edit: shows the child editor skeleton mirroring the form while loading", async () => {
+    let resolveFetch: (value: typeof child) => void = () => undefined;
+    mockFetchChild.mockReturnValue(
+      new Promise<typeof child>((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
+    mount(childId);
+    const skeleton = screen.getByTestId("child-editor-skeleton");
+    expect(skeleton).toBeTruthy();
+    expect(skeleton.props.accessibilityState).toEqual({ busy: true });
+    expect(screen.getByTestId("child-editor-skeleton-age")).toBeTruthy();
+    expect(screen.getByTestId("child-editor-skeleton-gender")).toBeTruthy();
+    expect(screen.queryByTestId("child-name")).toBeNull();
+    resolveFetch(child);
+    expect(await screen.findByTestId("child-name")).toBeTruthy();
+    expect(screen.queryByTestId("child-editor-skeleton")).toBeNull();
+  });
+
   it("edit: loads and prefills the child, saves only changed fields", async () => {
     mockFetchChild.mockResolvedValue(child);
     mockUpdateChild.mockResolvedValue({ ...child, ageYears: 5 });

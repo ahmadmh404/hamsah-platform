@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { Button, Card, Text } from "@/components/ui";
+import { Button, Card, SkeletonBlock, Text } from "@/components/ui";
 import { useHamsahTheme } from "@/design/theme";
 import { radii, spacing } from "@/design/tokens";
 import { intakeCopy } from "../../data/copy";
@@ -87,38 +87,27 @@ export function IntakeLoadingCard({
   );
 }
 
-/** Calming skeleton that mirrors the shape of the target step while saving. */
-export function IntakeSkeleton({ kind }: { readonly kind: "step" | "review" }) {
-  const { colors } = useHamsahTheme();
+/**
+ * Calming skeleton that mirrors the proof-read step while it loads or saves
+ * (03_guided_intake_3): a question card with a short subtitle and four wide
+ * option rows. No shimmer.
+ */
+export function IntakeStepSkeleton() {
   return (
     <View
       accessible
-      accessibilityLabel={
-        kind === "review" ? intakeCopy.loadingSummary : intakeCopy.loadingStep
-      }
+      accessibilityLabel={intakeCopy.loadingStep}
       accessibilityState={{ busy: true }}
-      testID={kind === "review" ? "review-skeleton" : "step-skeleton"}
+      testID="step-skeleton"
     >
-      <Card>
-        <View style={styles.col}>
-          {[192, 144].map((width, index) => (
-            <View
-              key={width}
-              style={{
-                width,
-                height: index === 0 ? 28 : 16,
-                borderRadius: radii.pill,
-                backgroundColor: colors.muted,
-              }}
-            />
-          ))}
+      <Card style={styles.card} elevated>
+        <View style={styles.titleBlock}>
+          <SkeletonBlock width={192} height={28} />
+          <SkeletonBlock width={256} height={16} pill />
         </View>
-        <View style={styles.col}>
-          {Array.from({ length: kind === "review" ? 5 : 4 }, (_, index) => (
-            <View
-              key={index}
-              style={[styles.block, { backgroundColor: colors.muted }]}
-            />
+        <View style={styles.options}>
+          {[0, 1, 2, 3].map((index) => (
+            <SkeletonBlock key={index} height={56} />
           ))}
         </View>
       </Card>
@@ -126,7 +115,107 @@ export function IntakeSkeleton({ kind }: { readonly kind: "step" | "review" }) {
   );
 }
 
+/**
+ * Calming skeleton that mirrors the review step while it loads or submits
+ * (03_guided_intake_5_5_2): a header, a bordered five-row summary box, the
+ * note toggle, and the scope notice, all as muted bars.
+ */
+export function IntakeReviewSkeleton() {
+  const { colors } = useHamsahTheme();
+  return (
+    <View
+      accessible
+      accessibilityLabel={intakeCopy.loadingSummary}
+      accessibilityState={{ busy: true }}
+      testID="review-skeleton"
+    >
+      <Card style={styles.card} elevated>
+        <View style={styles.titleBlock}>
+          <SkeletonBlock width={128} height={24} pill />
+          <SkeletonBlock width={256} height={16} pill />
+        </View>
+        <View
+          style={[styles.summaryBox, { borderColor: colors.border }]}
+          testID="review-skeleton-summary"
+        >
+          {[
+            { label: 80, value: 96 },
+            { label: 56, value: 64 },
+            { label: 64, value: 128 },
+            { label: 80, value: 96 },
+            { label: 64, value: 112 },
+          ].map((row, index) => (
+            <View
+              key={index}
+              style={[
+                styles.summaryRow,
+                index > 0 && {
+                  borderTopWidth: StyleSheet.hairlineWidth,
+                  borderTopColor: colors.border,
+                },
+              ]}
+            >
+              <SkeletonBlock width={row.label} height={16} pill />
+              <SkeletonBlock width={row.value} height={16} pill />
+            </View>
+          ))}
+        </View>
+        <SkeletonBlock height={48} />
+        <View style={styles.notice}>
+          <SkeletonBlock width="100%" height={14} pill />
+          <SkeletonBlock width={80} height={14} pill />
+        </View>
+      </Card>
+    </View>
+  );
+}
+
+/** Back-compat dispatcher: `review` mirrors the summary card, `step` a question. */
+export function IntakeSkeleton({ kind }: { readonly kind: "step" | "review" }) {
+  return kind === "review" ? <IntakeReviewSkeleton /> : <IntakeStepSkeleton />;
+}
+
+/** Header frame while a step loads: back button, title, and the five progress dots. */
+export function IntakeHeaderSkeleton() {
+  const { colors } = useHamsahTheme();
+  return (
+    <View style={styles.skeletonHeader} testID="intake-header-skeleton">
+      <View style={styles.skeletonTitleRow}>
+        <SkeletonBlock width={48} height={48} pill />
+        <SkeletonBlock width={128} height={32} pill />
+      </View>
+      <View style={styles.skeletonDots}>
+        {[0, 1, 2, 3, 4].map((index) => (
+          <View
+            key={index}
+            style={[
+              styles.skeletonDot,
+              {
+                backgroundColor: index === 0 ? colors.secondary : colors.muted,
+              },
+            ]}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Full intake loading frame: header skeleton, step body skeleton, and a muted bottom bar. */
+export function IntakeLoadingView() {
+  return (
+    <View style={styles.loadingView} testID="intake-skeleton-view">
+      <IntakeHeaderSkeleton />
+      <View style={styles.loadingBody}>
+        <IntakeStepSkeleton />
+      </View>
+      <SkeletonBlock height={56} style={styles.loadingButton} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  card: { gap: spacing.md, padding: spacing.lg },
   header: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   icon: {
     width: 44,
@@ -136,6 +225,39 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   texts: { flex: 1, gap: spacing.xxs },
-  col: { gap: spacing.sm, paddingVertical: spacing.xs },
-  block: { width: "100%", height: 56, borderRadius: radii.control },
+  titleBlock: { gap: spacing.xs },
+  options: { gap: spacing.xs },
+  summaryBox: {
+    borderWidth: 1,
+    borderRadius: radii.control,
+    paddingHorizontal: spacing.md,
+  },
+  summaryRow: {
+    minHeight: 48,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.md,
+  },
+  notice: { gap: spacing.xs },
+  skeletonHeader: {
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.md,
+    gap: spacing.md,
+  },
+  skeletonTitleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.xs,
+  },
+  skeletonDots: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    paddingHorizontal: spacing.xs,
+  },
+  skeletonDot: { flex: 1, height: 10, borderRadius: radii.pill },
+  loadingView: { flex: 1 },
+  loadingBody: { flex: 1 },
+  loadingButton: { marginBottom: spacing.md },
 });

@@ -4,6 +4,7 @@ import type { HomeLoadState, HomeVisibleContent } from "../../types";
 import { displayChildName, emptyBody, homeCopy } from "../../data/copy";
 import { ChildSwitcher } from "../molecules/ChildSwitcher";
 import { CheckInCard } from "../molecules/CheckInCard";
+import { DraftResumeCard } from "../molecules/DraftResumeCard";
 import { HomeStateCard } from "../molecules/HomeStateCard";
 import { RecentSituationList } from "../molecules/RecentSituationList";
 import { SituationCard } from "../molecules/SituationCard";
@@ -11,12 +12,15 @@ import { HomeSkeleton } from "./HomeSkeleton";
 
 export interface HomeContentProps {
   readonly state: HomeLoadState;
+  readonly hasDraft?: boolean;
   readonly onSelectChild: (childId: string) => void;
   readonly onSnoozeCheckIn: (conversationId: string) => void;
   readonly onRetryChildren: () => void;
   readonly onRetryHome: () => void;
   readonly onAddChild?: () => void;
   readonly onStartIntake?: () => void;
+  readonly onResumeDraft?: () => void;
+  readonly onOpenSituation?: (conversationId: string) => void;
 }
 
 /** Picks the body for the current Home state. */
@@ -57,7 +61,7 @@ export function HomeContent(props: HomeContentProps) {
         onAddChild={props.onAddChild}
       />
       {state.type === "loading_home" ? (
-        <HomeSkeleton />
+        <HomeSkeleton showChips={false} />
       ) : state.type === "home_error" ? (
         <HomeStateCard
           title={homeCopy.errorTitle}
@@ -73,6 +77,8 @@ export function HomeContent(props: HomeContentProps) {
           childName={displayChildName(state.selectedChild.firstName)}
           onSnoozeCheckIn={props.onSnoozeCheckIn}
           onStartIntake={props.onStartIntake}
+          onResumeDraft={props.onResumeDraft}
+          onOpenSituation={props.onOpenSituation}
         />
       )}
     </View>
@@ -84,11 +90,15 @@ function ReadyHome({
   childName,
   onSnoozeCheckIn,
   onStartIntake,
+  onResumeDraft,
+  onOpenSituation,
 }: {
   readonly visibleHome: HomeVisibleContent;
   readonly childName: string;
   readonly onSnoozeCheckIn: (conversationId: string) => void;
   readonly onStartIntake?: () => void;
+  readonly onResumeDraft?: () => void;
+  readonly onOpenSituation?: (conversationId: string) => void;
 }) {
   return (
     <ScrollView
@@ -96,6 +106,9 @@ function ReadyHome({
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
+      {visibleHome.hasDraft ? (
+        <DraftResumeCard onResume={onResumeDraft} />
+      ) : null}
       {visibleHome.isEmpty ? (
         <HomeStateCard
           title={homeCopy.emptyTitle}
@@ -106,7 +119,10 @@ function ReadyHome({
         />
       ) : null}
       {visibleHome.activeSituation ? (
-        <SituationCard situation={visibleHome.activeSituation} />
+        <SituationCard
+          situation={visibleHome.activeSituation}
+          onOpen={onOpenSituation}
+        />
       ) : null}
       {visibleHome.checkIn ? (
         <CheckInCard
@@ -114,7 +130,10 @@ function ReadyHome({
           onSnooze={onSnoozeCheckIn}
         />
       ) : null}
-      <RecentSituationList items={visibleHome.recent} />
+      <RecentSituationList
+        items={visibleHome.recent}
+        onOpen={onOpenSituation}
+      />
     </ScrollView>
   );
 }

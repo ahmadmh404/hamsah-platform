@@ -45,8 +45,8 @@ jest.mock("expo-router", () => {
   return { Stack: Object.assign(Stack, { Screen: StackScreen }) };
 });
 
-import { render, screen } from "@testing-library/react-native";
-import RootLayout from "../_layout";
+import { fireEvent, render, screen } from "@testing-library/react-native";
+import RootLayout, { ErrorBoundary, SuspenseFallback } from "../_layout";
 
 describe("RootLayout", () => {
   it("renders the dev preview screens as flat Stack children", () => {
@@ -65,6 +65,20 @@ describe("RootLayout", () => {
     } finally {
       world.__DEV__ = previousDev;
     }
+  });
+
+  it("shows the app loading screen as the route Suspense fallback", () => {
+    render(<SuspenseFallback />);
+    expect(screen.getByTestId("app-loading-screen")).toBeTruthy();
+  });
+
+  it("shows the global error screen and retries from the route ErrorBoundary", () => {
+    const retry = jest.fn().mockResolvedValue(undefined);
+    render(<ErrorBoundary error={new Error("boom")} retry={retry} />);
+    expect(screen.getByTestId("app-error-screen")).toBeTruthy();
+    expect(screen.getByText("حدث أمر غير متوقع")).toBeTruthy();
+    fireEvent.press(screen.getByTestId("app-error-retry"));
+    expect(retry).toHaveBeenCalledTimes(1);
   });
 
   it("mounts a single ClerkProvider so the provider is not duplicated", () => {

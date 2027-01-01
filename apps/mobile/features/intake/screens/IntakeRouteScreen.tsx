@@ -1,5 +1,4 @@
 import { useCallback, useMemo } from "react";
-import { StyleSheet } from "react-native";
 import { useAuth } from "@clerk/expo";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -11,17 +10,18 @@ import {
   saveIntakeDraft,
   submitIntake,
 } from "../api";
-import { intakeCopy } from "../data/copy";
 import type { IntakeGateway } from "../types";
-import {
-  IntakeLoadingCard,
-  StateMessageCard,
-} from "../components/organisms/IntakeSkeletons";
+import { IntakeLoadingView } from "../components/organisms/IntakeSkeletons";
 import { IntakeScreen } from "./IntakeScreen";
 
 function parseChildId(value: string | string[] | undefined): string | null {
   const raw = Array.isArray(value) ? value[0] : value;
   return typeof raw === "string" && raw.length > 0 ? raw : null;
+}
+
+function parseFlag(value: string | string[] | undefined): boolean {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return raw === "1" || raw === "true";
 }
 
 const missingChildGateway: IntakeGateway = {
@@ -33,18 +33,20 @@ const missingChildGateway: IntakeGateway = {
   },
 };
 
-/** Loading card shown while the children list is cold. */
+/** Step skeleton shown while the children list is cold. */
 function ChildLoading() {
   return (
-    <Screen testID="intake-child-loading" contentContainerStyle={styles.center}>
-      <IntakeLoadingCard
-        testID="intake-child-loading-card"
-        title={intakeCopy.loadingStep}
-        body={intakeCopy.loadingSummary}
-      />
+    <Screen
+      testID="intake-child-loading"
+      scroll={false}
+      contentContainerStyle={stylesLoading}
+    >
+      <IntakeLoadingView />
     </Screen>
   );
 }
+
+const stylesLoading = { flex: 1, gap: 0, paddingBottom: 0 } as const;
 
 /**
  * Route screen: resolves the selected child from the children query cache,
@@ -52,8 +54,13 @@ function ChildLoading() {
  * API client to the child and the Clerk token.
  */
 export default function IntakeRouteScreen() {
-  const params = useLocalSearchParams<{ childId?: string }>();
+  const params = useLocalSearchParams<{
+    childId?: string;
+    fresh?: string;
+    resume?: string;
+  }>();
   const childId = parseChildId(params.childId);
+  const fresh = parseFlag(params.fresh);
   const router = useRouter();
   const { isLoaded, isSignedIn, getToken, userId } = useAuth();
   const signedIn = isLoaded && Boolean(isSignedIn);
@@ -120,13 +127,10 @@ export default function IntakeRouteScreen() {
     <IntakeScreen
       child={child}
       gateway={gateway}
+      fresh={fresh}
       onExit={returnHome}
       onSubmitted={onSubmitted}
       onReturnHome={returnHome}
     />
   );
 }
-
-const styles = StyleSheet.create({
-  center: { flex: 1, justifyContent: "center" },
-});

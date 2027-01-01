@@ -8,7 +8,7 @@ import {
   IBMPlexSansArabic_600SemiBold,
 } from "@expo-google-fonts/ibm-plex-sans-arabic";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { Stack, type ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import {
@@ -23,6 +23,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useHamsahTheme } from "@/design/theme";
 import { AppThemeProvider } from "@/lib/app-theme";
 import { Providers } from "@/lib/providers";
+import { AppErrorScreen, AppLoadingScreen } from "@/features/app-state";
 import { ParentGateProvider } from "@/features/parent-gate";
 import { enforceNativeRtl } from "@/lib/rtl";
 import "../global.css";
@@ -46,7 +47,7 @@ function RoutedApp() {
     }
   }, [ready]);
 
-  if (!ready) return null;
+  if (!ready) return <AppLoadingScreen />;
 
   return (
     <SafeAreaProvider>
@@ -130,3 +131,13 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   rtlRoot: { flex: 1 },
 });
+
+/** Route-level loading screen while a route chunk suspends (app_2). */
+export function SuspenseFallback() {
+  return <AppLoadingScreen />;
+}
+
+/** Global route error screen for unexpected app errors (app_1). */
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return <AppErrorScreen onRetry={() => void retry()} />;
+}
