@@ -94,7 +94,29 @@ export function createIntakeRoutes(service: IntakeService) {
           },
           input.data.optionalNote ?? null,
         );
-        return c.json(SubmitIntakeResponseSchema.parse(result), 201);
+        // Screening log: the conversation id, the decision code and the reason
+        // category only. Never the note, a matched term, the child name or a
+        // Clerk id (spec 0010 AC-14).
+        console.info(
+          JSON.stringify({
+            level: "screening",
+            requestId: c.get("requestId"),
+            conversationId: result.conversationId,
+            decision: result.screening.outcome,
+            reasonCategory:
+              result.screening.outcome === "redirected"
+                ? result.screening.reasonCategory
+                : null,
+          }),
+        );
+        return c.json(
+          SubmitIntakeResponseSchema.parse({
+            conversationId: result.conversationId,
+            state: result.state,
+            next: result.next,
+          }),
+          201,
+        );
       } catch (error) {
         if (error instanceof IntakeChildNotFoundError)
           throw new NotFoundError(CHILD_NOT_FOUND_MESSAGE);

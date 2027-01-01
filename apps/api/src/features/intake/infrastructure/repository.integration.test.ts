@@ -62,7 +62,7 @@ async function seedParentAndChild(clerkUser: string, firstName = "ليلى") {
 
 function makeService() {
   const repository = createIntakeRepository(db);
-  const screen = vi.fn().mockResolvedValue("passed" as const);
+  const screen = vi.fn().mockResolvedValue({ outcome: "passed" } as const);
   const clock = { now: () => new Date("2026-12-29T10:00:00.000Z") };
   const service = createIntakeService({
     repository,

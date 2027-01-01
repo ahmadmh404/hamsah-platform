@@ -15,7 +15,7 @@ export function corsMiddleware(env: CorsEnv = process.env) {
 
   return cors({
     origin: [...DEV_CORS_ORIGINS],
-    allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization", "X-Gate-Token"],
     credentials: false,
     maxAge: 600,

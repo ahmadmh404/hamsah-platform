@@ -62,6 +62,22 @@ describe("corsMiddleware", () => {
     ).toContain("x-gate-token");
   });
 
+  it("allows the PUT preflight for the intake draft save", async () => {
+    const response = await appWithCors("development").request("/ping", {
+      method: "OPTIONS",
+      headers: {
+        Origin: "http://localhost:8081",
+        "Access-Control-Request-Method": "PUT",
+        "Access-Control-Request-Headers": "authorization,content-type",
+      },
+    });
+
+    expect(response.status).toBe(204);
+    expect(response.headers.get("Access-Control-Allow-Methods")).toContain(
+      "PUT",
+    );
+  });
+
   it("does not allow another origin and is disabled in production", async () => {
     const foreign = await appWithCors("development").request("/ping", {
       headers: { Origin: "http://evil.example" },

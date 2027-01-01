@@ -9,11 +9,7 @@ import {
 import type { IntakeDraftPayload } from "../../../db/schema/intake-draft-payload";
 import { relations } from "../../../db/schema/relations";
 import { parentId } from "../../home/application/home";
-import type {
-  IntakeDraft,
-  IntakeRepository,
-  ScreeningPort,
-} from "../application/intake";
+import type { IntakeDraft, IntakeRepository } from "../application/intake";
 
 type IntakeDatabase = NodePgDatabase<typeof relations>;
 
@@ -99,17 +95,19 @@ export function createIntakeRepository(
           .where(and(eq(children.parentId, ownerId), eq(children.id, childId)))
           .limit(1);
         if (owned.length === 0) return null;
+        const redirected = input.decision.outcome === "redirected";
         const inserted = await tx
           .insert(conversations)
           .values({
             childId,
-            state: "safety_screening",
+            state: redirected ? "redirected" : "safety_screening",
             triggerContext: input.submission.triggerContext,
             behaviorType: input.submission.behaviorType,
             parentReactions: [...input.submission.parentReactions],
             safetySignals: [...input.submission.safetySignals],
             ageAtSituation: input.submission.ageAtSituation,
-            safetyOutcome: input.safetyOutcome,
+            safetyOutcome: input.decision.outcome,
+            reasonCategory: redirected ? input.decision.reasonCategory : null,
           })
           .returning({ id: conversations.id });
         const conversationId = inserted[0]?.id;
@@ -118,15 +116,6 @@ export function createIntakeRepository(
         await tx.delete(intakeDrafts).where(eq(intakeDrafts.childId, childId));
         return conversationId;
       });
-    },
-  };
-}
-
-/** Feature 7 placeholder: every submission passes until feature 8 ships the real screen. */
-export function createPassingScreeningPort(): ScreeningPort {
-  return {
-    async screen() {
-      return "passed";
     },
   };
 }

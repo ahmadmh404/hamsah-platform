@@ -38,6 +38,7 @@ function makeService(overrides: Partial<IntakeService> = {}): IntakeService {
       conversationId,
       state: "safety_screening",
       next: "safety_screen",
+      screening: { outcome: "passed" },
     }),
     ...overrides,
   };

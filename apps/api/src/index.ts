@@ -30,10 +30,12 @@ import {
   createIntakeService,
   createSubmitRateLimiter,
 } from "./features/intake/application/intake";
-import {
-  createIntakeRepository,
-  createPassingScreeningPort,
-} from "./features/intake/infrastructure/repository";
+import { createIntakeRepository } from "./features/intake/infrastructure/repository";
+import { createSafetyRoutes } from "./features/safety/presentation/route";
+import { createSafetyService } from "./features/safety/application/safety";
+import { createSafetyRepository } from "./features/safety/infrastructure/repository";
+import { createRuleScreeningPort } from "./features/safety/application/safety";
+import { loadSafetyTerms } from "./features/safety/infrastructure/term-list";
 import { db } from "./db";
 
 const app = new Hono();
@@ -62,15 +64,22 @@ const parentGateService = createParentGateService({
 });
 const settingsService = createSettingsService(createSettingsRepository(db));
 const intakeClock = { now: () => new Date() };
+// The term list is validated at import time: a missing or malformed list is a
+// loud boot failure, never a silent pass (spec 0010 AC-13).
+const safetyTerms = loadSafetyTerms();
 const intakeService = createIntakeService({
   repository: createIntakeRepository(db),
-  screening: createPassingScreeningPort(),
+  screening: createRuleScreeningPort(safetyTerms),
   rateLimiter: createSubmitRateLimiter(intakeClock),
   clock: intakeClock,
+});
+const safetyService = createSafetyService({
+  repository: createSafetyRepository(db),
 });
 app.route("/api/home", createHomeRoutes(getHome));
 app.route("/api/children", createChildrenRoutes(childrenService));
 app.route("/api/children", createIntakeRoutes(intakeService));
+app.route("/api/situations", createSafetyRoutes(safetyService));
 app.route("/api/gate", createParentGateRoutes(parentGateService));
 app.route("/api/settings", createSettingsRoutes(settingsService));
 
