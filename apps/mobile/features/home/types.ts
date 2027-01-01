@@ -7,6 +7,7 @@ import type {
 } from "@hamsa/contracts";
 
 export interface HomeVisibleContent {
+  readonly hasDraft: boolean;
   readonly activeSituation: ActiveSituation | null;
   readonly checkIn: CheckInReminder | null;
   readonly recent: readonly RecentSituation[];

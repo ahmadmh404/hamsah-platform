@@ -33,15 +33,32 @@ export interface ScreeningRequest {
 
 export type ScreeningOutcome = "passed" | "redirected";
 
-/** Feature 8 replaces this port with the real rule based screen. */
+/** Closed set of redirect reasons written by the screen (spec 0010). */
+export type ScreeningReasonCategory =
+  | "safety_concern"
+  | "professional_support_suggested"
+  | "age_out_of_scope"
+  | "template_unavailable";
+
+/** The full screening decision: outcome, and a category when redirected. */
+export type ScreeningDecision =
+  | { readonly outcome: "passed" }
+  | {
+      readonly outcome: "redirected";
+      readonly reasonCategory: ScreeningReasonCategory;
+    };
+
+/** Feature 8 replaced the passing stub with the real rule based screen. */
 export interface ScreeningPort {
-  screen(request: ScreeningRequest): Promise<ScreeningOutcome>;
+  screen(request: ScreeningRequest): Promise<ScreeningDecision>;
 }
 
 export interface SubmitIntakeResult {
   readonly conversationId: string;
   readonly state: "safety_screening";
   readonly next: "safety_screen";
+  /** Internal screening decision for the route's structured log; never serialized. */
+  readonly screening: ScreeningDecision;
 }
 
 export interface IntakeRepository {
@@ -65,7 +82,7 @@ export interface IntakeRepository {
     childId: ChildId,
     input: {
       readonly submission: IntakeSubmission;
-      readonly safetyOutcome: ScreeningOutcome;
+      readonly decision: ScreeningDecision;
     },
   ): Promise<string | null>;
 }
@@ -271,20 +288,22 @@ export function createIntakeService(
       if (!rateLimiter.consume(owner)) throw new IntakeRateLimitedError();
       // The note is passed to the screening port in memory only and dropped
       // before any persistence call.
-      const safetyOutcome = await screening.screen({
+      const decision = await screening.screen({
         ...submission,
         optionalNote,
       });
+
       const conversationId = await repository.createConversationAndClearDraft(
         owner,
         child,
-        { submission, safetyOutcome },
+        { submission, decision },
       );
       if (!conversationId) throw new IntakeChildNotFoundError();
       return {
         conversationId,
         state: "safety_screening",
         next: "safety_screen",
+        screening: decision,
       };
     },
   };

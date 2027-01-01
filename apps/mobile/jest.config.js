@@ -1,7 +1,10 @@
 module.exports = {
   preset: "jest-expo",
   setupFiles: ["<rootDir>/jest.setup.ts"],
-  setupFilesAfterEnv: ["@testing-library/react-native/matchers"],
+  setupFilesAfterEnv: [
+    "@testing-library/react-native/matchers",
+    "<rootDir>/jest.setup-after-env.ts",
+  ],
 
   transformIgnorePatterns: [
     "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|react-native-safe-area-context|expo|@expo|@expo-google-fonts|expo-modules-core|react-native-css-interop|nativewind|@gorhom|@testing-library)/)",

@@ -86,6 +86,21 @@ describe("IntakeScreen", () => {
     expect(onReturnHome).toHaveBeenCalled();
   });
 
+  it("shows the intake step skeleton while the draft loads", async () => {
+    const gateway = makeGateway({
+      loadDraft: jest.fn(() => new Promise(() => undefined)),
+    });
+    mount(gateway);
+    expect(await screen.findByTestId("intake-loading")).toBeTruthy();
+    expect(screen.getByTestId("step-skeleton")).toBeTruthy();
+    expect(screen.getByTestId("intake-header-skeleton")).toBeTruthy();
+    expect(
+      screen.getByTestId("step-skeleton").props.accessibilityState,
+    ).toEqual({
+      busy: true,
+    });
+  });
+
   it("shows a calm retry with a start fresh option on draft load failure", async () => {
     const gateway = makeGateway({
       loadDraft: jest
@@ -259,6 +274,38 @@ describe("IntakeScreen", () => {
     resolveSave();
     await inStep(2);
     expect(saveDraft).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows the review skeleton while saving the move from step 4 to review", async () => {
+    let resolveSave: () => void = () => undefined;
+    const saveDraft = jest.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveSave = resolve;
+        }),
+    );
+    mount(
+      makeGateway({
+        saveDraft,
+        loadDraft: jest.fn().mockResolvedValue({
+          ageAtSituation: 4,
+          triggerContext: "sleep",
+          behaviorType: "stall_bedtime",
+          parentReactions: ["yelled"],
+        }),
+      }),
+    );
+    await inStep(4);
+    press("option-none");
+    press("intake-primary-button");
+    expect(await screen.findByTestId("review-skeleton")).toBeTruthy();
+    expect(screen.getByTestId("review-skeleton-summary")).toBeTruthy();
+    expect(
+      screen.getByTestId("review-skeleton").props.accessibilityState,
+    ).toEqual({ busy: true });
+    resolveSave();
+    await inStep(5);
+    expect(screen.queryByTestId("review-skeleton")).toBeNull();
   });
 
   it("a failed save keeps the answers and leaves retry on the target step", async () => {

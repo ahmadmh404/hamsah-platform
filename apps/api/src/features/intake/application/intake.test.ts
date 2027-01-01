@@ -61,7 +61,7 @@ describe("intake service", () => {
     });
     const service = createIntakeService({
       repository,
-      screening: { screen: vi.fn().mockResolvedValue("passed") },
+      screening: { screen: vi.fn().mockResolvedValue({ outcome: "passed" }) },
       rateLimiter: createSubmitRateLimiter(makeClock()),
       clock: makeClock(),
     });
@@ -76,7 +76,7 @@ describe("intake service", () => {
 
     const empty = createIntakeService({
       repository: makeRepository(),
-      screening: { screen: vi.fn().mockResolvedValue("passed") },
+      screening: { screen: vi.fn().mockResolvedValue({ outcome: "passed" }) },
       rateLimiter: createSubmitRateLimiter(makeClock()),
       clock: makeClock(),
     });
@@ -89,7 +89,7 @@ describe("intake service", () => {
     });
     const service = createIntakeService({
       repository,
-      screening: { screen: vi.fn().mockResolvedValue("passed") },
+      screening: { screen: vi.fn().mockResolvedValue({ outcome: "passed" }) },
       rateLimiter: createSubmitRateLimiter(makeClock()),
       clock: makeClock(),
     });
@@ -114,7 +114,7 @@ describe("intake service", () => {
     const repository = makeRepository();
     const service = createIntakeService({
       repository,
-      screening: { screen: vi.fn().mockResolvedValue("passed") },
+      screening: { screen: vi.fn().mockResolvedValue({ outcome: "passed" }) },
       rateLimiter: createSubmitRateLimiter(clock),
       clock,
     });
@@ -133,7 +133,7 @@ describe("intake service", () => {
 
   it("passes the note only to the screening port and never to the repository", async () => {
     const repository = makeRepository();
-    const screen = vi.fn().mockResolvedValue("passed");
+    const screen = vi.fn().mockResolvedValue({ outcome: "passed" });
     const service = createIntakeService({
       repository,
       screening: { screen } as ScreeningPort,
@@ -155,6 +155,7 @@ describe("intake service", () => {
       conversationId: "123e4567-e89b-42d3-a456-4266141740aa",
       state: "safety_screening",
       next: "safety_screen",
+      screening: { outcome: "passed" },
     });
   });
 
@@ -172,7 +173,7 @@ describe("intake service", () => {
   });
 
   it("maps a rejected submission to a rate limited error without screening", async () => {
-    const screen = vi.fn().mockResolvedValue("passed");
+    const screen = vi.fn().mockResolvedValue({ outcome: "passed" });
     const clock = makeClock(new Date("2026-12-29T10:05:00.000Z"));
     const limiter = createSubmitRateLimiter(clock);
     for (let index = 0; index < 10; index += 1) limiter.consume(owner);

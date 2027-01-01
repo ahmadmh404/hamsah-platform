@@ -96,6 +96,14 @@ export const safetyOutcomeEnum = pgEnum("safety_outcome", [
   "redirected",
 ]);
 
+/** Closed set of reasons a conversation leaves the normal path (spec 0010). */
+export const safetyReasonCategoryEnum = pgEnum("safety_reason_category", [
+  "safety_concern",
+  "professional_support_suggested",
+  "age_out_of_scope",
+  "template_unavailable",
+]);
+
 export const storyAssetStatusEnum = pgEnum("story_asset_status", [
   "queued",
   "rendering",

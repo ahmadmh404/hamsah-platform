@@ -9,8 +9,20 @@ import { SettingsScreen } from "@/features/settings/screens/SettingsScreen";
 import { ParentGateDialog } from "@/features/parent-gate";
 import type { HomeLoadState } from "@/features/home/types";
 import { IntakeScreen } from "@/features/intake/screens/IntakeScreen";
-import { SafetyPlaceholderScreen } from "@/features/safety/screens/SafetyPlaceholderScreen";
+import { SafetyScreen } from "@/features/safety/screens/SafetyScreen";
 import type { IntakeGateway } from "@/features/intake/types";
+
+const previewSafetyLoader = async () => ({
+  conversationId: "123e4567-e89b-42d3-a456-4266141740aa",
+  childId: childA.childId,
+  state: "redirected" as const,
+  safetyOutcome: "redirected" as const,
+  reasonCategory: "safety_concern" as const,
+  messageTemplateId: "safety_concern_v1",
+  resources: [],
+  canEditAnswers: true,
+  childFirstName: childA.firstName,
+});
 
 const childA = {
   childId: "123e4567-e89b-42d3-a456-426614174000",
@@ -67,6 +79,7 @@ const readyState: HomeLoadState = {
     ],
   },
   visibleHome: {
+    hasDraft: false,
     activeSituation: {
       conversationId: "123e4567-e89b-42d3-a456-426614174100",
       childFirstName: "ليلى",
@@ -202,7 +215,15 @@ export default function OverlaysPreviewScreen() {
   }
 
   if (overlay === "safety") {
-    return <SafetyPlaceholderScreen onReturnHome={() => setOverlay("none")} />;
+    return (
+      <SafetyScreen
+        conversationId="123e4567-e89b-42d3-a456-4266141740aa"
+        loader={previewSafetyLoader}
+        onEditAnswers={() => setOverlay("none")}
+        onGoHome={() => setOverlay("none")}
+        onOpenResource={() => undefined}
+      />
+    );
   }
 
   return (

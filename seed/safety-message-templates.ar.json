@@ -1,0 +1,29 @@
+{
+  "status": "Reviewed copy for the safety support screen (feature 8). Calm, no blame, no alarm, no red. Server owns the id; the mobile client renders the same text by id.",
+  "templates": {
+    "safety_concern_v1": {
+      "reasonCategory": "safety_concern",
+      "title": "نحتاج أن نتوقف هنا",
+      "opening": "شكرًا لأنك شاركتنا ما تمرّ به الآن؛ سلامتك وسلامة عائلتك هما الأهم دائمًا.",
+      "scope": "تقدّم همسة أفكارًا تربوية يومية هادئة، لكنها لا تغني عن الدعم الطبي أو النفسي أو الطارئ المتخصص."
+    },
+    "professional_support_v1": {
+      "reasonCategory": "professional_support_suggested",
+      "title": "قد يفيدك دعم متخصص",
+      "opening": "شكرًا لأنك شاركتنا ما حدث؛ ما وصفته يستحق اهتمامًا أوسع من فكرة يومية.",
+      "scope": "تقدّم همسة أفكارًا تربوية يومية هادئة، ويمكن لمختص أن يرافقك بما يناسب أسرتك."
+    },
+    "age_out_of_scope_v1": {
+      "reasonCategory": "age_out_of_scope",
+      "title": "هذا العمر خارج نطاق همسة حاليًا",
+      "opening": "نقدّر مشاركتك لما حدث مع طفلك.",
+      "scope": "تقدّم همسة أفكارًا تربوية للأعمار من 3 إلى 5 سنوات، ويمكنك تعديل اختياراتك إن كان هناك خطأ."
+    },
+    "template_unavailable_v1": {
+      "reasonCategory": "template_unavailable",
+      "title": "لا يوجد إرشاد لهذا الموقف بعد",
+      "opening": "نقدّر مشاركتك لما حدث، لكن لا يتوفر لدينا إرشاد مناسب لهذا الوصف حاليًا.",
+      "scope": "تقدّم همسة أفكارًا تربوية يومية هادئة للمواقف المعتادة، ويمكنك تعديل اختياراتك لتجربة وصف أقرب."
+    }
+  }
+}

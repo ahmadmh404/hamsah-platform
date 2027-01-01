@@ -1,0 +1,64 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b4ab5ad9-aba8-4c75-8fff-1fb35eb3b288",
+  "prevIds": ["43b65412-1792-4183-b5b6-d6f7e5fcf369"],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "safety_reason_category"],
+      "writes": [
+        "s|enum|public.safety_reason_category",
+        "n|enum|public.safety_reason_category",
+        "e|enum|public.safety_reason_category",
+        "n|type|public.safety_reason_category"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "conversations",
+        "reason_category"
+      ],
+      "writes": [
+        "s|colprop|public.conversations.reason_category.type",
+        "s|colprop|public.conversations.reason_category.default"
+      ],
+      "reads": [
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.conversations.reason_category",
+        "n|enum|public.safety_reason_category"
+      ],
+      "sqlHash": "f4e0b29d2ff169d4"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "safety_reason_category",
+        "values": [
+          "safety_concern",
+          "professional_support_suggested",
+          "age_out_of_scope",
+          "template_unavailable"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"conversations\",\"reason_category\"]",
+      "set": {
+        "type": "safety_reason_category",
+        "typeSchema": "public"
+      }
+    }
+  ]
+}

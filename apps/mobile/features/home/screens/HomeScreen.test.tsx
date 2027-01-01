@@ -19,6 +19,11 @@ jest.mock("../api", () => ({
   fetchHome: jest.fn(),
 }));
 
+jest.mock("@/features/intake/api", () => ({
+  ...jest.requireActual("@/features/intake/api"),
+  fetchIntakeDraft: jest.fn().mockResolvedValue({ draft: null }),
+}));
+
 import {
   fireEvent,
   render,

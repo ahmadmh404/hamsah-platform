@@ -6,7 +6,7 @@ import type {
 
 export const homeCopy = {
   greeting: "أهلاً بك",
-  illustrationAlt: "رسم قصصي هادئ لهلال وفانوس دافئ",
+  logoAlt: "شعار همسة",
   helpingText: "مساحة هادئة لدعمك في خطوات التربية اليومية.",
   help: "المساعدة",
   settings: "الإعدادات",
@@ -17,6 +17,7 @@ export const homeCopy = {
   snooze: "ذكّرني غدًا",
   earlierSection: "مواقف سابقة",
   loading: "جاري التحميل",
+  childrenLoading: "جاري تحميل قائمة الأطفال",
   emptyTitle: "لا توجد مواقف بعد",
   errorTitle: "تعذر تحميل المواقف حاليًا",
   errorBody: "يمكنك المحاولة مرة أخرى بعد لحظة.",
@@ -28,6 +29,10 @@ export const homeCopy = {
   addChild: "إضافة طفل",
   newSituation: "موقف جديد",
   neutralChildName: "طفلك",
+  draftSection: "لديك مسودة غير مكتملة",
+  draftBody: "يمكنك المتابعة من حيث توقفت دون البدء من جديد.",
+  resumeDraft: "أكمل الموقف",
+  openSituation: "افتح الموقف",
 } as const;
 
 export const latestFor = (name: string): string => `أحدث موقف ل${name}`;

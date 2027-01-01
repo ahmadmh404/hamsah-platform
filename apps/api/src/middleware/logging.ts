@@ -5,6 +5,12 @@ type Variables = {
   requestId: string;
 };
 
+declare module "hono" {
+  interface ContextVariableMap {
+    requestId: string;
+  }
+}
+
 export function loggingMiddleware() {
   return createMiddleware(async (c, next) => {
     const requestId = crypto.randomUUID();

@@ -136,13 +136,6 @@ export const safetySignalOrder: readonly SafetySignal[] = [
   "none",
 ];
 
-export const safetyPlaceholderCopy = {
-  title: "جاري فحص السلامة",
-  body: "نراجع إجاباتك بهدوء قبل تجهيز الإرشاد المناسب.",
-  loadingLabel: "جاري فحص السلامة",
-  backHome: "العودة إلى الرئيسية",
-} as const;
-
 export function displayChildName(firstName: string | null): string {
   return firstName?.trim() ? firstName : intakeCopy.neutralChildName;
 }

@@ -94,6 +94,22 @@ export {
   type SubmitIntakeResponse,
 } from "./intake/schemas";
 export {
+  SafetyReasonCategorySchema,
+  SafetyOutcomeSchema,
+  SupportContactTypeSchema,
+  SupportResourceSchema,
+  SafetyReadParamsSchema,
+  SafetyReadResponseSchema,
+  SupportCardSchema,
+  type SafetyReasonCategory,
+  type SafetyOutcome,
+  type SupportContactType,
+  type SupportResource,
+  type SafetyReadParams,
+  type SafetyReadResponse,
+  type SupportCard,
+} from "./safety/schemas";
+export {
   ErrorCodeSchema,
   ErrorResponseSchema,
   type ErrorCode,

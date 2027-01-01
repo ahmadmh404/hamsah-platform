@@ -5,7 +5,7 @@ import { intakeCopy } from "../data/copy";
 import type { IntakeGateway } from "../types";
 import { useIntakeLoader } from "../hooks/use-intake-loader";
 import {
-  IntakeLoadingCard,
+  IntakeLoadingView,
   StateMessageCard,
 } from "../components/organisms/IntakeSkeletons";
 import { IntakeEditor } from "./IntakeEditor";
@@ -14,6 +14,7 @@ export interface IntakeScreenProps {
   /** The selected child from the children cache, or null when missing. */
   readonly child: ChildSummary | null;
   readonly gateway: IntakeGateway;
+  readonly fresh?: boolean;
   readonly onExit: () => void;
   readonly onSubmitted: (result: { readonly conversationId: string }) => void;
   readonly onReturnHome: () => void;
@@ -23,6 +24,7 @@ export interface IntakeScreenProps {
 export function IntakeScreen({
   child,
   gateway,
+  fresh,
   onExit,
   onSubmitted,
   onReturnHome,
@@ -48,6 +50,7 @@ export function IntakeScreen({
     <IntakeWizard
       child={child}
       gateway={gateway}
+      fresh={fresh}
       onExit={onExit}
       onSubmitted={onSubmitted}
     />
@@ -57,24 +60,26 @@ export function IntakeScreen({
 function IntakeWizard({
   child,
   gateway,
+  fresh,
   onExit,
   onSubmitted,
 }: {
   readonly child: ChildSummary;
   readonly gateway: IntakeGateway;
+  readonly fresh?: boolean;
   readonly onExit: () => void;
   readonly onSubmitted: (result: { readonly conversationId: string }) => void;
 }) {
-  const loader = useIntakeLoader({ child, gateway });
+  const loader = useIntakeLoader({ child, gateway, fresh });
 
   if (loader.phase.kind === "loading") {
     return (
-      <Screen testID="intake-loading" contentContainerStyle={styles.center}>
-        <IntakeLoadingCard
-          testID="intake-draft-loading"
-          title={intakeCopy.loadingStep}
-          body={intakeCopy.loadingSummary}
-        />
+      <Screen
+        testID="intake-loading"
+        scroll={false}
+        contentContainerStyle={styles.loading}
+      >
+        <IntakeLoadingView />
       </Screen>
     );
   }
@@ -107,4 +112,5 @@ function IntakeWizard({
 
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: "center" },
+  loading: { flex: 1, gap: 0, paddingBottom: 0 },
 });

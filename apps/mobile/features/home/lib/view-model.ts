@@ -17,6 +17,8 @@ export interface BuildHomeStateInput {
   readonly homeFailed: boolean;
   readonly selectedChildId: string | null;
   readonly snoozedCheckInIds: ReadonlySet<string>;
+  /** True when the child has a saved draft waiting to be resumed. */
+  readonly hasDraft?: boolean;
 }
 
 export function resolveSelectedChild(
@@ -35,6 +37,7 @@ export function canAddChild(children: readonly ChildSummary[]): boolean {
 export function buildVisibleHome(
   home: HomeResponse,
   snoozedCheckInIds: ReadonlySet<string>,
+  hasDraft = false,
 ): HomeVisibleContent {
   const checkIn: CheckInReminder | null =
     home.checkIn && !snoozedCheckInIds.has(home.checkIn.conversationId)
@@ -46,10 +49,11 @@ export function buildVisibleHome(
   );
   const activeSituation: ActiveSituation | null = home.activeSituation;
   return {
+    hasDraft,
     activeSituation,
     checkIn,
     recent,
-    isEmpty: !activeSituation && !checkIn && recent.length === 0,
+    isEmpty: !hasDraft && !activeSituation && !checkIn && recent.length === 0,
   };
 }
 
@@ -74,6 +78,10 @@ export function buildHomeState(input: BuildHomeStateInput): HomeLoadState {
     children,
     selectedChild,
     home,
-    visibleHome: buildVisibleHome(home, input.snoozedCheckInIds),
+    visibleHome: buildVisibleHome(
+      home,
+      input.snoozedCheckInIds,
+      input.hasDraft ?? false,
+    ),
   };
 }

@@ -20,6 +20,11 @@ jest.mock("../api", () => ({
   fetchHome: jest.fn(),
 }));
 
+jest.mock("@/features/intake/api", () => ({
+  ...jest.requireActual("@/features/intake/api"),
+  fetchIntakeDraft: jest.fn().mockResolvedValue({ draft: null }),
+}));
+
 import {
   fireEvent,
   render,
@@ -81,7 +86,7 @@ describe("HomeScreen intake entry", () => {
     fireEvent.press(screen.getByTestId("new-situation-button"));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: "/(parent)/intake",
-      params: { childId: child.childId },
+      params: { childId: child.childId, fresh: "1" },
     });
   });
 
@@ -96,7 +101,7 @@ describe("HomeScreen intake entry", () => {
     fireEvent.press(screen.getByTestId("home-empty-action"));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: "/(parent)/intake",
-      params: { childId: child.childId },
+      params: { childId: child.childId, fresh: "1" },
     });
   });
 });

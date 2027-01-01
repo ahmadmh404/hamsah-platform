@@ -1,0 +1,2 @@
+CREATE TYPE "safety_reason_category" AS ENUM('safety_concern', 'professional_support_suggested', 'age_out_of_scope', 'template_unavailable');--> statement-breakpoint
+ALTER TABLE "conversations" ALTER COLUMN "reason_category" SET DATA TYPE "safety_reason_category" USING "reason_category"::"safety_reason_category";
