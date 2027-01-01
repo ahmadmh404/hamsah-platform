@@ -1,12 +1,22 @@
 # Native implementation and inspiration reference
 
-_Updated 2026-12-25._
+_Updated 2027-01-01._
 
 ## Current native UI
 
 The Expo React Native app is Arabic only and right to left. The approved native decisions are in [spec 0003](../specs/foundation/0003-design-system-ui-foundation.md). Token backed StyleSheet primitives live in `apps/mobile/components/ui/`; NativeWind logical utilities remain optional until Android RTL proof is complete.
 
-The parent Home screen is the only production mobile route delivered from the inspiration. Its screen tests and the authenticated local flow now receive a first run Home response when there are no children, and the Arabic layout renders RTL.
+The production mobile routes now cover the guided loop through safety screening: Home, the child editor and settings overlay, the guided intake wizard, the safety and support screen, and the situation view. Section routes live under `apps/mobile/app/(parent)/` as thin adapters into `apps/mobile/features/<feature>/`.
+
+### App level screens
+
+- **App loading (`app_2`)**: `features/app-state/` `AppLoadingScreen` (brand crest, «همسة», tagline, a calm status pill with a spinner, and the safety footer). It is the route `SuspenseFallback` in `apps/mobile/app/_layout.tsx`, the font loading gate, and the auth loading gate in `apps/mobile/app/index.tsx`.
+- **Global error (`app_1`)**: `AppErrorScreen` (alert card with the info circle, the unexpected error copy, «إعادة المحاولة» and «العودة لتسجيل الدخول»). It is the root `ErrorBoundary` in `apps/mobile/app/_layout.tsx` and the unknown route screen in `apps/mobile/app/+not-found.tsx`.
+- **Brand logo**: the shared `Logo` component in `apps/mobile/components/ui/Logo.tsx` is the one place `assets/logo.jpg` is imported (static import, typed by `apps/mobile/types/assets.d.ts`). The Home header and the app level screens render it.
+
+### Loading skeletons
+
+The calm, static (no shimmer) skeletons mirror the screen they replace: `features/home/.../HomeSkeleton.tsx` (chip rail, situation card, check in card, earlier list), `features/intake/.../IntakeSkeletons.tsx` (intake header, step body, review summary), and `features/children/.../ChildEditorSkeleton.tsx` (name field, age cells, gender cells). `SkeletonBlock` in `apps/mobile/components/ui/Skeleton.tsx` is the shared block.
 
 ## Inspiration source of truth
 
@@ -31,9 +41,9 @@ The images are the acceptance references for the UI evaluation pass. They are no
 
 ### Overlays
 
-The inspiration README lists Settings and Privacy, Child Editor, and Parent Gate as overlays linked from Home and the Library. They are design references for later slices, not current routes.
+The inspiration README lists Settings and Privacy, Child Editor, and Parent Gate as overlays linked from Home and the Library. Settings and the Child Editor are delivered routes (`apps/mobile/app/(parent)/settings.tsx`, `apps/mobile/app/(parent)/child-editor.tsx`); the Parent Gate dialog is delivered behind the child delete flow. The remaining screens and overlays stay planned per `docs/scope/scope.md`.
 
-Only Home has production code in `apps/mobile/features/home/`; the other screens and overlays remain planned per `docs/scope/scope.md`.
+The app level states live outside the numbered screens as `app_1` (global error) and `app_2` (app loading) in the same designs folder.
 
 ## Native RTL fix
 

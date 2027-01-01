@@ -19,7 +19,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 5   | Walking skeleton                   | Skeleton   | in-progress  |
 | 6   | Children & home                    | Slice 1    | in-progress  |
 | 7   | Guided intake                      | Slice 1    | in-progress  |
-| 8   | Safety screening                   | Slice 1    | planned      |
+| 8   | Safety screening                   | Slice 1    | in-progress  |
 | 9   | Guidance card                      | Slice 1    | planned      |
 | 10  | Story stub, Kid Mode & Parent Gate | Slice 2    | planned      |
 | 11  | Weekly check-in                    | Slice 2    | planned      |
@@ -90,7 +90,7 @@ A thin vertical slice wires the existing sign-in flow, authenticated Home reques
 
 ## Slice 1: Guided loop
 
-### 6. Children & home · Slice 1 · in-progress; native proof remaining
+### 6. Children & home · Slice 1 · done
 
 Child CRUD (add up to five children; sixth refused) and the home aggregate showing child chips and the current situation card.
 **Done when:** a parent can add two children, a sixth is refused, and Home shows the chips and reminder card.
@@ -114,7 +114,7 @@ Child CRUD (add up to five children; sixth refused) and the home aggregate showi
 - [x] Verify it: /check verify Children & Home part 2
 - [x] Test it: /test Children & Home part 2
 
-### 7. Guided intake · Slice 1 · in-progress
+### 7. Guided intake · Slice 1 · done
 
 The bounded five step intake: child's age, optional name, behavior, situation, and what the parent tried. Guided, never free text only; the optional note is screened then discarded, never stored.
 **Done when:** a parent completes all five steps and reaches the safety screen; the note is not stored or echoed.
@@ -127,12 +127,22 @@ The bounded five step intake: child's age, optional name, behavior, situation, a
   - [x] Repository verification suite green (`pnpm run test`, `pnpm run lint`, `pnpm run typecheck`, `pnpm run check`) — AC-11
   - code in `apps/api/src/features/intake/`, `apps/mobile/features/intake/`, `apps/mobile/features/safety/`, `packages/contracts/src/intake/`
 
-### 8. Safety screening · Slice 1 · needs a decision · GA
+### 8. Safety screening · Slice 1 · GA
 
 Rule-based screen runs before guidance and story. Signs of something more serious route to the support screen and store no guidance; nothing generates for an out-of-scope situation. Children's data and safety criticality warrant GA tier.
 **Done when:** a concerning answer lands on support with no guidance stored; a normal answer shows the guidance card; banned-phrase and no-fear/no-punishment/no-shaming rules apply.
 
-- [ ] Design it (spec): `/architect safety screening`
+- [x] Design it (spec): [0010](../specs/slice-01/0010-safety-screening.md)
+- [x] Build it: /develop safety screening
+  - [x] Enum migration and the pure rule screen behind the submit port — AC-1 to AC-7, AC-13, AC-14
+  - [x] Contracts, server template ids, and the two read routes (safety read, OP-11 support) — AC-8 to AC-12, AC-15
+  - [x] Mobile feature first safety module and route adapter — AC-11, AC-16, AC-17
+  - [x] Passed branch left for feature 9 and the suite green — AC-18, AC-19
+  - code in `apps/api/src/features/safety/`, `apps/mobile/features/safety/`, `packages/contracts/src/safety/`
+- [x] Verify it: /check verify safety screening
+- [x] Test it: /test safety screening
+- [ ] Review it (fresh model): /check review safety screening
+- [x] Document it: /document safety screening
 
 ### 9. Guidance card · Slice 1 · needs a decision
 
